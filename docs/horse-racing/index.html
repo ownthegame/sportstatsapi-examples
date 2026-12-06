@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="--YC6oyD16P7J92EvIpuj-CJdCvzZuZTfFQwmcQNudo">
+<title>Horse racing (UK and Ireland) API – free JSON examples (Python, JavaScript, curl)</title>
+<meta name="description" content="Horse racing API examples for Britain and Ireland: today&#x27;s race cards, runners, jockeys, trainers, going and results as JSON with curl, Python and JavaScript, plus a runnable race-card script. Free key.">
+<link rel="canonical" href="https://ownthegame.github.io/sportstatsapi-examples/horse-racing/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SportStatsAPI examples">
+<meta property="og:title" content="Horse racing (UK and Ireland) API – free JSON examples (Python, JavaScript, curl)">
+<meta property="og:description" content="Horse racing API examples for Britain and Ireland: today&#x27;s race cards, runners, jockeys, trainers, going and results as JSON with curl, Python and JavaScript, plus a runnable race-card script. Free key.">
+<meta property="og:url" content="https://ownthegame.github.io/sportstatsapi-examples/horse-racing/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav><a href="../">SportStatsAPI examples</a><span>/</span><span>Horse racing (UK and Ireland)</span><span class="sp"></span><a href="https://sportstatsapi.com/docs/api/">API docs</a><a href="https://sportstatsapi.com/pricing/">Pricing</a><a class="btn" href="https://account.sportstatsapi.com/signup">Get a free key</a></nav></header>
+<main>
+<h1>Horse racing (UK and Ireland) API – free JSON examples (Python, JavaScript, curl)</h1>
+<p>Race cards, runners, jockeys, trainers, the going and results for British and Irish racing as JSON. Races are listed per UTC race date and region: <code>region=uk</code> (Great Britain) and <code>region=ie</code> (Ireland); other regions include usa, australia, hk and dubai. Each race has a <code>code</code> you pass to the card and result endpoints.</p>
+<ul><li>Filters: <code>region=uk</code> or <code>region=ie</code>, <code>date=YYYY-MM-DD</code> (UTC race date), <code>future=true</code> (sport path <code>/horse-racing</code>)</li><li>Free plan: today's and coming race cards, runners, meetings and live races, and today's finished races with their results. Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds.</li><li>League page: <a href="https://sportstatsapi.com/horse-racing-api/">Horse racing (UK and Ireland) data API on SportStatsAPI</a></li><li>Building with an AI assistant? <a href="../prompts/">Copy a ready prompt</a> for ChatGPT, Claude or Cursor.</li></ul>
+<h2 id="setup">Setup</h2>
+<p><a href="https://account.sportstatsapi.com/signup">Sign up free</a> (confirm the e-mail link), copy your key once, and keep it out of your code: put it in an environment variable. Call the API from a server or script, never from browser code, where anyone can read the key.</p>
+<figure class="code"><figcaption>Shell</figcaption><pre><code class="language-bash">export SSA_API_KEY=sk_live_your_key_here</code></pre></figure>
+<figure class="code"><figcaption>Python setup used below (pip install requests)</figcaption><pre><code class="language-python">import os
+import requests
+
+BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;
+HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;SSA_API_KEY&#x27;]}&quot;}</code></pre></figure>
+<p>The JavaScript snippets use the built-in <code>fetch</code> of Node 18+; save them as <code>.mjs</code> files so top-level <code>await</code> works.</p>
+<h2 id="today-s-races-in-britain-and-ireland">Today's races in Britain and Ireland</h2>
+<p>Every race of a day for one region, in start order, with the meeting (racecourse), going, race type, distance and the number of runners. Run it twice, with <code>region=uk</code> and <code>region=ie</code>, for both countries.</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/horse-racing/races?region=uk&amp;date=2026-12-06&quot; \
+  -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
+<figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">for region in (&quot;uk&quot;, &quot;ie&quot;):
+    r = requests.get(f&quot;{BASE}/horse-racing/races&quot;, headers=HEADERS, timeout=30,
+                     params={&quot;region&quot;: region, &quot;date&quot;: &quot;2026-12-06&quot;})
+    r.raise_for_status()
+    for race in r.json()[&quot;data&quot;]:
+        print(race[&quot;start_utc&quot;], race[&quot;meeting&quot;][&quot;name&quot;], race[&quot;race_name&quot;], race[&quot;runners_count&quot;], &quot;runners&quot;)</code></pre></figure>
+<figure class="code"><figcaption>JavaScript</figcaption><pre><code class="language-javascript">const BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;;
+const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
+for (const region of [&quot;uk&quot;, &quot;ie&quot;]) {
+  const q = new URLSearchParams({ region, date: &quot;2026-12-06&quot; });
+  const { data } = await (await fetch(`${BASE}/horse-racing/races?${q}`, { headers })).json();
+  for (const race of data) console.log(race.start_utc, race.meeting.name, race.race_name, race.runners_count);
+}</code></pre></figure>
+<h2 id="meetings-and-going">Meetings and going</h2>
+<p>One row per racecourse meeting of the day with the official going.</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/horse-racing/meetings?region=ie&amp;date=2026-12-06&quot; \
+  -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
+<figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/horse-racing/meetings&quot;, headers=HEADERS, timeout=30, params={&quot;region&quot;: &quot;ie&quot;, &quot;date&quot;: &quot;2026-12-06&quot;})
+for m in r.json()[&quot;data&quot;]:
+    print(m[&quot;meeting_name&quot;], m[&quot;going&quot;])</code></pre></figure>
+<figure class="code"><figcaption>JavaScript</figcaption><pre><code class="language-javascript">const BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;;
+const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
+const { data } = await (await fetch(`${BASE}/horse-racing/meetings?region=ie&amp;date=2026-12-06`, { headers })).json();
+for (const m of data) console.log(m.meeting_name, m.going);</code></pre></figure>
+<h2 id="one-race-card">One race card</h2>
+<p>The card of one race by its <code>code</code>: each runner with number, age, sex, weight, jockey and trainer, plus the each-way terms. Once the race is settled, <code>/horse-racing/races/{code}/results</code> adds the finishing order (on the Free plan for today's races).</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/horse-racing/races/m2jeyh&quot; \
+  -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
+<figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">race = requests.get(f&quot;{BASE}/horse-racing/races/m2jeyh&quot;, headers=HEADERS, timeout=30).json()[&quot;data&quot;]
+print(race[&quot;meeting&quot;][&quot;name&quot;], race[&quot;race_name&quot;], race[&quot;distance&quot;], race[&quot;meeting&quot;].get(&quot;going&quot;, &quot;&quot;))
+for run in race[&quot;runners&quot;]:
+    print(run[&quot;number&quot;], run[&quot;horse_name&quot;], run[&quot;jockey&quot;][&quot;name&quot;], run[&quot;trainer&quot;][&quot;name&quot;])</code></pre></figure>
+<figure class="code"><figcaption>JavaScript</figcaption><pre><code class="language-javascript">const BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;;
+const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
+const { data: race } = await (await fetch(`${BASE}/horse-racing/races/m2jeyh`, { headers })).json();
+for (const run of race.runners) console.log(run.number, run.horse_name, run.jockey.name, run.trainer.name);</code></pre></figure>
+<h2 id="live-races">Live races</h2>
+<p>Races that are running or about to be settled, every region in one list: filter on <code>meeting.region</code>.</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/horse-racing/races/live&quot; \
+  -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
+<figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/horse-racing/races/live&quot;, headers=HEADERS, timeout=30)
+for race in r.json()[&quot;data&quot;]:
+    if race[&quot;meeting&quot;][&quot;region&quot;] in (&quot;uk&quot;, &quot;ie&quot;):
+        print(race[&quot;meeting&quot;][&quot;name&quot;], race[&quot;race_name&quot;], race[&quot;status&quot;])</code></pre></figure>
+<figure class="code"><figcaption>JavaScript</figcaption><pre><code class="language-javascript">const BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;;
+const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
+const { data } = await (await fetch(`${BASE}/horse-racing/races/live`, { headers })).json();
+for (const race of data.filter((r) =&gt; [&quot;uk&quot;, &quot;ie&quot;].includes(r.meeting.region))) console.log(race.meeting.name, race.race_name, race.status);</code></pre></figure>
+<h2 id="real-response-trimmed">Real response, trimmed</h2>
+<p>One Irish race card from <code>/horse-racing/races/{code}</code> (fetched on the Free plan in the morning before the race, runners cut to two). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
+<figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
+  &quot;code&quot;: &quot;m2jeyh&quot;,
+  &quot;meeting&quot;: {
+    &quot;code&quot;: &quot;lb0h&quot;,
+    &quot;name&quot;: &quot;Cork&quot;,
+    &quot;region&quot;: &quot;ie&quot;,
+    &quot;going&quot;: &quot;Yielding to Soft&quot;,
+    &quot;date&quot;: &quot;2026-12-06&quot;
+  },
+  &quot;race_name&quot;: &quot;Race 1 Irish Stallion Farms EBF Fillies Academy Hurdle&quot;,
+  &quot;race_type&quot;: {
+    &quot;code&quot;: &quot;jumps&quot;,
+    &quot;obstacle&quot;: &quot;hurdle&quot;,
+    &quot;label&quot;: &quot;Hurdle&quot;
+  },
+  &quot;distance&quot;: &quot;2m 1f 75y&quot;,
+  &quot;race_date&quot;: &quot;2026-12-06&quot;,
+  &quot;start_utc&quot;: &quot;2026-12-06T11:55:00Z&quot;,
+  &quot;status&quot;: &quot;NS&quot;,
+  &quot;results_final&quot;: false,
+  &quot;each_way&quot;: {
+    &quot;places&quot;: 2,
+    &quot;fraction&quot;: &quot;1/4&quot;
+  },
+  &quot;runners_count&quot;: 6,
+  &quot;runners&quot;: [
+    {
+      &quot;code&quot;: &quot;h6p02&quot;,
+      &quot;horse_name&quot;: &quot;Glenageary&quot;,
+      &quot;number&quot;: &quot;1&quot;,
+      &quot;status&quot;: &quot;runner&quot;,
+      &quot;age&quot;: &quot;3&quot;,
+      &quot;gender&quot;: &quot;filly&quot;,
+      &quot;weight&quot;: &quot;67&quot;,
+      &quot;jockey&quot;: {
+        &quot;code&quot;: &quot;j7fq&quot;,
+        &quot;name&quot;: &quot;Danny Mullins&quot;
+      },
+      &quot;trainer&quot;: {
+        &quot;code&quot;: &quot;r17p&quot;,
+        &quot;name&quot;: &quot;W P Mullins&quot;
+      }
+    },
+    {
+      &quot;code&quot;: &quot;hd9y5&quot;,
+      &quot;horse_name&quot;: &quot;Lupe Lamora&quot;,
+      &quot;number&quot;: &quot;2&quot;,
+      &quot;status&quot;: &quot;runner&quot;,
+      &quot;age&quot;: &quot;3&quot;,
+      &quot;gender&quot;: &quot;filly&quot;,
+      &quot;weight&quot;: &quot;67&quot;,
+      &quot;jockey&quot;: {
+        &quot;code&quot;: &quot;jpnp&quot;,
+        &quot;name&quot;: &quot;Josh Williamson&quot;
+      },
+      &quot;trainer&quot;: {
+        &quot;code&quot;: &quot;rpqx&quot;,
+        &quot;name&quot;: &quot;Ian Patrick Donoghue&quot;
+      }
+    }
+  ]
+}</code></pre></figure>
+<p>And one row of <code>/horse-racing/meetings</code>:</p>
+<figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
+  &quot;meeting_code&quot;: &quot;l9nx&quot;,
+  &quot;meeting_name&quot;: &quot;Huntingdon&quot;,
+  &quot;region&quot;: &quot;uk&quot;,
+  &quot;going&quot;: &quot;Good (Good to Soft in places)&quot;,
+  &quot;meeting_date&quot;: &quot;2026-12-06&quot;
+}</code></pre></figure>
+<h2 id="paging">Paging</h2>
+<p><code>limit</code> goes up to 100 (default 50); use <code>offset</code> and <code>meta.total</code> to page through longer lists.</p>
+<h2 id="runnable-example-today-s-british-and-irish-race-cards">Runnable example: Today's British and Irish race cards</h2>
+<p><a href="https://github.com/ownthegame/sportstatsapi-examples/blob/main/examples/horse-racing/todays_cards.py">examples/horse-racing/todays_cards.py</a>: Lists today's races in Britain and Ireland by meeting, with the going and start times (two requests). With <code>--race CODE</code> it prints that race's card with every runner, jockey and trainer. Python 3.8+, standard library only.</p>
+<figure class="code"><figcaption>Run</figcaption><pre><code class="language-bash">cd examples/horse-racing
+export SSA_API_KEY=sk_live_your_key_here
+python3 todays_cards.py
+python3 todays_cards.py --race m2jeyh</code></pre></figure>
+<aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. Its data is up to 15 minutes old and it has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
+<h2 id="links">Links</h2>
+<ul><li><a href="https://sportstatsapi.com/horse-racing-api/">Horse racing (UK and Ireland) on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li></ul>
+</main>
+<footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
+</body>
+</html>

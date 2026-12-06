@@ -8,6 +8,8 @@ import json
 import re
 from pathlib import Path
 
+from guides import guides  # the x402 guide and the prompts page
+
 ROOT = Path(__file__).parent
 SITE = "https://ownthegame.github.io/sportstatsapi-examples/"
 REPO = "https://github.com/ownthegame/sportstatsapi-examples"
@@ -22,12 +24,17 @@ TERMS = "https://sportstatsapi.com/legal/terms/"
 COVERAGE = "https://sportstatsapi.com/coverage/"
 DEVELOPERS = "https://sportstatsapi.com/developers/"
 
+GUIDE = "pay-per-call"   # x402 guide page (slug)
+PROMPTS = "prompts"      # copy-paste prompts for AI assistants (slug)
+
 FREE_TIP = (
-    "100 requests a day for the whole account and 5 a minute, the current season of every league, "
-    "data up to 15 minutes old (live scores too), non-commercial use only, with a visible credit line "
-    "\"Data: SportStatsAPI\" linking to https://sportstatsapi.com. Over a limit the API answers HTTP 429. "
-    f"Past seasons, line-ups, player stats, box scores, play-by-play and odds need a [paid plan]({PRICING}) "
-    "(from $79 a month for one sport). Cache what you fetch: a table changes a few times a day, not every minute."
+    "The Free plan is for non-commercial use, with a visible credit line \"Data: SportStatsAPI\" linking to "
+    "https://sportstatsapi.com. Its data is up to 15 minutes old and it has a daily request limit for the whole "
+    "account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season "
+    "with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. "
+    "Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without "
+    f"the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan]({PRICING}). "
+    "Cache what you fetch: a table changes a few times a day, not every minute."
 )
 
 
@@ -58,6 +65,8 @@ def to_html(blocks: list) -> str:
             parts.append("<ul>" + "".join(f"<li>{inline_html(i)}</li>" for i in a[0]) + "</ul>")
         elif kind == "tip":
             parts.append(f'<aside class="tip"><strong>Free plan limits.</strong> {inline_html(a[0])}</aside>')
+        elif kind == "note":
+            parts.append(f'<aside class="tip"><strong>{inline_html(a[0])}</strong> {inline_html(a[1])}</aside>')
         elif kind == "code":
             lang, label, code = a
             parts.append(f'<figure class="code"><figcaption>{html.escape(label)}</figcaption>'
@@ -78,6 +87,8 @@ def to_md(blocks: list) -> str:
             parts.append("\n".join(f"- {i}" for i in a[0]))
         elif kind == "tip":
             parts.append(f"> **Free plan limits.** {a[0]}")
+        elif kind == "note":
+            parts.append(f"> **{a[0]}** {a[1]}")
         elif kind == "code":
             lang, label, code = a
             parts.append(f"{label}:\n\n```{lang}\n{code}\n```")
@@ -118,7 +129,8 @@ def calls(lg: dict) -> list:
          f'  console.log(m.start_date, m.home_team.name, m.home_team.score, "-", m.away_team.score, m.away_team.name);\n}}'),
         ("Live scores",
          f"`/{s}/matches/live` returns every live {lg['sport_label']} match of all leagues in one list, so filter on `league_code`. "
-         "On the Free plan live scores are up to 15 minutes behind; poll once a minute at most (5 requests a minute is the Free cap).",
+         "On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores "
+         "need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.",
          f'curl -s "{API}/{s}/matches/live" \\\n  {auth}',
          f'r = requests.get(f"{{BASE}}/{s}/matches/live", headers=HEADERS, timeout=30)\n'
          f'live = [m for m in r.json()["data"] if m["league_code"] == "{c}"]\n'
@@ -148,16 +160,20 @@ def history_line(cov: dict) -> str:
 
 
 def league_blocks(lg: dict, md: bool) -> list:
-    s, c = lg["sport"], lg["code"]
+    s, c = lg["sport"], lg.get("code")
     script = lg.get("script")
     script_path = f"examples/{lg['slug']}/{script['file']}" if script else ""
     script_link = (f"../{script_path}" if md else f"{REPO}/blob/main/{script_path}") if script else ""
+    facts = lg.get("bullets") or [
+        f"League code: `{c}` (sport path `/{s}`)",
+        f"Free plan: the current season. Paid plans: every season we store ({history_line(lg['coverage'])}, as reported by the public coverage endpoint on {lg['coverage']['checked']}).",
+    ]
+    prompts = f"../{PROMPTS}/README.md" if md else f"../{PROMPTS}/"
     b = [
         ("p", lg["intro"]),
-        ("ul", [
-            f"League code: `{c}` (sport path `/{s}`)",
-            f"Free plan: the current season. Paid plans: every season we store ({history_line(lg['coverage'])}, as reported by the public coverage endpoint on {lg['coverage']['checked']}).",
+        ("ul", facts + [
             f"League page: [{lg['name']} data API on SportStatsAPI]({lg['ssa_url']})",
+            f"Building with an AI assistant? [Copy a ready prompt]({prompts}) for ChatGPT, Claude or Cursor.",
         ]),
         ("h2", "Setup"),
         ("p", f"[Sign up free]({SIGNUP}) (confirm the e-mail link), copy your key once, and keep it out of your code: put it in an environment variable. Call the API from a server or script, never from browser code, where anyone can read the key."),
@@ -166,42 +182,49 @@ def league_blocks(lg: dict, md: bool) -> list:
          'import os\nimport requests\n\nBASE = "https://api.sportstatsapi.com/api/v1"\nHEADERS = {"Authorization": f"Bearer {os.environ[\'SSA_API_KEY\']}"}'),
         ("p", "The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs` files so top-level `await` works."),
     ]
-    for title, text, curl, py, js in calls(lg):
+    rows = [(x["title"], x["text"], x["curl"], x["py"], x["js"]) for x in lg["calls"]] if "calls" in lg else calls(lg)
+    for title, text, curl, py, js in rows:
         b += [("h2", title), ("p", text),
               ("code", "bash", "curl", curl), ("code", "python", "Python", py), ("code", "javascript", "JavaScript", js)]
     b += [
         ("h2", "Real response, trimmed"),
-        ("p", f"One finished {lg['name']} match from `/{s}/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`."),
+        ("p", lg.get("sample_match_text") or f"One finished {lg['name']} match from `/{s}/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`."),
         ("code", "json", "JSON", json.dumps(lg["sample_match"], indent=2, ensure_ascii=False)),
-        ("p", "And the first row of the standings (structure kept, other rows cut):"),
+        ("p", lg.get("sample_standings_text") or "And the first row of the standings (structure kept, other rows cut):"),
         ("code", "json", "JSON", json.dumps(lg["sample_standings"], indent=2, ensure_ascii=False)),
-        ("h2", "Paging and coverage"),
-        ("p", "`limit` goes up to 100 (default 50); use `offset` and `meta.total` to page through longer lists. "
-              "What a league has (live scores, box scores, play-by-play, history) is public, no key needed:"),
-        ("code", "bash", "curl (no key)", f"curl -s {API}/coverage/{s}/{c}"),
+        ("h2", "Paging and coverage" if c else "Paging"),
+        ("p", "`limit` goes up to 100 (default 50); use `offset` and `meta.total` to page through longer lists."
+              + (" What a league has (live scores, box scores, play-by-play, history) is public, no key needed:" if c else "")),
     ]
+    if c:
+        b.append(("code", "bash", "curl (no key)", f"curl -s {API}/coverage/{s}/{c}"))
     if script:
         b += [
             ("h2", f"Runnable example: {script['title']}"),
             ("p", f"[{script_path}]({script_link}): {script['about']} Python 3.8+, standard library only."),
             ("code", "bash", "Run", f"cd examples/{lg['slug']}\nexport SSA_API_KEY=sk_live_your_key_here\n{script['run']}"),
         ]
-    b += [("tip", FREE_TIP), ("h2", "Links"), ("ul", links_list(lg))]
+    b += [("tip", FREE_TIP), ("h2", "Links"), ("ul", links_list(lg, md))]
     return b
 
 
-def links_list(lg: dict | None = None) -> list:
+def links_list(lg: dict | None = None, md: bool = False) -> list:
+    up = "../" if lg else ""
+    page = lambda slug: f"{up}{slug}/README.md" if md else f"{up}{slug}/"
     items = []
     if lg:
         items.append(f"[{lg['name']} on SportStatsAPI]({lg['ssa_url']}): coverage, data and plans for this league")
-        items.append(f"[Free {lg['sport_label']} API]({lg['sport_url']})")
+        if lg["sport_url"] != lg["ssa_url"]:
+            items.append(f"[Free {lg['sport_label']} API]({lg['sport_url']})")
     items += [
         f"[Quickstart]({QUICKSTART}): first request in a few minutes, and the [API reference]({DOCS})",
         f"[Developer hub]({DEVELOPERS}): free API pages per sport and an API comparison",
-        f"[Pricing]({PRICING}): Free, one sport, all sports",
+        f"[Pricing]({PRICING}): Free, Basic, one sport, all sports",
         f"[Free sign-up]({SIGNUP})",
         f"[FAQ]({FAQ}) and [terms]({TERMS}): what Free allows",
         f"[All covered competitions]({COVERAGE})",
+        f"[Pay per call with x402]({page(GUIDE)}): no account, no key, USDC on Base",
+        f"[Prompts for your AI assistant]({page(PROMPTS)}): build with SportStatsAPI in ChatGPT, Claude or Cursor",
     ]
     return items
 
@@ -210,7 +233,8 @@ def index_blocks(leagues: list, md: bool) -> list:
     rows = []
     for lg in leagues:
         page = f"{lg['slug']}/README.md" if md else f"{lg['slug']}/"
-        rows.append(f"[{lg['name']} API examples]({page}): {lg['sport_label']}, {lg['country']}, league code `{lg['code']}`"
+        rows.append(f"[{lg['name']} API examples]({page}): {lg['sport_label']}, {lg['country']}"
+                    + (f", league code `{lg['code']}`" if lg.get("code") else "")
                     + (f", script: {lg['script']['title']}" if lg.get("script") else ""))
     return [
         ("p", f"Copy-paste code for the [SportStatsAPI]({SSA}) sports data API: fixtures, results, live scores and standings "
@@ -218,6 +242,12 @@ def index_blocks(leagues: list, md: bool) -> list:
               "All examples work with a free key."),
         ("h2", "Leagues"),
         ("ul", rows),
+        ("h2", "No account? Pay per call"),
+        ("p", f"AI agents and scripts can also call the API without an account or key and pay each request in USDC on Base (x402). "
+              f"[The step-by-step guide]({GUIDE + ('/README.md' if md else '/')}) shows the 402 answer, the prices and working Python and JavaScript clients."),
+        ("h2", "Build it with your AI assistant"),
+        ("p", f"[Ready prompts]({PROMPTS + ('/README.md' if md else '/')}) to paste into ChatGPT, Claude or Cursor: a live league table on your site, "
+              "a pay-per-call script, the MCP server in Claude, and more."),
         ("h2", "Quick start"),
         ("ul", [
             f"[Create a free account]({SIGNUP}) and confirm the e-mail link. Your key starts with `sk_live_` and is shown once.",
@@ -234,9 +264,10 @@ def index_blocks(leagues: list, md: bool) -> list:
         ("p", "Every page is generated from one entry in `leagues.json` (league code, sport, dates for the examples, a trimmed real response). "
               "Add an entry, run `python3 build.py`, and the page, its README and the sitemap are written."),
         ("h2", "Links"),
-        ("ul", links_list()),
+        ("ul", links_list(md=md)),
         ("p", "Code in this repository is MIT licensed. The API data is not: it is used under the SportStatsAPI [terms](" + TERMS + ")."),
     ]
+
 
 
 # ---------- HTML shell ----------
@@ -282,8 +313,9 @@ def main() -> None:
     urls = [SITE]
     for lg in leagues:
         title = f"{lg['name']} API – free JSON examples (Python, JavaScript, curl)"
-        desc = (f"{lg['name']} ({lg['country']}) API examples: fixtures, results, live scores and standings as JSON "
-                f"with curl, Python and JavaScript, league code {lg['code']}, plus a runnable script. Free key.")
+        desc = lg.get("page_desc") or (
+            f"{lg['name']} ({lg['country']}) API examples: fixtures, results, live scores and standings as JSON "
+            f"with curl, Python and JavaScript, league code {lg['code']}, plus a runnable script. Free key.")
         url = f"{SITE}{lg['slug']}/"
         urls.append(url)
         crumbs = f'<a href="../">SportStatsAPI examples</a><span>/</span><span>{html.escape(lg["name"])}</span>'
@@ -294,11 +326,21 @@ def main() -> None:
         (ROOT / lg["slug"] / "README.md").write_text(md_page(title, to_md(league_blocks(lg, md=True))))
 
     title = "SportStatsAPI examples – sports data API code for Python, JavaScript and curl"
-    desc = ("Free code examples for a sports data API: Premier League, NBA, NFL, NHL and KHL fixtures, results, "
-            "live scores and standings as JSON in curl, Python and JavaScript.")
+    desc = ("Free code examples for a sports data API: Premier League, La Liga, Serie A, Bundesliga, Champions League, "
+            "NBA, NFL, MLB, NHL, tennis and horse racing as JSON in curl, Python and JavaScript, plus pay per call with x402.")
     (docs / "index.html").write_text(page(title, desc, SITE, to_html(index_blocks(leagues, md=False)), css_root,
                                           '<a href="./">SportStatsAPI examples</a>'))
     (ROOT / "README.md").write_text(md_page(title, to_md(index_blocks(leagues, md=True))))
+
+    for slug, (title, desc, blocks) in guides().items():
+        url = f"{SITE}{slug}/"
+        urls.append(url)
+        crumbs = f'<a href="../">SportStatsAPI examples</a><span>/</span><span>{html.escape(title.split(" –")[0])}</span>'
+        out = docs / slug / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page(title, desc, url, to_html(blocks(False)), "../" + css_root, crumbs))
+        (ROOT / slug).mkdir(exist_ok=True)
+        (ROOT / slug / "README.md").write_text(md_page(title, to_md(blocks(True))))
 
     sm = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     (docs / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n'

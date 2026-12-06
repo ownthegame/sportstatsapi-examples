@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="--YC6oyD16P7J92EvIpuj-CJdCvzZuZTfFQwmcQNudo">
+<title>Prompts for your AI assistant – build with SportStatsAPI</title>
+<meta name="description" content="Copy-paste prompts for ChatGPT, Claude and Cursor to build with the SportStatsAPI sports data API: a live league table, a pay-per-call x402 script, the MCP server in Claude, race cards, tennis rankings.">
+<link rel="canonical" href="https://ownthegame.github.io/sportstatsapi-examples/prompts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SportStatsAPI examples">
+<meta property="og:title" content="Prompts for your AI assistant – build with SportStatsAPI">
+<meta property="og:description" content="Copy-paste prompts for ChatGPT, Claude and Cursor to build with the SportStatsAPI sports data API: a live league table, a pay-per-call x402 script, the MCP server in Claude, race cards, tennis rankings.">
+<meta property="og:url" content="https://ownthegame.github.io/sportstatsapi-examples/prompts/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav><a href="../">SportStatsAPI examples</a><span>/</span><span>Prompts for your AI assistant</span><span class="sp"></span><a href="https://sportstatsapi.com/docs/api/">API docs</a><a href="https://sportstatsapi.com/pricing/">Pricing</a><a class="btn" href="https://account.sportstatsapi.com/signup">Get a free key</a></nav></header>
+<main>
+<h1>Prompts for your AI assistant – build with SportStatsAPI</h1>
+<p>Short prompts to paste into ChatGPT, Claude, Cursor or any AI coding assistant. Each one is self-contained: it names the base URL, the authentication, the endpoint and the credit line, so the assistant can build it without reading our docs first. Get a key with the <a href="https://account.sportstatsapi.com/signup">free sign-up</a>, or pay per call with x402 (<a href="../pay-per-call/">guide</a>).</p>
+<aside class="tip"><strong>Before you paste.</strong> The API key (sk_live_...) is secret: keep it in an environment variable on a server. The Free plan is for non-commercial use with the visible credit line "Data: SportStatsAPI"; Basic and the <a href="https://sportstatsapi.com/pricing/">paid plans</a> allow commercial use.</aside>
+<h2 id="a-live-premier-league-table-on-my-website">A live Premier League table on my website</h2>
+<figure class="code"><figcaption>Prompt</figcaption><pre><code class="language-text">Add a live Premier League table to my website using SportStatsAPI. Fetch it on the server from GET https://api.sportstatsapi.com/api/v1/soccer/leagues/l30/standings with the header &quot;Authorization: Bearer $SSA_API_KEY&quot; (rows are in data.standings.tournament.team; keys start with @, e.g. @position, @name, total.@p for points). Keep the key on the server (environment variable SSA_API_KEY), never in browser JavaScript. Cache the answer for 10 minutes and render position, team, played, goal difference and points. Show the credit line &quot;Data: SportStatsAPI&quot; linking to https://sportstatsapi.com next to the data. API guide: https://api.sportstatsapi.com/llms.txt</code></pre></figure>
+<h2 id="a-python-script-that-pays-per-call-with-x402-for-nba-scores">A Python script that pays per call with x402 for NBA scores</h2>
+<figure class="code"><figcaption>Prompt</figcaption><pre><code class="language-text">Write a Python script that pays per call with x402 for today&#x27;s NBA scores from SportStatsAPI, without an API key. GET https://api.sportstatsapi.com/api/v1/basketball/matches?league_id=l1jy answers 402 with x402 v2 offers (USDC on Base, network eip155:8453). Use the official x402 package (pip install &quot;x402[requests,evm]&quot;: x402ClientSync, register_exact_evm_client, x402_requests) with the wallet key from the environment variable WALLET_PRIVATE_KEY, send &quot;X-Spend-Cap: 0.50&quot;, and print each game&#x27;s teams, status and score (data[].home_team, away_team, status). Print the credit line &quot;Data: SportStatsAPI&quot;. Guide: https://sportstatsapi.com/docs/pay-per-call/</code></pre></figure>
+<h2 id="connect-the-sportstatsapi-mcp-server-to-claude">Connect the SportStatsAPI MCP server to Claude</h2>
+<figure class="code"><figcaption>Prompt</figcaption><pre><code class="language-text">Connect the SportStatsAPI MCP server to Claude. The server is https://mcp.sportstatsapi.com/mcp (streamable HTTP). In Claude Code run: claude mcp add --transport http sportstats https://mcp.sportstatsapi.com/mcp and then /mcp to sign in (a free account works, no card). In Claude on the web or Desktop add it as a custom connector with that address. Then show me the Bundesliga table and this weekend&#x27;s fixtures using the tools find_leagues, get_standings and get_matches.</code></pre></figure>
+<h2 id="sportstatsapi-in-cursor-or-vs-code-mcp">SportStatsAPI in Cursor or VS Code (MCP)</h2>
+<figure class="code"><figcaption>Prompt</figcaption><pre><code class="language-text">Add the SportStatsAPI MCP server to my editor&#x27;s mcp.json: server name &quot;sportstats&quot;, url &quot;https://mcp.sportstatsapi.com/mcp&quot;, header &quot;Authorization: Bearer &lt;my SportStatsAPI key&gt;&quot; read from an environment variable, not pasted into the file. Then use it to list today&#x27;s live soccer matches with get_live_matches.</code></pre></figure>
+<h2 id="today-s-uk-and-irish-race-cards-on-a-page">Today's UK and Irish race cards on a page</h2>
+<figure class="code"><figcaption>Prompt</figcaption><pre><code class="language-text">Build a small server-rendered page with today&#x27;s British and Irish horse races from SportStatsAPI. GET https://api.sportstatsapi.com/api/v1/horse-racing/races?region=uk&amp;date=&lt;today, UTC&gt; and the same with region=ie, header &quot;Authorization: Bearer $SSA_API_KEY&quot;. Group races by data[].meeting.name, show start_utc in UK time, race_name, distance, going (meeting.going) and runners_count; link each race to its card from GET https://api.sportstatsapi.com/api/v1/horse-racing/races/&lt;code&gt; (runners[] with number, horse_name, jockey.name, trainer.name). Keep the key on the server (environment variable SSA_API_KEY), never in browser JavaScript. Show the credit line &quot;Data: SportStatsAPI&quot; linking to https://sportstatsapi.com next to the data.</code></pre></figure>
+<h2 id="atp-and-wta-rankings-as-json-for-my-app">ATP and WTA rankings as JSON for my app</h2>
+<figure class="code"><figcaption>Prompt</figcaption><pre><code class="language-text">Write a script that saves the top 100 of the ATP and the WTA singles rankings from SportStatsAPI to rankings.json. GET https://api.sportstatsapi.com/api/v1/tennis/rankings?tour=atp&amp;limit=100 and tour=wta, header &quot;Authorization: Bearer $SSA_API_KEY&quot;; each row has rank, name, player_code, nationality, points, movement. Run it once a day, not more. Show the credit line &quot;Data: SportStatsAPI&quot; linking to https://sportstatsapi.com next to the data.</code></pre></figure>
+<h2 id="bundesliga-fixtures-in-my-calendar">Bundesliga fixtures in my calendar</h2>
+<figure class="code"><figcaption>Prompt</figcaption><pre><code class="language-text">Write a script that turns the next 14 days of Bundesliga fixtures from SportStatsAPI into an .ics calendar file. GET https://api.sportstatsapi.com/api/v1/soccer/matches?league_id=l3k&amp;date_from=&lt;today&gt;&amp;date_to=&lt;today+14&gt;&amp;status=scheduled, header &quot;Authorization: Bearer $SSA_API_KEY&quot;. Each event: home_team.name v away_team.name, start_at (UTC, 2 hours long), venue, and the match code as UID so a re-import updates events. Put &quot;Data: SportStatsAPI (https://sportstatsapi.com)&quot; in each description.</code></pre></figure>
+<h2 id="tip-let-the-assistant-read-the-guide">Tip: let the assistant read the guide</h2>
+<p>For anything not listed here, start your prompt with "Read https://api.sportstatsapi.com/llms.txt first." That page describes every endpoint, the plans, the codes and the x402 prices for AI models.</p>
+<h2 id="links">Links</h2>
+<ul><li><a href="../">League examples</a>: Premier League, La Liga, Serie A, Bundesliga, NBA, NFL, MLB, NHL, tennis, horse racing and more</li><li><a href="../pay-per-call/">Pay per call with x402</a></li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a> and <a href="https://account.sportstatsapi.com/signup">free sign-up</a></li></ul>
+</main>
+<footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
+</body>
+</html>

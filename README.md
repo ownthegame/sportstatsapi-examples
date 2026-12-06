@@ -9,6 +9,24 @@ Copy-paste code for the [SportStatsAPI](https://sportstatsapi.com/) sports data 
 - [NFL API examples](nfl/README.md): American football, USA, league code `l53v`, script: One NFL week of scores to JSON
 - [NHL API examples](nhl/README.md): ice hockey, USA, league code `l49f`, script: NHL results with OT and shootouts to CSV
 - [KHL API examples](khl/README.md): ice hockey, Russia, league code `l49c`, script: KHL results with OT and shootouts to CSV
+- [La Liga API examples](la-liga/README.md): football (soccer), Spain, league code `l6t`, script: La Liga table to CSV
+- [Serie A API examples](serie-a/README.md): football (soccer), Italy, league code `l4b`, script: Serie A matchday results by round
+- [Bundesliga API examples](bundesliga/README.md): football (soccer), Germany, league code `l3k`, script: Bundesliga fixtures to a calendar file
+- [Ligue 1 API examples](ligue-1/README.md): football (soccer), France, league code `l3d`, script: Ligue 1 table to a small JSON file
+- [UEFA Champions League API examples](champions-league/README.md): football (soccer), Europe, league code `l3`, script: Champions League league-phase table with zones
+- [MLS API examples](mls/README.md): football (soccer), USA, league code `l7k`, script: MLS conference tables to CSV
+- [MLB API examples](mlb/README.md): baseball, USA, league code `l2k4`, script: MLB line scores to CSV
+- [EuroLeague API examples](euroleague/README.md): basketball, Europe, league code `l1km`, script: EuroLeague results as a Markdown round-up
+- [Tennis (ATP and WTA) API examples](tennis/README.md): tennis, World, script: ATP or WTA rankings to CSV
+- [Horse racing (UK and Ireland) API examples](horse-racing/README.md): horse racing, UK and Ireland, script: Today's British and Irish race cards
+
+## No account? Pay per call
+
+AI agents and scripts can also call the API without an account or key and pay each request in USDC on Base (x402). [The step-by-step guide](pay-per-call/README.md) shows the 402 answer, the prices and working Python and JavaScript clients.
+
+## Build it with your AI assistant
+
+[Ready prompts](prompts/README.md) to paste into ChatGPT, Claude or Cursor: a live league table on your site, a pay-per-call script, the MCP server in Claude, and more.
 
 ## Quick start
 
@@ -41,7 +59,7 @@ cd sportstatsapi-examples/examples/premier-league
 python3 table_to_csv.py > table.csv
 ```
 
-> **Free plan limits.** 100 requests a day for the whole account and 5 a minute, the current season of every league, data up to 15 minutes old (live scores too), non-commercial use only, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. Over a limit the API answers HTTP 429. Past seasons, line-ups, player stats, box scores, play-by-play and odds need a [paid plan](https://sportstatsapi.com/pricing/) (from $79 a month for one sport). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. Its data is up to 15 minutes old and it has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Add a league
 
@@ -51,10 +69,12 @@ Every page is generated from one entry in `leagues.json` (league code, sport, da
 
 - [Quickstart](https://sportstatsapi.com/docs/quickstart/): first request in a few minutes, and the [API reference](https://sportstatsapi.com/docs/api/)
 - [Developer hub](https://sportstatsapi.com/developers/): free API pages per sport and an API comparison
-- [Pricing](https://sportstatsapi.com/pricing/): Free, one sport, all sports
+- [Pricing](https://sportstatsapi.com/pricing/): Free, Basic, one sport, all sports
 - [Free sign-up](https://account.sportstatsapi.com/signup)
 - [FAQ](https://sportstatsapi.com/faq/) and [terms](https://sportstatsapi.com/legal/terms/): what Free allows
 - [All covered competitions](https://sportstatsapi.com/coverage/)
+- [Pay per call with x402](pay-per-call/README.md): no account, no key, USDC on Base
+- [Prompts for your AI assistant](prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 
 Code in this repository is MIT licensed. The API data is not: it is used under the SportStatsAPI [terms](https://sportstatsapi.com/legal/terms/).
 

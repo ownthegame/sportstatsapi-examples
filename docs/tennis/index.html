@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="--YC6oyD16P7J92EvIpuj-CJdCvzZuZTfFQwmcQNudo">
+<title>Tennis (ATP and WTA) API – free JSON examples (Python, JavaScript, curl)</title>
+<meta name="description" content="Tennis API examples for the ATP and WTA tours: matches, results with set scores, live scores and the world rankings as JSON with curl, Python and JavaScript, plus a runnable rankings script. Free key.">
+<link rel="canonical" href="https://ownthegame.github.io/sportstatsapi-examples/tennis/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SportStatsAPI examples">
+<meta property="og:title" content="Tennis (ATP and WTA) API – free JSON examples (Python, JavaScript, curl)">
+<meta property="og:description" content="Tennis API examples for the ATP and WTA tours: matches, results with set scores, live scores and the world rankings as JSON with curl, Python and JavaScript, plus a runnable rankings script. Free key.">
+<meta property="og:url" content="https://ownthegame.github.io/sportstatsapi-examples/tennis/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav><a href="../">SportStatsAPI examples</a><span>/</span><span>Tennis (ATP and WTA)</span><span class="sp"></span><a href="https://sportstatsapi.com/docs/api/">API docs</a><a href="https://sportstatsapi.com/pricing/">Pricing</a><a class="btn" href="https://account.sportstatsapi.com/signup">Get a free key</a></nav></header>
+<main>
+<h1>Tennis (ATP and WTA) API – free JSON examples (Python, JavaScript, curl)</h1>
+<p>ATP and WTA matches, results with the score of every set, live scores and the singles world rankings as JSON. Tennis has no league table: every tournament is a category (<code>category_code</code>, for example the ATP Finals singles), and you filter matches by <code>tour</code> (atp, wta, challenger men, itf women, ...), <code>discipline</code> (singles, doubles) and <code>stage</code> (main, qualification).</p>
+<ul><li>Filters: <code>tour=atp</code> or <code>tour=wta</code>, <code>discipline=singles</code>, <code>category_id=&lt;category_code&gt;</code> for one tournament (sport path <code>/tennis</code>)</li><li>Free plan: the last 12 months of matches (tennis has no season), and the rankings. Players are <code>competitor1</code> and <code>competitor2</code>, each with a <code>code</code>.</li><li>League page: <a href="https://sportstatsapi.com/tennis-api/">Tennis (ATP and WTA) data API on SportStatsAPI</a></li><li>Building with an AI assistant? <a href="../prompts/">Copy a ready prompt</a> for ChatGPT, Claude or Cursor.</li></ul>
+<h2 id="setup">Setup</h2>
+<p><a href="https://account.sportstatsapi.com/signup">Sign up free</a> (confirm the e-mail link), copy your key once, and keep it out of your code: put it in an environment variable. Call the API from a server or script, never from browser code, where anyone can read the key.</p>
+<figure class="code"><figcaption>Shell</figcaption><pre><code class="language-bash">export SSA_API_KEY=sk_live_your_key_here</code></pre></figure>
+<figure class="code"><figcaption>Python setup used below (pip install requests)</figcaption><pre><code class="language-python">import os
+import requests
+
+BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;
+HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;SSA_API_KEY&#x27;]}&quot;}</code></pre></figure>
+<p>The JavaScript snippets use the built-in <code>fetch</code> of Node 18+; save them as <code>.mjs</code> files so top-level <code>await</code> works.</p>
+<h2 id="matches-of-a-date-range">Matches of a date range</h2>
+<p>ATP singles matches between two dates (inclusive, UTC). Swap <code>tour=atp</code> for <code>tour=wta</code>, or pass <code>category_id</code> for one tournament.</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/tennis/matches?tour=atp&amp;discipline=singles&amp;date_from=2026-11-15&amp;date_to=2026-11-22&quot; \
+  -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
+<figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/tennis/matches&quot;, headers=HEADERS, timeout=30,
+                 params={&quot;tour&quot;: &quot;atp&quot;, &quot;discipline&quot;: &quot;singles&quot;, &quot;date_from&quot;: &quot;2026-11-15&quot;, &quot;date_to&quot;: &quot;2026-11-22&quot;})
+r.raise_for_status()
+for m in r.json()[&quot;data&quot;]:
+    print(m[&quot;start_at&quot;], m[&quot;category_name&quot;], m[&quot;competitor1&quot;][&quot;name&quot;], &quot;vs&quot;, m[&quot;competitor2&quot;][&quot;name&quot;])</code></pre></figure>
+<figure class="code"><figcaption>JavaScript</figcaption><pre><code class="language-javascript">const BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;;
+const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
+const q = new URLSearchParams({ tour: &quot;atp&quot;, discipline: &quot;singles&quot;, date_from: &quot;2026-11-15&quot;, date_to: &quot;2026-11-22&quot; });
+const { data } = await (await fetch(`${BASE}/tennis/matches?${q}`, { headers })).json();
+for (const m of data) console.log(m.start_at, m.competitor1.name, &quot;vs&quot;, m.competitor2.name);</code></pre></figure>
+<h2 id="results-with-set-scores">Results with set scores</h2>
+<p><code>status=finished</code> keeps every final status (finished, retired, walkover). <code>set_scores</code> has one entry per set; a tie-break set reads like "7-6(4)" in <code>score</code>, with the points in <code>tiebreak1</code> and <code>tiebreak2</code>. <code>winner: true</code> marks the player who won.</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/tennis/matches?tour=wta&amp;discipline=singles&amp;status=finished&amp;date_from=2026-11-01&amp;date_to=2026-11-08&amp;order=desc&quot; \
+  -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
+<figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/tennis/matches&quot;, headers=HEADERS, timeout=30,
+                 params={&quot;tour&quot;: &quot;wta&quot;, &quot;discipline&quot;: &quot;singles&quot;, &quot;status&quot;: &quot;finished&quot;,
+                         &quot;date_from&quot;: &quot;2026-11-01&quot;, &quot;date_to&quot;: &quot;2026-11-08&quot;, &quot;order&quot;: &quot;desc&quot;})
+for m in r.json()[&quot;data&quot;]:
+    a, b = m[&quot;competitor1&quot;], m[&quot;competitor2&quot;]
+    winner, loser = (a, b) if a.get(&quot;winner&quot;) else (b, a)
+    sets = &quot; &quot;.join(s[&quot;score&quot;] for s in m.get(&quot;set_scores&quot;, {}).values())
+    print(m[&quot;start_date&quot;], winner[&quot;name&quot;], &quot;d.&quot;, loser[&quot;name&quot;], sets)</code></pre></figure>
+<figure class="code"><figcaption>JavaScript</figcaption><pre><code class="language-javascript">const BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;;
+const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
+const q = new URLSearchParams({ tour: &quot;wta&quot;, discipline: &quot;singles&quot;, status: &quot;finished&quot;, date_from: &quot;2026-11-01&quot;, date_to: &quot;2026-11-08&quot;, order: &quot;desc&quot; });
+const { data } = await (await fetch(`${BASE}/tennis/matches?${q}`, { headers })).json();
+for (const m of data) {
+  const sets = Object.values(m.set_scores ?? {}).map((s) =&gt; s.score).join(&quot; &quot;);
+  const [w, l] = m.competitor1.winner ? [m.competitor1, m.competitor2] : [m.competitor2, m.competitor1];
+  console.log(m.start_date, w.name, &quot;d.&quot;, l.name, sets);
+}</code></pre></figure>
+<h2 id="live-scores">Live scores</h2>
+<p><code>/tennis/matches/live</code> lists every match in play on every tour, so filter on <code>tour</code>. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/tennis/matches/live&quot; \
+  -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
+<figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/tennis/matches/live&quot;, headers=HEADERS, timeout=30)
+for m in r.json()[&quot;data&quot;]:
+    if m[&quot;tour&quot;] in (&quot;atp&quot;, &quot;wta&quot;):
+        print(m[&quot;status&quot;], m[&quot;competitor1&quot;][&quot;name&quot;], m[&quot;competitor1&quot;].get(&quot;sets_won&quot;), &quot;-&quot;,
+              m[&quot;competitor2&quot;].get(&quot;sets_won&quot;), m[&quot;competitor2&quot;][&quot;name&quot;])</code></pre></figure>
+<figure class="code"><figcaption>JavaScript</figcaption><pre><code class="language-javascript">const BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;;
+const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
+const { data } = await (await fetch(`${BASE}/tennis/matches/live`, { headers })).json();
+for (const m of data.filter((m) =&gt; [&quot;atp&quot;, &quot;wta&quot;].includes(m.tour))) {
+  console.log(m.status, m.competitor1.name, m.competitor1.sets_won, &quot;-&quot;, m.competitor2.sets_won, m.competitor2.name);
+}</code></pre></figure>
+<h2 id="world-rankings">World rankings</h2>
+<p>The current singles ranking of a tour: rank, player, nationality, points and the movement since the last ranking. <code>limit</code> goes up to 500; <code>country</code> keeps one country's players.</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/tennis/rankings?tour=atp&amp;limit=100&quot; \
+  -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
+<figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/tennis/rankings&quot;, headers=HEADERS, timeout=30, params={&quot;tour&quot;: &quot;atp&quot;, &quot;limit&quot;: 100})
+for p in r.json()[&quot;data&quot;]:
+    print(p[&quot;rank&quot;], p[&quot;name&quot;], p.get(&quot;nationality&quot;, &quot;&quot;), p[&quot;points&quot;])</code></pre></figure>
+<figure class="code"><figcaption>JavaScript</figcaption><pre><code class="language-javascript">const BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;;
+const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
+const { data } = await (await fetch(`${BASE}/tennis/rankings?tour=wta&amp;limit=100`, { headers })).json();
+for (const p of data) console.log(p.rank, p.name, p.points);</code></pre></figure>
+<h2 id="real-response-trimmed">Real response, trimmed</h2>
+<p>One finished ATP Finals match from <code>/tennis/matches</code> (fetched on the Free plan, some fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
+<figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
+  &quot;code&quot;: &quot;mrohk&quot;,
+  &quot;category_code&quot;: &quot;lk57&quot;,
+  &quot;category_name&quot;: &quot;Atp - Singles: Finals - Turin (World), Hard (Indoor)&quot;,
+  &quot;tour&quot;: &quot;atp&quot;,
+  &quot;discipline&quot;: &quot;singles&quot;,
+  &quot;surface&quot;: &quot;hard (indoor)&quot;,
+  &quot;status&quot;: &quot;Finished&quot;,
+  &quot;status_code&quot;: &quot;final&quot;,
+  &quot;start_at&quot;: &quot;2026-11-16T20:00:00Z&quot;,
+  &quot;competitor1&quot;: {
+    &quot;code&quot;: &quot;p3936&quot;,
+    &quot;name&quot;: &quot;D. Medvedev&quot;,
+    &quot;sets_won&quot;: 2,
+    &quot;winner&quot;: true
+  },
+  &quot;competitor2&quot;: {
+    &quot;code&quot;: &quot;p3bh7&quot;,
+    &quot;name&quot;: &quot;F. Cobolli&quot;,
+    &quot;sets_won&quot;: 0,
+    &quot;winner&quot;: false
+  },
+  &quot;set_scores&quot;: {
+    &quot;s1&quot;: {
+      &quot;competitor1&quot;: &quot;7.7&quot;,
+      &quot;competitor2&quot;: &quot;6.4&quot;,
+      &quot;score&quot;: &quot;7-6(4)&quot;,
+      &quot;tiebreak1&quot;: 7,
+      &quot;tiebreak2&quot;: 4
+    },
+    &quot;s2&quot;: {
+      &quot;competitor1&quot;: &quot;6&quot;,
+      &quot;competitor2&quot;: &quot;3&quot;,
+      &quot;score&quot;: &quot;6-3&quot;
+    }
+  }
+}</code></pre></figure>
+<p>And the first row of <code>/tennis/rankings?tour=atp</code>:</p>
+<figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
+  &quot;rank&quot;: 1,
+  &quot;player_code&quot;: &quot;p3box&quot;,
+  &quot;name&quot;: &quot;A. Zverev&quot;,
+  &quot;nationality&quot;: &quot;Germany&quot;,
+  &quot;points&quot;: 10350,
+  &quot;movement&quot;: &quot;same&quot;
+}</code></pre></figure>
+<h2 id="paging">Paging</h2>
+<p><code>limit</code> goes up to 100 (default 50); use <code>offset</code> and <code>meta.total</code> to page through longer lists.</p>
+<h2 id="runnable-example-atp-or-wta-rankings-to-csv">Runnable example: ATP or WTA rankings to CSV</h2>
+<p><a href="https://github.com/ownthegame/sportstatsapi-examples/blob/main/examples/tennis/rankings_csv.py">examples/tennis/rankings_csv.py</a>: Writes the current singles ranking of one tour (default: the top 100 of the ATP) as CSV: rank, player, player code, nationality, points and movement. One request. Python 3.8+, standard library only.</p>
+<figure class="code"><figcaption>Run</figcaption><pre><code class="language-bash">cd examples/tennis
+export SSA_API_KEY=sk_live_your_key_here
+python3 rankings_csv.py --tour wta --top 200 &gt; wta-rankings.csv</code></pre></figure>
+<aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. Its data is up to 15 minutes old and it has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
+<h2 id="links">Links</h2>
+<ul><li><a href="https://sportstatsapi.com/tennis-api/">Tennis (ATP and WTA) on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-tennis-api/">Free tennis API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li></ul>
+</main>
+<footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
+</body>
+</html>

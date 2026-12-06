@@ -5,6 +5,7 @@ NBA games, final scores with quarter-by-quarter points, live scores and the stan
 - League code: `l1jy` (sport path `/basketball`)
 - Free plan: the current season. Paid plans: every season we store (results from 2010-10-03, box scores from 2017-10-01, play-by-play from 2025-01-01, as reported by the public coverage endpoint on 2026-11-23).
 - League page: [NBA data API on SportStatsAPI](https://sportstatsapi.com/coverage/basketball/usa/nba/)
+- Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
 ## Setup
 
@@ -96,7 +97,7 @@ for (const m of data.filter((m) => m.status_code.startsWith("final"))) {
 
 ## Live scores
 
-`/basketball/matches/live` returns every live basketball match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind; poll once a minute at most (5 requests a minute is the Free cap).
+`/basketball/matches/live` returns every live basketball match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.
 
 curl:
 
@@ -272,7 +273,7 @@ export SSA_API_KEY=sk_live_your_key_here
 python3 results_to_sqlite.py --from 2026-11-20 --to 2026-11-23 --db nba.sqlite
 ```
 
-> **Free plan limits.** 100 requests a day for the whole account and 5 a minute, the current season of every league, data up to 15 minutes old (live scores too), non-commercial use only, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. Over a limit the API answers HTTP 429. Past seasons, line-ups, player stats, box scores, play-by-play and odds need a [paid plan](https://sportstatsapi.com/pricing/) (from $79 a month for one sport). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. Its data is up to 15 minutes old and it has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Links
 
@@ -280,9 +281,11 @@ python3 results_to_sqlite.py --from 2026-11-20 --to 2026-11-23 --db nba.sqlite
 - [Free basketball API](https://sportstatsapi.com/developers/free-basketball-api/)
 - [Quickstart](https://sportstatsapi.com/docs/quickstart/): first request in a few minutes, and the [API reference](https://sportstatsapi.com/docs/api/)
 - [Developer hub](https://sportstatsapi.com/developers/): free API pages per sport and an API comparison
-- [Pricing](https://sportstatsapi.com/pricing/): Free, one sport, all sports
+- [Pricing](https://sportstatsapi.com/pricing/): Free, Basic, one sport, all sports
 - [Free sign-up](https://account.sportstatsapi.com/signup)
 - [FAQ](https://sportstatsapi.com/faq/) and [terms](https://sportstatsapi.com/legal/terms/): what Free allows
 - [All covered competitions](https://sportstatsapi.com/coverage/)
+- [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
+- [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="--YC6oyD16P7J92EvIpuj-CJdCvzZuZTfFQwmcQNudo">
+<title>Pay per call with x402 – SportStatsAPI without an account</title>
+<meta name="description" content="Step by step: call the SportStatsAPI sports data API without an account or key and pay each request in USDC on Base with x402. The 402 answer, prices, Python and JavaScript clients, spend caps, troubleshooting.">
+<link rel="canonical" href="https://ownthegame.github.io/sportstatsapi-examples/pay-per-call/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SportStatsAPI examples">
+<meta property="og:title" content="Pay per call with x402 – SportStatsAPI without an account">
+<meta property="og:description" content="Step by step: call the SportStatsAPI sports data API without an account or key and pay each request in USDC on Base with x402. The 402 answer, prices, Python and JavaScript clients, spend caps, troubleshooting.">
+<meta property="og:url" content="https://ownthegame.github.io/sportstatsapi-examples/pay-per-call/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><nav><a href="../">SportStatsAPI examples</a><span>/</span><span>Pay per call with x402</span><span class="sp"></span><a href="https://sportstatsapi.com/docs/api/">API docs</a><a href="https://sportstatsapi.com/pricing/">Pricing</a><a class="btn" href="https://account.sportstatsapi.com/signup">Get a free key</a></nav></header>
+<main>
+<h1>Pay per call with x402 – SportStatsAPI without an account</h1>
+<p>SportStatsAPI's HTTP API can be paid per request instead of with a plan. Send a request without an API key and the API answers <code>402 Payment Required</code> with its price. Your x402 client pays that price in USDC on Base and sends the request again; the data comes back. There is no account, no key and no subscription. This is built for AI agents and scripts that need a few calls; for regular use a plan is cheaper.</p>
+<aside class="tip"><strong>In short.</strong> Wallet with USDC on Base, an x402 client library, a normal GET request. Lists cost 0.002 USDC, one item 0.005, a briefing 0.02 (from a prepaid balance); a single payment per call is at least 0.01 USDC. Errors are never charged.</aside>
+<h2 id="when-to-use-it-and-when-not">When to use it, and when not</h2>
+<ul><li>Use it for an AI agent or a script that makes occasional calls, where signing up for an account is in the way.</li><li>Use an API key for an app or website with regular traffic: the <a href="https://account.sportstatsapi.com/signup">Free plan</a> costs nothing (non-commercial, with the credit line), Basic and the <a href="https://sportstatsapi.com/pricing/">paid plans</a> cover every call for a monthly price. A request with a key is never charged per call.</li><li>For an AI assistant (Claude, ChatGPT, Cursor) the simplest route is the MCP server <code>https://mcp.sportstatsapi.com/mcp</code>: you sign in with a free account or send a key, and nothing is paid per call there. x402 is only for the HTTP API.</li></ul>
+<h2 id="what-you-need">What you need</h2>
+<ul><li>A wallet on Base (an Ethereum layer 2) whose private key your program can use. Make a new wallet for this and keep only a few USDC in it.</li><li>USDC on Base in that wallet (contract <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>). 1 USDC pays 100 single calls, or 500 list calls from a prepaid balance.</li><li>No ETH for gas: you sign a USDC transfer authorization, and the payment service (P2Flux, the x402 facilitator) submits it and pays the gas.</li><li>An x402 client: in Python the <code>x402</code> package (Python 3.10+), in JavaScript <code>@x402/fetch</code> with <code>@x402/evm</code> (Node 18+). In an AI assistant, an MCP wallet such as the <a href="https://agent.p2flux.com/mcp">P2Flux MCP</a> can pay x402 pages for you.</li></ul>
+<h2 id="step-1-see-the-price-no-wallet-needed">Step 1: see the price (no wallet needed)</h2>
+<p>Any paid endpoint without a key answers 402. The offers are in the JSON body and, base64-encoded, in the <code>PAYMENT-REQUIRED</code> header (the header is what x402 clients read).</p>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s -i &quot;https://api.sportstatsapi.com/api/v1/basketball/matches/live&quot;</code></pre></figure>
+<figure class="code"><figcaption>The answer: HTTP 402, body</figcaption><pre><code class="language-json">{
+  &quot;accepts&quot;: [
+    {
+      &quot;scheme&quot;: &quot;exact&quot;,
+      &quot;network&quot;: &quot;eip155:8453&quot;,
+      &quot;asset&quot;: &quot;0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&quot;,
+      &quot;amount&quot;: &quot;10000&quot;,
+      &quot;payTo&quot;: &quot;0xB616D3Ccd6F6d8c60800423Ea8B1b8D50274c26D&quot;,
+      &quot;maxTimeoutSeconds&quot;: 300,
+      &quot;extra&quot;: {
+        &quot;name&quot;: &quot;USD Coin&quot;,
+        &quot;version&quot;: &quot;2&quot;,
+        &quot;p2flux&quot;: {
+          &quot;recipient&quot;: &quot;0x04b74CCD0FE75521A8039f74cA6a062dDb73eFf0&quot;
+        }
+      }
+    },
+    {
+      &quot;scheme&quot;: &quot;batch-settlement&quot;,
+      &quot;network&quot;: &quot;eip155:8453&quot;,
+      &quot;amount&quot;: &quot;2000&quot;,
+      &quot;asset&quot;: &quot;0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&quot;,
+      &quot;payTo&quot;: &quot;0xAC03dF04f3E022ca138FD91eb6065105326E31AC&quot;,
+      &quot;maxTimeoutSeconds&quot;: 300,
+      &quot;extra&quot;: {
+        &quot;name&quot;: &quot;USD Coin&quot;,
+        &quot;version&quot;: &quot;2&quot;,
+        &quot;minDeposit&quot;: &quot;1000000&quot;,
+        &quot;receiverAuthorizer&quot;: &quot;0x93b99B014d0A510bBEF389fAcE5C9c094cF09983&quot;,
+        &quot;withdrawDelay&quot;: 86400
+      }
+    }
+  ],
+  &quot;code&quot;: &quot;PAYMENT_REQUIRED&quot;,
+  &quot;resource&quot;: {
+    &quot;mimeType&quot;: &quot;application/json&quot;,
+    &quot;url&quot;: &quot;https://api.sportstatsapi.com/api/v1/basketball/matches/live&quot;
+  },
+  &quot;success&quot;: false,
+  &quot;x402Version&quot;: 2
+}</code></pre></figure>
+<p>How to read it. <code>network</code> <code>eip155:8453</code> is Base mainnet; <code>asset</code> is USDC, which has 6 decimals, so <code>amount</code> 10000 is 0.01 USDC and 2000 is 0.002 USDC. There are two offers:</p>
+<ul><li><code>exact</code>: a single payment for this one call, settled on chain. It costs at least 0.01 USDC per call, whatever the list price.</li><li><code>batch-settlement</code>: the prepaid balance. You deposit once (<code>minDeposit</code> 1000000 = 1 USDC), and each call is then taken from the balance at the list price (here 0.002 USDC). The unused rest can be withdrawn.</li></ul>
+<h2 id="step-2-pay-from-python">Step 2: pay from Python</h2>
+<p><a href="https://github.com/ownthegame/sportstatsapi-examples/blob/main/examples/x402/pay_per_call.py">examples/x402/pay_per_call.py</a> prints today's NBA games. Install the client, set the wallet key, run it:</p>
+<figure class="code"><figcaption>Shell</figcaption><pre><code class="language-bash">pip install &quot;x402[requests,evm]&quot;
+export WALLET_PRIVATE_KEY=0x...
+python3 pay_per_call.py</code></pre></figure>
+<figure class="code"><figcaption>pay_per_call.py</figcaption><pre><code class="language-python">&quot;&quot;&quot;Pay per call with x402: today&#x27;s NBA games from SportStatsAPI, no account and no API key.
+
+Needs Python 3.10+ and a Base wallet with a little USDC (a single payment per call is 0.01 USDC).
+  pip install &quot;x402[requests,evm]&quot;
+  export WALLET_PRIVATE_KEY=0x...   # a wallet used only for this, holding only a few USDC
+  python3 pay_per_call.py
+
+The client sees the 402 answer, signs a USDC payment for the price in it and sends the request
+again with the PAYMENT-SIGNATURE header. Errors (400, 404, 5xx) are never charged.
+Data: SportStatsAPI (https://sportstatsapi.com)
+&quot;&quot;&quot;
+import os
+
+from eth_account import Account
+from x402 import x402ClientSync
+from x402.http.clients import x402_requests
+from x402.mechanisms.evm.exact.register import register_exact_evm_client
+
+URL = &quot;https://api.sportstatsapi.com/api/v1/basketball/matches?league_id=l1jy&quot;  # NBA, today (UTC)
+
+client = x402ClientSync()
+# Base mainnet only: the network SportStatsAPI&#x27;s offers name.
+register_exact_evm_client(client, Account.from_key(os.environ[&quot;WALLET_PRIVATE_KEY&quot;]), networks=&quot;eip155:8453&quot;)
+session = x402_requests(client)
+
+# X-Spend-Cap: the API refuses to settle (429 SPEND_CAP_REACHED) once this session paid 0.50 USDC in 24 h.
+r = session.get(URL, headers={&quot;X-Spend-Cap&quot;: &quot;0.50&quot;, &quot;X-Spend-Session&quot;: &quot;nba-script&quot;}, timeout=60)
+r.raise_for_status()
+for m in r.json()[&quot;data&quot;]:
+    h, a = m[&quot;home_team&quot;], m[&quot;away_team&quot;]
+    print(m[&quot;start_at&quot;], m[&quot;status&quot;], h[&quot;name&quot;], h.get(&quot;score&quot;, &quot;&quot;), &quot;-&quot;, a.get(&quot;score&quot;, &quot;&quot;), a[&quot;name&quot;])
+print(&quot;Data: SportStatsAPI (https://sportstatsapi.com)&quot;)</code></pre></figure>
+<h2 id="step-2-in-javascript">Step 2 in JavaScript</h2>
+<p><a href="https://github.com/ownthegame/sportstatsapi-examples/blob/main/examples/x402/pay_per_call.mjs">examples/x402/pay_per_call.mjs</a> prints the Premier League table. Tested with <code>@x402/fetch</code> and <code>@x402/evm</code> 2.33.</p>
+<figure class="code"><figcaption>Shell</figcaption><pre><code class="language-bash">npm install @x402/fetch @x402/evm viem
+export WALLET_PRIVATE_KEY=0x...
+node pay_per_call.mjs</code></pre></figure>
+<figure class="code"><figcaption>pay_per_call.mjs</figcaption><pre><code class="language-javascript">// Pay per call with x402: the Premier League table from SportStatsAPI, no account and no API key.
+//
+// Needs Node 18+ and a Base wallet with a little USDC (a single payment per call is 0.01 USDC).
+//   npm install @x402/fetch @x402/evm viem
+//   export WALLET_PRIVATE_KEY=0x...   # a wallet used only for this, holding only a few USDC
+//   node pay_per_call.mjs
+//
+// The wrapped fetch sees the 402 answer, signs a USDC payment for the price in it and sends the
+// request again with the PAYMENT-SIGNATURE header. Errors (400, 404, 5xx) are never charged.
+// Data: SportStatsAPI (https://sportstatsapi.com)
+import { x402Client, wrapFetchWithPayment } from &quot;@x402/fetch&quot;;
+import { ExactEvmScheme, toClientEvmSigner } from &quot;@x402/evm&quot;;
+import { createPublicClient, http } from &quot;viem&quot;;
+import { base } from &quot;viem/chains&quot;;
+import { privateKeyToAccount } from &quot;viem/accounts&quot;;
+
+const URL = &quot;https://api.sportstatsapi.com/api/v1/soccer/leagues/l30/standings&quot;; // Premier League
+
+const signer = toClientEvmSigner(
+  privateKeyToAccount(process.env.WALLET_PRIVATE_KEY),
+  createPublicClient({ chain: base, transport: http() }),
+);
+// Base mainnet only: the network SportStatsAPI&#x27;s offers name.
+const client = new x402Client().register(&quot;eip155:8453&quot;, new ExactEvmScheme(signer));
+const fetchWithPayment = wrapFetchWithPayment(fetch, client);
+
+// X-Spend-Cap: the API refuses to settle (429 SPEND_CAP_REACHED) once this session paid 0.50 USDC in 24 h.
+const res = await fetchWithPayment(URL, { headers: { &quot;X-Spend-Cap&quot;: &quot;0.50&quot;, &quot;X-Spend-Session&quot;: &quot;pl-table&quot; } });
+if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+const { data } = await res.json();
+for (const row of data.standings.tournament.team) {
+  console.log(row[&quot;@position&quot;], row[&quot;@name&quot;], row.total[&quot;@p&quot;], &quot;pts&quot;);
+}
+console.log(&quot;Data: SportStatsAPI (https://sportstatsapi.com)&quot;);</code></pre></figure>
+<p>Both examples use the single payment (<code>exact</code>, 0.01 USDC a call): it needs nothing but the wallet. For the list prices use the prepaid balance (<code>batch-settlement</code>): the P2Flux MCP pays that way, and <code>@x402/evm</code> has a batch-settlement client (<code>@x402/evm/batch-settlement/client</code>).</p>
+<h2 id="prices">Prices</h2>
+<p>Per call, in USDC, from a prepaid balance. A single payment per call costs at least 0.01.</p>
+<ul><li>Free: <code>/sports</code> and <code>/{sport}/leagues</code></li><li>0.002: lists (matches, live matches, standings, top scorers, team search, injuries, horse racing lists)</li><li>0.005: one item (a match and its stats, line-ups, injuries, play-by-play; a team or squad; a player; a race; a horse's, jockey's or trainer's form)</li><li>0.01: big tables (xG table, league team and player stats, market values, past standings, season tables)</li><li>0.02: a match or team briefing, facts, a team head-to-head</li><li>Odds: 0.01 one match, 0.02 a day's list, 0.03 one match's history</li></ul>
+<p>Every payable endpoint with its price: <a href="https://api.sportstatsapi.com/api/openapi.agents.json">openapi.agents.json</a>. Offers and sample URLs: <a href="https://api.sportstatsapi.com/.well-known/x402">/.well-known/x402</a>. The API in one page for AI models: <a href="https://api.sportstatsapi.com/llms.txt">llms.txt</a>. An endpoint that is not in openapi.agents.json needs an API key.</p>
+<h2 id="what-you-get-back">What you get back</h2>
+<ul><li>The same JSON as with a key: <code>{"success": true, "data": ..., "meta": ...}</code>. Answers carry our codes (<code>l30</code>, <code>t2s</code>, <code>m4fti</code>), not numeric ids.</li><li>Only a 200 answer is charged. A 400, 404 or 5xx answer is not, and the payment is not taken.</li><li>One payment buys one answer. A payment sent a second time gets a new 402.</li><li>Data: SportStatsAPI. If you show the data, credit it with a link to https://sportstatsapi.com.</li></ul>
+<h2 id="spend-less-and-stay-safe">Spend less and stay safe</h2>
+<ul><li><code>X-Spend-Cap: 0.50</code> (USDC) with an optional <code>X-Spend-Session: my-agent</code> stops settling once that session paid 0.50 in 24 hours: the API answers <code>429</code> with <code>SPEND_CAP_REACHED</code> and <code>Retry-After</code> instead of taking money. Without a session id the session is your IP address. Set it in every agent: a loop then cannot drain the wallet.</li><li>Repeats are free when nothing changed: every paid answer has an <code>X-Repeat-Token</code>. Send it back in the same header with the same request within 60 seconds; if the answer is byte-identical you get it free (<code>X-Payment-Waived: repeat-unchanged</code>). If the data changed (a live score, odds) it is charged as usual.</li><li>Cache what you fetch. A table changes a few times a day; live data about once a minute.</li><li>Keep the wallet key out of your code and repository (an environment variable or a secret store) and the balance small.</li></ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul><li>402 again after paying: the client did not attach a valid <code>PAYMENT-SIGNATURE</code>. Check that the wallet holds enough USDC on Base (not on Ethereum or another chain), that the client registered the network <code>eip155:8453</code>, and that you do not reuse an old payment.</li><li>The client says no offer matches: register the EVM scheme for <code>eip155:8453</code>; the Python and JavaScript examples above show how.</li><li>The client refuses to pay: the official Python and JavaScript clients cap each payment (1 USDC by default) and accept only networks you registered. Our per-call prices are far below the cap, so check the client's spend settings and its network.</li><li><code>429 SPEND_CAP_REACHED</code>: your own <code>X-Spend-Cap</code> was reached. Nothing was charged; wait for <code>Retry-After</code> or raise the cap.</li><li><code>429</code> without that code: too many requests a minute. Wait for <code>Retry-After</code>.</li><li><code>503</code> with <code>Retry-After: 60</code>: the payment service could not be reached. Nothing was served and nothing was charged; try again in a minute.</li><li><code>401</code>: you sent an API key that is not valid. With a key there is no 402: fix or remove the key.</li><li><code>404</code> or <code>400</code>: wrong id or parameter. Not charged. Ids take our codes (<code>l30</code>) or the numbers the API returns.</li></ul>
+<h2 id="ask-your-ai-to-build-it">Ask your AI to build it</h2>
+<p>Paste a <a href="../prompts/">ready prompt</a> into ChatGPT, Claude or Cursor, for example "Write a Python script that pays per call with x402 for NBA scores".</p>
+<h2 id="links">Links</h2>
+<ul><li><a href="https://sportstatsapi.com/docs/pay-per-call/">Pay per call on sportstatsapi.com</a> and the <a href="https://sportstatsapi.com/ai-agents/">AI agents page</a></li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic and the paid plans with an API key</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="../">League examples with an API key</a></li></ul>
+</main>
+<footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
+</body>
+</html>
