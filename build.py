@@ -29,7 +29,7 @@ PROMPTS = "prompts"      # copy-paste prompts for AI assistants (slug)
 
 FREE_TIP = (
     "The Free plan is for non-commercial use, with a visible credit line \"Data: SportStatsAPI\" linking to "
-    "https://sportstatsapi.com. Its data is up to 15 minutes old and it has a daily request limit for the whole "
+    "https://sportstatsapi.com. It has a daily request limit for the whole "
     "account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season "
     "with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. "
     "Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without "
