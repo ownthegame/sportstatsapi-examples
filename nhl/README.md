@@ -3,7 +3,7 @@
 NHL games, final scores by period, overtime and shootout results, live scores and the standings by conference and division as JSON. Shootout games are easy to spot: they have their own `status_code`, so you can count regulation, overtime and shootout wins without parsing text.
 
 - League code: `l49f` (sport path `/hockey`)
-- Free plan: the current season. Paid plans: every season we store (results from 2016-10-12, box scores from 2016-10-15, play-by-play from 2016-10-12, as reported by the public coverage endpoint on 2026-11-23).
+- Free plan: the current season until 31 December 2026; from 1 January 2027 matches from 3 days back to 3 days ahead and the current table. Paid plans: every season we store (results from 2016-10-12, box scores from 2016-10-15, play-by-play from 2016-10-12, as reported by the public coverage endpoint on 2026-11-23).
 - League page: [NHL data API on SportStatsAPI](https://sportstatsapi.com/coverage/hockey/usa/nhl/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -31,7 +31,7 @@ The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs
 
 ## Fixtures for a date range
 
-Upcoming NHL matches between two dates (inclusive, UTC). Without dates the list covers today only.
+Upcoming NHL matches between two dates (inclusive, UTC). Without dates the list covers today only. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -63,7 +63,7 @@ for (const m of data) console.log(m.start_at, m.home_team.name, "vs", m.away_tea
 
 ## Results
 
-Finished matches, newest first. Keep the rows whose `status_code` starts with "final". `status_code` tells how a game ended: "final" (regulation), "final_overtime" or "final_penalties" (shootout). `periods` lists P1 to P3, then OT and SO when they were played. Take the final score from `home_team.score` and `away_team.score`: in a shootout game the SO entry may be the shootout tally, so the periods do not always add up to the final.
+Finished matches, newest first. Keep the rows whose `status_code` starts with "final". `status_code` tells how a game ended: "final" (regulation), "final_overtime" or "final_penalties" (shootout). `periods` lists P1 to P3, then OT and SO when they were played. Take the final score from `home_team.score` and `away_team.score`: in a shootout game the SO entry may be the shootout tally, so the periods do not always add up to the final. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -97,7 +97,7 @@ for (const m of data.filter((m) => m.status_code.startsWith("final"))) {
 
 ## Live scores
 
-`/hockey/matches/live` returns every live ice hockey match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.
+`/hockey/matches/live` returns every live ice hockey match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most, and only while matches are on. A poll a minute is 60 requests an hour: check your plan's daily limit.
 
 curl:
 
@@ -273,7 +273,7 @@ curl -s https://api.sportstatsapi.com/api/v1/coverage/hockey/l49f
 
 ## Runnable example: NHL results with OT and shootouts to CSV
 
-[examples/nhl/results_ot_so_csv.py](../examples/nhl/results_ot_so_csv.py): Writes the finished games of a date range (default: the last 3 days, UTC) as CSV with one column that says how each game was decided: REG, OT or SO, plus the period scores. A summary line on stderr counts each kind. Python 3.8+, standard library only.
+[examples/nhl/results_ot_so_csv.py](../examples/nhl/results_ot_so_csv.py): Writes the finished games of a date range (default: the last 3 days, UTC) as CSV with one column that says how each game was decided: REG, OT or SO, plus the period scores. A summary line on stderr counts each kind. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan. Python 3.8+, standard library only.
 
 Run:
 
@@ -297,5 +297,7 @@ python3 results_ot_so_csv.py --from 2026-11-20 --to 2026-11-22 > nhl-results.csv
 - [All covered competitions](https://sportstatsapi.com/coverage/)
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
+- [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

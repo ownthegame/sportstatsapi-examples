@@ -3,7 +3,7 @@
 Race cards, runners, jockeys, trainers, the going and results for British and Irish racing as JSON. Races are listed per UTC race date and region: `region=uk` (Great Britain) and `region=ie` (Ireland); other regions include usa, australia, hk and dubai. Each race has a `code` you pass to the card and result endpoints.
 
 - Filters: `region=uk` or `region=ie`, `date=YYYY-MM-DD` (UTC race date), `future=true` (sport path `/horse-racing`)
-- Free plan: today's and coming race cards, runners, meetings and live races, and today's finished races with their results. Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds.
+- Free plan: today's and coming race cards, runners and meetings, and today's finished races with their results; live races until 31 December 2026 (from 1 January 2027 they need Basic or a paid plan). Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds.
 - League page: [Horse racing (UK and Ireland) data API on SportStatsAPI](https://sportstatsapi.com/horse-racing-api/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -31,7 +31,7 @@ The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs
 
 ## Today's races in Britain and Ireland
 
-Every race of a day for one region, in start order, with the meeting (racecourse), going, race type, distance and the number of runners. Run it twice, with `region=uk` and `region=ie`, for both countries.
+Every race of a day for one region, in start order, with the meeting (racecourse), going, race type, distance and the number of runners. Run it twice, with `region=uk` and `region=ie`, for both countries. The date is an example: use today's (UTC) or a coming date. On the Free plan a past date answers `403 PLAN_REQUIRED`.
 
 curl:
 
@@ -65,7 +65,7 @@ for (const region of ["uk", "ie"]) {
 
 ## Meetings and going
 
-One row per racecourse meeting of the day with the official going.
+One row per racecourse meeting of the day with the official going. The date is an example: use today's (UTC) or a coming date. On the Free plan a past date answers `403 PLAN_REQUIRED`.
 
 curl:
 
@@ -93,7 +93,7 @@ for (const m of data) console.log(m.meeting_name, m.going);
 
 ## One race card
 
-The card of one race by its `code`: each runner with number, age, sex, weight, jockey and trainer, plus the each-way terms. Once the race is settled, `/horse-racing/races/{code}/results` adds the finishing order (on the Free plan for today's races).
+The card of one race by its `code`: each runner with number, age, sex, weight, jockey and trainer, plus the each-way terms. Once the race is settled, `/horse-racing/races/{code}/results` adds the finishing order (on the Free plan for today's races). The code is an example from a past day: take one from today's list (a past race needs a paid plan).
 
 curl:
 
@@ -122,7 +122,7 @@ for (const run of race.runners) console.log(run.number, run.horse_name, run.jock
 
 ## Live races
 
-Races that are running or about to be settled, every region in one list: filter on `meeting.region`.
+Races that are running or about to be settled, every region in one list: filter on `meeting.region`. On the Free plan until 31 December 2026; from 1 January 2027 live races need Basic or a paid plan.
 
 curl:
 
@@ -240,7 +240,7 @@ JSON:
 
 ## Runnable example: Today's British and Irish race cards
 
-[examples/horse-racing/todays_cards.py](../examples/horse-racing/todays_cards.py): Lists today's races in Britain and Ireland by meeting, with the going and start times (two requests). With `--race CODE` it prints that race's card with every runner, jockey and trainer. Python 3.8+, standard library only.
+[examples/horse-racing/todays_cards.py](../examples/horse-racing/todays_cards.py): Lists today's races in Britain and Ireland by meeting, with the going and start times (two requests). With `--race CODE` it prints that race's card with every runner, jockey and trainer. Take the code from today's list: the example code is from a past day, and past races need a paid plan. Python 3.8+, standard library only.
 
 Run:
 
@@ -264,5 +264,7 @@ python3 todays_cards.py --race m2jeyh
 - [All covered competitions](https://sportstatsapi.com/coverage/)
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
+- [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

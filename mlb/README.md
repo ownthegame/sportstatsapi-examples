@@ -3,7 +3,7 @@
 MLB games, final scores with the line score (runs per inning, hits and errors), live scores and the standings by league and division as JSON. The season runs from late March to the World Series in late October or early November; the 2027 schedule is not in the API yet, so the examples below use the dates of the 2026 World Series. Change the dates to in-season ones once the season starts. First pitch is in UTC, so a night game on the East Coast is on the next UTC date.
 
 - League code: `l2k4` (sport path `/baseball`)
-- Free plan: the current season. Paid plans: every season we store (results from 2016-04-03, box scores from 2016-08-11, play-by-play from 2026-10-04, as reported by the public coverage endpoint on 2026-12-06).
+- Free plan: the current season until 31 December 2026; from 1 January 2027 matches from 3 days back to 3 days ahead and the current table. Paid plans: every season we store (results from 2016-04-03, box scores from 2016-08-11, play-by-play from 2026-10-04, as reported by the public coverage endpoint on 2026-12-06).
 - League page: [MLB data API on SportStatsAPI](https://sportstatsapi.com/coverage/baseball/usa/mlb/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -31,7 +31,7 @@ The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs
 
 ## Fixtures for a date range
 
-Upcoming MLB matches between two dates (inclusive, UTC). Without dates the list covers today only.
+Upcoming MLB matches between two dates (inclusive, UTC). Without dates the list covers today only. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -63,7 +63,7 @@ for (const m of data) console.log(m.start_at, m.home_team.name, "vs", m.away_tea
 
 ## Results
 
-Finished matches, newest first. Keep the rows whose `status_code` starts with "final". A finished game has `status` "Finished" and `status_code` "final"; a game that went to extra innings has `status_code` "final_overtime" and one `periods` entry "EX" with every extra inning together. `inning_scores` has the same runs plus `hits` and `errors`.
+Finished matches, newest first. Keep the rows whose `status_code` starts with "final". A finished game has `status` "Finished" and `status_code` "final"; a game that went to extra innings has `status_code` "final_overtime" and one `periods` entry "EX" with every extra inning together. `inning_scores` has the same runs plus `hits` and `errors`. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -97,7 +97,7 @@ for (const m of data.filter((m) => m.status_code.startsWith("final"))) {
 
 ## Live scores
 
-`/baseball/matches/live` returns every live baseball match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.
+`/baseball/matches/live` returns every live baseball match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most, and only while matches are on. A poll a minute is 60 requests an hour: check your plan's daily limit.
 
 curl:
 
@@ -295,7 +295,7 @@ curl -s https://api.sportstatsapi.com/api/v1/coverage/baseball/l2k4
 
 ## Runnable example: MLB line scores to CSV
 
-[examples/mlb/line_scores_csv.py](../examples/mlb/line_scores_csv.py): Writes the finished games of a date range as CSV with runs per inning, extra innings, hits and errors, the classic line score. Default: the last 3 days (UTC); in the off-season pass the dates of the games you want. Python 3.8+, standard library only.
+[examples/mlb/line_scores_csv.py](../examples/mlb/line_scores_csv.py): Writes the finished games of a date range as CSV with runs per inning, extra innings, hits and errors, the classic line score. Default: the last 3 days (UTC); in the off-season pass the dates of the games you want (the example run is the 2026 World Series). From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan. Python 3.8+, standard library only.
 
 Run:
 
@@ -319,5 +319,7 @@ python3 line_scores_csv.py --from 2026-10-20 --to 2026-10-29 > world-series.csv
 - [All covered competitions](https://sportstatsapi.com/coverage/)
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
+- [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

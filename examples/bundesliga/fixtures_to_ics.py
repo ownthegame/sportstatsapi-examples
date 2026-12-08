@@ -1,7 +1,8 @@
 """Bundesliga fixtures to an .ics calendar file with the SportStatsAPI free plan.
 
     export SSA_API_KEY=sk_live_...     # free key: https://account.sportstatsapi.com/signup
-    python3 fixtures_to_ics.py --days 14 > bundesliga.ics
+    python3 fixtures_to_ics.py --days 3 > bundesliga.ics   # Free plan from 1 Jan 2027: 3 days at most;
+                                                       # --days 14 needs Basic or a paid plan
 
 Import the file into Google Calendar, Outlook or Apple Calendar. The match code is the event UID,
 so importing a newer file updates the events instead of adding copies.
@@ -13,6 +14,7 @@ import json
 import os
 import sys
 import urllib.parse
+import urllib.error
 import urllib.request
 
 BASE = "https://api.sportstatsapi.com/api/v1"
@@ -23,8 +25,12 @@ def get(path: str, **params) -> dict:
     key = os.environ.get("SSA_API_KEY") or sys.exit("Set SSA_API_KEY (free key: https://account.sportstatsapi.com/signup)")
     url = f"{BASE}{path}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}", "User-Agent": "sportstatsapi-examples/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:  # HTTPError 429 = over the Free limit, try later
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:  # 401 bad key, 403 not in your plan, 429 over a limit: the body says which
+        wait = e.headers.get("Retry-After")
+        sys.exit(f"HTTP {e.code}{f' (retry after {wait} s)' if wait else ''}: {e.read().decode(errors='replace')[:500]}")
 
 
 def ics_time(t: dt.datetime) -> str:
@@ -37,7 +43,7 @@ def esc(s: str) -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--days", type=int, default=14)
+    p.add_argument("--days", type=int, default=3, help="days ahead; more than 3 needs Basic or a paid plan from 1 Jan 2027")
     a = p.parse_args()
     today = dt.datetime.now(dt.timezone.utc).date()
 

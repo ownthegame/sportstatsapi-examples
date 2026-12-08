@@ -115,7 +115,7 @@
     "script": {
       "file": "results_to_sqlite.py",
       "title": "NBA results into SQLite",
-      "about": "Pulls the finished games of a date range (default: the last 3 days, UTC) and upserts them into a local SQLite file keyed by the match `code`, with the quarter scores as JSON. Run it every morning and the table grows into your own season log; running it twice never creates duplicates.",
+      "about": "Pulls the finished games of a date range (default: the last 3 days, UTC) and upserts them into a local SQLite file keyed by the match `code`, with the quarter scores as JSON. Run it every morning and the table grows into your own season log; running it twice never creates duplicates. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan.",
       "run": "python3 results_to_sqlite.py --from 2026-11-20 --to 2026-11-23 --db nba.sqlite"
     },
     "sample_match": {
@@ -227,7 +227,7 @@
     "script": {
       "file": "week_scores_json.py",
       "title": "One NFL week of scores to JSON",
-      "about": "Fetches every finished game between two dates (default: the last 7 days, UTC) and writes a compact JSON file: teams, final score, quarter scores and kickoff time. Small enough to ship with a static site or a bot.",
+      "about": "Fetches every finished game between two dates (default: the last 3 days, UTC) and writes a compact JSON file: teams, final score, quarter scores and kickoff time. Small enough to ship with a static site or a bot. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan.",
       "run": "python3 week_scores_json.py --from 2026-11-19 --to 2026-11-24 --out week.json"
     },
     "sample_match": {
@@ -340,7 +340,7 @@
     "script": {
       "file": "results_ot_so_csv.py",
       "title": "NHL results with OT and shootouts to CSV",
-      "about": "Writes the finished games of a date range (default: the last 3 days, UTC) as CSV with one column that says how each game was decided: REG, OT or SO, plus the period scores. A summary line on stderr counts each kind.",
+      "about": "Writes the finished games of a date range (default: the last 3 days, UTC) as CSV with one column that says how each game was decided: REG, OT or SO, plus the period scores. A summary line on stderr counts each kind. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan.",
       "run": "python3 results_ot_so_csv.py --from 2026-11-20 --to 2026-11-22 > nhl-results.csv"
     },
     "sample_match": {
@@ -462,7 +462,7 @@
     "script": {
       "file": "results_ot_so_csv.py",
       "title": "KHL results with OT and shootouts to CSV",
-      "about": "Writes the finished KHL games of a date range (default: the last 3 days, UTC) as CSV with how each game was decided (REG, OT or SO) and the period scores. It is the NHL script with another league code: change `LEAGUE` to use it for any hockey league.",
+      "about": "Writes the finished KHL games of a date range (default: the last 3 days, UTC) as CSV with how each game was decided (REG, OT or SO) and the period scores. It is the NHL script with another league code: change `LEAGUE` to use it for any hockey league. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan.",
       "run": "python3 results_ot_so_csv.py --from 2026-11-20 --to 2026-11-22 > khl-results.csv"
     },
     "sample_match": {
@@ -666,7 +666,7 @@
     "script": {
       "file": "matchday_results.py",
       "title": "Serie A matchday results by round",
-      "about": "Fetches the finished matches of a date range (default: the last 4 days, UTC), groups them by `round` and prints each matchday with its scores. Use it for a weekly round-up post or a newsletter.",
+      "about": "Fetches the finished matches of a date range (default: the last 3 days, UTC), groups them by `round` and prints each matchday with its scores. Use it for a weekly round-up post or a newsletter. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan.",
       "run": "python3 matchday_results.py --from 2026-11-28 --to 2026-12-01"
     },
     "sample_match": {
@@ -756,8 +756,8 @@
     "script": {
       "file": "fixtures_to_ics.py",
       "title": "Bundesliga fixtures to a calendar file",
-      "about": "Writes the coming fixtures of a date range (default: the next 14 days) as an .ics file that Google Calendar, Outlook and Apple Calendar import. Each event is one match with its venue; the match `code` is the event UID, so a second import updates instead of duplicating.",
-      "run": "python3 fixtures_to_ics.py --days 14 > bundesliga.ics"
+      "about": "Writes the coming fixtures of a date range (default: the next 3 days) as an .ics file that Google Calendar, Outlook and Apple Calendar import. Each event is one match with its venue; the match `code` is the event UID, so a second import updates instead of duplicating. On the Free plan from 1 January 2027 that is the limit; `--days 14` needs Basic or a paid plan.",
+      "run": "python3 fixtures_to_ics.py --days 3 > bundesliga.ics"
     },
     "sample_match": {
       "code": "m98cw",
@@ -1129,7 +1129,7 @@
     "script": {
       "file": "line_scores_csv.py",
       "title": "MLB line scores to CSV",
-      "about": "Writes the finished games of a date range as CSV with runs per inning, extra innings, hits and errors, the classic line score. Default: the last 3 days (UTC); in the off-season pass the dates of the games you want.",
+      "about": "Writes the finished games of a date range as CSV with runs per inning, extra innings, hits and errors, the classic line score. Default: the last 3 days (UTC); in the off-season pass the dates of the games you want (the example run is the 2026 World Series). From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan.",
       "run": "python3 line_scores_csv.py --from 2026-10-20 --to 2026-10-29 > world-series.csv"
     },
     "sample_match": {
@@ -1273,7 +1273,7 @@
     "script": {
       "file": "results_markdown.py",
       "title": "EuroLeague results as a Markdown round-up",
-      "about": "Fetches the finished games of a date range (default: the last 7 days, UTC) and prints a Markdown list with the scores and the quarter scores, ready to paste into a blog post, a GitHub page or a Discord message.",
+      "about": "Fetches the finished games of a date range (default: the last 3 days, UTC) and prints a Markdown list with the scores and the quarter scores, ready to paste into a blog post, a GitHub page or a Discord message. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan.",
       "run": "python3 results_markdown.py --from 2026-11-27 --to 2026-12-05 > round.md"
     },
     "sample_match": {
@@ -1363,19 +1363,19 @@
     "intro": "ATP and WTA matches, results with the score of every set, live scores and the singles world rankings as JSON. Tennis has no league table: every tournament is a category (`category_code`, for example the ATP Finals singles), and you filter matches by `tour` (atp, wta, challenger men, itf women, ...), `discipline` (singles, doubles) and `stage` (main, qualification).",
     "bullets": [
       "Filters: `tour=atp` or `tour=wta`, `discipline=singles`, `category_id=<category_code>` for one tournament (sport path `/tennis`)",
-      "Free plan: the last 12 months of matches (tennis has no season), and the rankings. Players are `competitor1` and `competitor2`, each with a `code`."
+      "Free plan: the last 12 months of matches until 31 December 2026 (tennis has no season); from 1 January 2027 matches from 3 days back to 3 days ahead. The rankings are on every plan. Players are `competitor1` and `competitor2`, each with a `code`."
     ],
     "calls": [
       {
         "title": "Matches of a date range",
-        "text": "ATP singles matches between two dates (inclusive, UTC). Swap `tour=atp` for `tour=wta`, or pass `category_id` for one tournament.",
+        "text": "ATP singles matches between two dates (inclusive, UTC). Swap `tour=atp` for `tour=wta`, or pass `category_id` for one tournament. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC); a date outside it answers `403 PLAN_REQUIRED`.",
         "curl": "curl -s \"https://api.sportstatsapi.com/api/v1/tennis/matches?tour=atp&discipline=singles&date_from=2026-11-15&date_to=2026-11-22\" \\\n  -H \"Authorization: Bearer $SSA_API_KEY\"",
         "py": "r = requests.get(f\"{BASE}/tennis/matches\", headers=HEADERS, timeout=30,\n                 params={\"tour\": \"atp\", \"discipline\": \"singles\", \"date_from\": \"2026-11-15\", \"date_to\": \"2026-11-22\"})\nr.raise_for_status()\nfor m in r.json()[\"data\"]:\n    print(m[\"start_at\"], m[\"category_name\"], m[\"competitor1\"][\"name\"], \"vs\", m[\"competitor2\"][\"name\"])",
         "js": "const BASE = \"https://api.sportstatsapi.com/api/v1\";\nconst headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };\nconst q = new URLSearchParams({ tour: \"atp\", discipline: \"singles\", date_from: \"2026-11-15\", date_to: \"2026-11-22\" });\nconst { data } = await (await fetch(`${BASE}/tennis/matches?${q}`, { headers })).json();\nfor (const m of data) console.log(m.start_at, m.competitor1.name, \"vs\", m.competitor2.name);"
       },
       {
         "title": "Results with set scores",
-        "text": "`status=finished` keeps every final status (finished, retired, walkover). `set_scores` has one entry per set; a tie-break set reads like \"7-6(4)\" in `score`, with the points in `tiebreak1` and `tiebreak2`. `winner: true` marks the player who won.",
+        "text": "`status=finished` keeps every final status (finished, retired, walkover). `set_scores` has one entry per set; a tie-break set reads like \"7-6(4)\" in `score`, with the points in `tiebreak1` and `tiebreak2`. `winner: true` marks the player who won. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC); a date outside it answers `403 PLAN_REQUIRED`.",
         "curl": "curl -s \"https://api.sportstatsapi.com/api/v1/tennis/matches?tour=wta&discipline=singles&status=finished&date_from=2026-11-01&date_to=2026-11-08&order=desc\" \\\n  -H \"Authorization: Bearer $SSA_API_KEY\"",
         "py": "r = requests.get(f\"{BASE}/tennis/matches\", headers=HEADERS, timeout=30,\n                 params={\"tour\": \"wta\", \"discipline\": \"singles\", \"status\": \"finished\",\n                         \"date_from\": \"2026-11-01\", \"date_to\": \"2026-11-08\", \"order\": \"desc\"})\nfor m in r.json()[\"data\"]:\n    a, b = m[\"competitor1\"], m[\"competitor2\"]\n    winner, loser = (a, b) if a.get(\"winner\") else (b, a)\n    sets = \" \".join(s[\"score\"] for s in m.get(\"set_scores\", {}).values())\n    print(m[\"start_date\"], winner[\"name\"], \"d.\", loser[\"name\"], sets)",
         "js": "const BASE = \"https://api.sportstatsapi.com/api/v1\";\nconst headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };\nconst q = new URLSearchParams({ tour: \"wta\", discipline: \"singles\", status: \"finished\", date_from: \"2026-11-01\", date_to: \"2026-11-08\", order: \"desc\" });\nconst { data } = await (await fetch(`${BASE}/tennis/matches?${q}`, { headers })).json();\nfor (const m of data) {\n  const sets = Object.values(m.set_scores ?? {}).map((s) => s.score).join(\" \");\n  const [w, l] = m.competitor1.winner ? [m.competitor1, m.competitor2] : [m.competitor2, m.competitor1];\n  console.log(m.start_date, w.name, \"d.\", l.name, sets);\n}"
@@ -1461,33 +1461,33 @@
     "intro": "Race cards, runners, jockeys, trainers, the going and results for British and Irish racing as JSON. Races are listed per UTC race date and region: `region=uk` (Great Britain) and `region=ie` (Ireland); other regions include usa, australia, hk and dubai. Each race has a `code` you pass to the card and result endpoints.",
     "bullets": [
       "Filters: `region=uk` or `region=ie`, `date=YYYY-MM-DD` (UTC race date), `future=true` (sport path `/horse-racing`)",
-      "Free plan: today's and coming race cards, runners, meetings and live races, and today's finished races with their results. Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds."
+      "Free plan: today's and coming race cards, runners and meetings, and today's finished races with their results; live races until 31 December 2026 (from 1 January 2027 they need Basic or a paid plan). Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds."
     ],
     "calls": [
       {
         "title": "Today's races in Britain and Ireland",
-        "text": "Every race of a day for one region, in start order, with the meeting (racecourse), going, race type, distance and the number of runners. Run it twice, with `region=uk` and `region=ie`, for both countries.",
+        "text": "Every race of a day for one region, in start order, with the meeting (racecourse), going, race type, distance and the number of runners. Run it twice, with `region=uk` and `region=ie`, for both countries. The date is an example: use today's (UTC) or a coming date. On the Free plan a past date answers `403 PLAN_REQUIRED`.",
         "curl": "curl -s \"https://api.sportstatsapi.com/api/v1/horse-racing/races?region=uk&date=2026-12-06\" \\\n  -H \"Authorization: Bearer $SSA_API_KEY\"",
         "py": "for region in (\"uk\", \"ie\"):\n    r = requests.get(f\"{BASE}/horse-racing/races\", headers=HEADERS, timeout=30,\n                     params={\"region\": region, \"date\": \"2026-12-06\"})\n    r.raise_for_status()\n    for race in r.json()[\"data\"]:\n        print(race[\"start_utc\"], race[\"meeting\"][\"name\"], race[\"race_name\"], race[\"runners_count\"], \"runners\")",
         "js": "const BASE = \"https://api.sportstatsapi.com/api/v1\";\nconst headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };\nfor (const region of [\"uk\", \"ie\"]) {\n  const q = new URLSearchParams({ region, date: \"2026-12-06\" });\n  const { data } = await (await fetch(`${BASE}/horse-racing/races?${q}`, { headers })).json();\n  for (const race of data) console.log(race.start_utc, race.meeting.name, race.race_name, race.runners_count);\n}"
       },
       {
         "title": "Meetings and going",
-        "text": "One row per racecourse meeting of the day with the official going.",
+        "text": "One row per racecourse meeting of the day with the official going. The date is an example: use today's (UTC) or a coming date. On the Free plan a past date answers `403 PLAN_REQUIRED`.",
         "curl": "curl -s \"https://api.sportstatsapi.com/api/v1/horse-racing/meetings?region=ie&date=2026-12-06\" \\\n  -H \"Authorization: Bearer $SSA_API_KEY\"",
         "py": "r = requests.get(f\"{BASE}/horse-racing/meetings\", headers=HEADERS, timeout=30, params={\"region\": \"ie\", \"date\": \"2026-12-06\"})\nfor m in r.json()[\"data\"]:\n    print(m[\"meeting_name\"], m[\"going\"])",
         "js": "const BASE = \"https://api.sportstatsapi.com/api/v1\";\nconst headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };\nconst { data } = await (await fetch(`${BASE}/horse-racing/meetings?region=ie&date=2026-12-06`, { headers })).json();\nfor (const m of data) console.log(m.meeting_name, m.going);"
       },
       {
         "title": "One race card",
-        "text": "The card of one race by its `code`: each runner with number, age, sex, weight, jockey and trainer, plus the each-way terms. Once the race is settled, `/horse-racing/races/{code}/results` adds the finishing order (on the Free plan for today's races).",
+        "text": "The card of one race by its `code`: each runner with number, age, sex, weight, jockey and trainer, plus the each-way terms. Once the race is settled, `/horse-racing/races/{code}/results` adds the finishing order (on the Free plan for today's races). The code is an example from a past day: take one from today's list (a past race needs a paid plan).",
         "curl": "curl -s \"https://api.sportstatsapi.com/api/v1/horse-racing/races/m2jeyh\" \\\n  -H \"Authorization: Bearer $SSA_API_KEY\"",
         "py": "race = requests.get(f\"{BASE}/horse-racing/races/m2jeyh\", headers=HEADERS, timeout=30).json()[\"data\"]\nprint(race[\"meeting\"][\"name\"], race[\"race_name\"], race[\"distance\"], race[\"meeting\"].get(\"going\", \"\"))\nfor run in race[\"runners\"]:\n    print(run[\"number\"], run[\"horse_name\"], run[\"jockey\"][\"name\"], run[\"trainer\"][\"name\"])",
         "js": "const BASE = \"https://api.sportstatsapi.com/api/v1\";\nconst headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };\nconst { data: race } = await (await fetch(`${BASE}/horse-racing/races/m2jeyh`, { headers })).json();\nfor (const run of race.runners) console.log(run.number, run.horse_name, run.jockey.name, run.trainer.name);"
       },
       {
         "title": "Live races",
-        "text": "Races that are running or about to be settled, every region in one list: filter on `meeting.region`.",
+        "text": "Races that are running or about to be settled, every region in one list: filter on `meeting.region`. On the Free plan until 31 December 2026; from 1 January 2027 live races need Basic or a paid plan.",
         "curl": "curl -s \"https://api.sportstatsapi.com/api/v1/horse-racing/races/live\" \\\n  -H \"Authorization: Bearer $SSA_API_KEY\"",
         "py": "r = requests.get(f\"{BASE}/horse-racing/races/live\", headers=HEADERS, timeout=30)\nfor race in r.json()[\"data\"]:\n    if race[\"meeting\"][\"region\"] in (\"uk\", \"ie\"):\n        print(race[\"meeting\"][\"name\"], race[\"race_name\"], race[\"status\"])",
         "js": "const BASE = \"https://api.sportstatsapi.com/api/v1\";\nconst headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };\nconst { data } = await (await fetch(`${BASE}/horse-racing/races/live`, { headers })).json();\nfor (const race of data.filter((r) => [\"uk\", \"ie\"].includes(r.meeting.region))) console.log(race.meeting.name, race.race_name, race.status);"
@@ -1567,7 +1567,7 @@
     "script": {
       "file": "todays_cards.py",
       "title": "Today's British and Irish race cards",
-      "about": "Lists today's races in Britain and Ireland by meeting, with the going and start times (two requests). With `--race CODE` it prints that race's card with every runner, jockey and trainer.",
+      "about": "Lists today's races in Britain and Ireland by meeting, with the going and start times (two requests). With `--race CODE` it prints that race's card with every runner, jockey and trainer. Take the code from today's list: the example code is from a past day, and past races need a paid plan.",
       "run": "python3 todays_cards.py\npython3 todays_cards.py --race m2jeyh"
     }
   }

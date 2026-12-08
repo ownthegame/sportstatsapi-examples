@@ -3,7 +3,7 @@
 Fixtures, results, live scores and the table of Italy's Serie A as JSON. Every match carries its round ("Week 13"), so one matchday is easy to group even when its games spread from Friday to Monday.
 
 - League code: `l4b` (sport path `/soccer`)
-- Free plan: the current season. Paid plans: every season we store (results from 2016-08-20, box scores from 2026-04-04, as reported by the public coverage endpoint on 2026-12-06).
+- Free plan: the current season until 31 December 2026; from 1 January 2027 matches from 3 days back to 3 days ahead and the current table. Paid plans: every season we store (results from 2016-08-20, box scores from 2026-04-04, as reported by the public coverage endpoint on 2026-12-06).
 - League page: [Serie A data API on SportStatsAPI](https://sportstatsapi.com/coverage/soccer/italy/serie-a/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -31,7 +31,7 @@ The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs
 
 ## Fixtures for a date range
 
-Upcoming Serie A matches between two dates (inclusive, UTC). Without dates the list covers today only.
+Upcoming Serie A matches between two dates (inclusive, UTC). Without dates the list covers today only. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -63,7 +63,7 @@ for (const m of data) console.log(m.start_at, m.home_team.name, "vs", m.away_tea
 
 ## Results
 
-Finished matches, newest first. Keep the rows whose `status_code` starts with "final". A finished league match has `status` "FT" and `status_code` "final". `periods` holds the first-half score and the full-time score (`cumulative: true` means it is the score after 90 minutes, not the goals of the second half).
+Finished matches, newest first. Keep the rows whose `status_code` starts with "final". A finished league match has `status` "FT" and `status_code` "final". `periods` holds the first-half score and the full-time score (`cumulative: true` means it is the score after 90 minutes, not the goals of the second half). The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -97,7 +97,7 @@ for (const m of data.filter((m) => m.status_code.startsWith("final"))) {
 
 ## Live scores
 
-`/soccer/matches/live` returns every live football (soccer) match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.
+`/soccer/matches/live` returns every live football (soccer) match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most, and only while matches are on. A poll a minute is 60 requests an hour: check your plan's daily limit.
 
 curl:
 
@@ -237,7 +237,7 @@ curl -s https://api.sportstatsapi.com/api/v1/coverage/soccer/l4b
 
 ## Runnable example: Serie A matchday results by round
 
-[examples/serie-a/matchday_results.py](../examples/serie-a/matchday_results.py): Fetches the finished matches of a date range (default: the last 4 days, UTC), groups them by `round` and prints each matchday with its scores. Use it for a weekly round-up post or a newsletter. Python 3.8+, standard library only.
+[examples/serie-a/matchday_results.py](../examples/serie-a/matchday_results.py): Fetches the finished matches of a date range (default: the last 3 days, UTC), groups them by `round` and prints each matchday with its scores. Use it for a weekly round-up post or a newsletter. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan. Python 3.8+, standard library only.
 
 Run:
 
@@ -261,5 +261,7 @@ python3 matchday_results.py --from 2026-11-28 --to 2026-12-01
 - [All covered competitions](https://sportstatsapi.com/coverage/)
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
+- [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)
