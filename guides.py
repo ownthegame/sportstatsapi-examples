@@ -55,8 +55,8 @@ def x402_blocks(md: bool) -> list:
               "and the API answers `402 Payment Required` with its price. Your x402 client pays that price in USDC on Base "
               "and sends the request again; the data comes back. There is no account, no key and no subscription. "
               "This is built for AI agents and scripts that need a few calls; for regular use a plan is cheaper."),
-        ("note", "In short.", "Wallet with USDC on Base, an x402 client library, a normal GET request. Lists cost 0.002 USDC, "
-                              "one item 0.005, a briefing 0.02 (from a prepaid balance); a single payment per call is at least 0.01 USDC. "
+        ("note", "In short.", "Wallet with USDC on Base, an x402 client library, a normal GET request. Each call has a small "
+                              f"price in USDC, listed in [openapi.agents.json]({AGENTS_OPENAPI}) and [/.well-known/x402]({WELL_KNOWN}). "
                               "Errors are never charged."),
         ("h2", "When to use it, and when not"),
         ("ul", [
@@ -98,16 +98,7 @@ def x402_blocks(md: bool) -> list:
               "use the prepaid balance (`batch-settlement`): the P2Flux MCP pays that way, and `@x402/evm` has a batch-settlement client "
               "(`@x402/evm/batch-settlement/client`)."),
         ("h2", "Prices"),
-        ("p", "Per call, in USDC, from a prepaid balance. A single payment per call costs at least 0.01."),
-        ("ul", [
-            "Free: `/sports` and `/{sport}/leagues`",
-            "0.002: lists (matches, live matches, standings, top scorers, team search, injuries, horse racing lists)",
-            "0.005: one item (a match and its stats, line-ups, injuries, play-by-play; a team or squad; a player; a race; a horse's, jockey's or trainer's form)",
-            "0.01: big tables (xG table, league team and player stats, market values, past standings, season tables)",
-            "0.02: a match or team briefing, facts, a team head-to-head",
-            "Odds: 0.01 one match, 0.02 a day's list, 0.03 one match's history",
-        ]),
-        ("p", f"Every payable endpoint with its price: [openapi.agents.json]({AGENTS_OPENAPI}). Offers and sample URLs: "
+        ("p", f"Every payable endpoint with its current price: [openapi.agents.json]({AGENTS_OPENAPI}). Offers and sample URLs: "
               f"[/.well-known/x402]({WELL_KNOWN}). The API in one page for AI models: [llms.txt]({LLMS}). An endpoint that is not "
               "in openapi.agents.json needs an API key."),
         ("h2", "What you get back"),
@@ -159,7 +150,8 @@ def prompts_blocks(md: bool) -> list:
          "Add a live Premier League table to my website using SportStatsAPI. Fetch it on the server from "
          f"GET {API}/soccer/leagues/l30/standings with the header \"Authorization: Bearer $SSA_API_KEY\" "
          "(rows are in data.standings.tournament.team; keys start with @, e.g. @position, @name, total.@p for points). "
-         + key_rule + "Cache the answer for 10 minutes and render position, team, played, goal difference and points. "
+         + key_rule + "Cache the answer for an hour (a table changes a few times a day, and the Free plan has a small daily request limit) "
+         "and render position, team, played, goal difference and points. "
          f"{CREDIT} API guide: {LLMS}"),
         ("A Python script that pays per call with x402 for NBA scores",
          "Write a Python script that pays per call with x402 for today's NBA scores from SportStatsAPI, without an API key. "
@@ -171,11 +163,13 @@ def prompts_blocks(md: bool) -> list:
          f"Connect the SportStatsAPI MCP server to Claude. The server is {MCP} (streamable HTTP). In Claude Code run: "
          f"claude mcp add --transport http sportstats {MCP} and then /mcp to sign in (a free account works, no card). "
          "In Claude on the web or Desktop add it as a custom connector with that address. Then show me the Bundesliga table "
-         "and this weekend's fixtures using the tools find_leagues, get_standings and get_matches."),
+         "and the fixtures of the next 3 days using the tools find_leagues, get_standings and get_matches "
+         "(from 1 January 2027 the Free plan reads matches from 3 days back to 3 days ahead)."),
         ("SportStatsAPI in Cursor or VS Code (MCP)",
          "Add the SportStatsAPI MCP server to my editor's mcp.json: server name \"sportstats\", url "
          f"\"{MCP}\", header \"Authorization: Bearer <my SportStatsAPI key>\" read from an environment variable, not pasted into the file. "
-         "Then use it to list today's live soccer matches with get_live_matches."),
+         "Then use it to list today's soccer matches with get_matches, and the live ones with get_live_matches "
+         "(live scores: on Free until 31 December 2026, from 1 January 2027 on Basic or a paid plan)."),
         ("Today's UK and Irish race cards on a page",
          "Build a small server-rendered page with today's British and Irish horse races from SportStatsAPI. "
          f"GET {API}/horse-racing/races?region=uk&date=<today, UTC> and the same with region=ie, header "
@@ -187,10 +181,12 @@ def prompts_blocks(md: bool) -> list:
          f"GET {API}/tennis/rankings?tour=atp&limit=100 and tour=wta, header \"Authorization: Bearer $SSA_API_KEY\"; each row has rank, "
          f"name, player_code, nationality, points, movement. Run it once a day, not more. {CREDIT}"),
         ("Bundesliga fixtures in my calendar",
-         "Write a script that turns the next 14 days of Bundesliga fixtures from SportStatsAPI into an .ics calendar file. "
-         f"GET {API}/soccer/matches?league_id=l3k&date_from=<today>&date_to=<today+14>&status=scheduled, header "
+         "Write a script that turns the next 3 days of Bundesliga fixtures from SportStatsAPI into an .ics calendar file "
+         "(the Free plan from 1 January 2027 reads 3 days ahead at most; make the number of days a setting, more days need Basic or a paid plan). "
+         f"GET {API}/soccer/matches?league_id=l3k&date_from=<today>&date_to=<today+3>&status=scheduled, header "
          "\"Authorization: Bearer $SSA_API_KEY\". Each event: home_team.name v away_team.name, start_at (UTC, 2 hours long), venue, "
-         "and the match code as UID so a re-import updates events. Put \"Data: SportStatsAPI (https://sportstatsapi.com)\" in each description."),
+         "and the match code as UID so a re-import updates events. On HTTP 403 or 429 print the error body (it says what the plan lacks or when to retry). "
+         "Put \"Data: SportStatsAPI (https://sportstatsapi.com)\" in each description."),
     ]
     b = [
         ("p", "Short prompts to paste into ChatGPT, Claude, Cursor or any AI coding assistant. Each one is self-contained: it names "
@@ -198,6 +194,7 @@ def prompts_blocks(md: bool) -> list:
               f"Get a key with the [free sign-up]({SIGNUP}), or pay per call with x402 ([guide]({_link('pay-per-call', md)}))."),
         ("note", "Before you paste.", "The API key (sk_live_...) is secret: keep it in an environment variable on a server. "
                                       "The Free plan is for non-commercial use with the visible credit line \"Data: SportStatsAPI\"; "
+                                      "from 1 January 2027 it reads matches from 3 days back to 3 days ahead and has no live scores. "
                                       f"Basic and the [paid plans]({PRICING}) allow commercial use."),
     ]
     for title, text in prompts:
@@ -205,7 +202,8 @@ def prompts_blocks(md: bool) -> list:
     b += [
         ("h2", "Tip: let the assistant read the guide"),
         ("p", f"For anything not listed here, start your prompt with \"Read {LLMS} first.\" That page describes every endpoint, "
-              "the plans, the codes and the x402 prices for AI models."),
+              "the plans, the codes and the x402 prices for AI models. Coding assistants working in a clone of this repository "
+              f"read [AGENTS.md]({'../AGENTS.md' if md else REPO + '/blob/main/AGENTS.md'})."),
         ("h2", "Links"),
         ("ul", [
             f"[League examples](../{'README.md' if md else ''}): Premier League, La Liga, Serie A, Bundesliga, NBA, NFL, MLB, NHL, tennis, horse racing and more",

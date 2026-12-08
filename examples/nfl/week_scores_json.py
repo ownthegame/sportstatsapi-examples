@@ -2,6 +2,8 @@
 
     export SSA_API_KEY=sk_live_...     # free key: https://account.sportstatsapi.com/signup
     python3 week_scores_json.py --from 2026-11-19 --to 2026-11-24 --out week.json
+    # Without --from/--to: the last 3 days. From 1 Jan 2027 the Free plan reads only dates within 3 days
+    # of today; older dates like these need Basic (current season) or a paid plan.
 
 Match answers have no week number: a week is a date range in UTC (Thursday to Tuesday
 catches the Monday night game, which ends after midnight UTC).
@@ -13,6 +15,7 @@ import json
 import os
 import sys
 import urllib.parse
+import urllib.error
 import urllib.request
 
 BASE = "https://api.sportstatsapi.com/api/v1"
@@ -23,14 +26,18 @@ def get(path: str, **params) -> dict:
     key = os.environ.get("SSA_API_KEY") or sys.exit("Set SSA_API_KEY (free key: https://account.sportstatsapi.com/signup)")
     url = f"{BASE}{path}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}", "User-Agent": "sportstatsapi-examples/1.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:  # HTTPError 429 = over the Free limit, try later
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:  # 401 bad key, 403 not in your plan, 429 over a limit: the body says which
+        wait = e.headers.get("Retry-After")
+        sys.exit(f"HTTP {e.code}{f' (retry after {wait} s)' if wait else ''}: {e.read().decode(errors='replace')[:500]}")
 
 
 def main() -> None:
     today = dt.datetime.now(dt.timezone.utc).date()
     p = argparse.ArgumentParser()
-    p.add_argument("--from", dest="date_from", default=str(today - dt.timedelta(days=7)))
+    p.add_argument("--from", dest="date_from", default=str(today - dt.timedelta(days=3)))  # Free plan from 1 Jan 2027: 3 days back at most
     p.add_argument("--to", dest="date_to", default=str(today))
     p.add_argument("--out", default="week.json")
     a = p.parse_args()

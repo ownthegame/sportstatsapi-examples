@@ -3,7 +3,7 @@
 Fixtures, results, live scores and the table of the German Bundesliga as JSON. Kick-off times come as UTC in `start_at`: convert them to Europe/Berlin for a German audience (Saturday 15:30 local is 14:30 UTC in winter).
 
 - League code: `l3k` (sport path `/soccer`)
-- Free plan: the current season. Paid plans: every season we store (results from 2016-08-26, box scores from 2026-04-04, as reported by the public coverage endpoint on 2026-12-06).
+- Free plan: the current season until 31 December 2026; from 1 January 2027 matches from 3 days back to 3 days ahead and the current table. Paid plans: every season we store (results from 2016-08-26, box scores from 2026-04-04, as reported by the public coverage endpoint on 2026-12-06).
 - League page: [Bundesliga data API on SportStatsAPI](https://sportstatsapi.com/coverage/soccer/germany/bundesliga/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -31,7 +31,7 @@ The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs
 
 ## Fixtures for a date range
 
-Upcoming Bundesliga matches between two dates (inclusive, UTC). Without dates the list covers today only.
+Upcoming Bundesliga matches between two dates (inclusive, UTC). Without dates the list covers today only. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -63,7 +63,7 @@ for (const m of data) console.log(m.start_at, m.home_team.name, "vs", m.away_tea
 
 ## Results
 
-Finished matches, newest first. Keep the rows whose `status_code` starts with "final". A finished league match has `status` "FT" and `status_code` "final". `periods` holds the first-half score and the full-time score (`cumulative: true` means it is the score after 90 minutes, not the goals of the second half).
+Finished matches, newest first. Keep the rows whose `status_code` starts with "final". A finished league match has `status` "FT" and `status_code` "final". `periods` holds the first-half score and the full-time score (`cumulative: true` means it is the score after 90 minutes, not the goals of the second half). The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -97,7 +97,7 @@ for (const m of data.filter((m) => m.status_code.startsWith("final"))) {
 
 ## Live scores
 
-`/soccer/matches/live` returns every live football (soccer) match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.
+`/soccer/matches/live` returns every live football (soccer) match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most, and only while matches are on. A poll a minute is 60 requests an hour: check your plan's daily limit.
 
 curl:
 
@@ -157,28 +157,28 @@ for (const row of data.standings.tournament.team) {
 }
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One finished Bundesliga match from `/soccer/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished Bundesliga match from `/soccer/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "m98cw",
+  "code": "m007t",
   "league_code": "l3k",
   "status": "FT",
   "status_code": "final",
   "start_at": "2026-11-28T14:30:00Z",
   "round": "Week 11",
   "home_team": {
-    "code": "t78",
-    "name": "Paderborn",
+    "code": "tga",
+    "name": "Northbridge",
     "score": 8
   },
   "away_team": {
-    "code": "t7u",
-    "name": "Schalke",
+    "code": "t2n",
+    "name": "Eastvale",
     "score": 1
   },
   "periods": [
@@ -208,7 +208,7 @@ JSON:
 ```json
 {
   "@position": "1",
-  "@name": "Bayern Munich",
+  "@name": "Riverton",
   "@recent_form": "WDDWD",
   "overall": {
     "@gp": "12",
@@ -237,17 +237,17 @@ curl -s https://api.sportstatsapi.com/api/v1/coverage/soccer/l3k
 
 ## Runnable example: Bundesliga fixtures to a calendar file
 
-[examples/bundesliga/fixtures_to_ics.py](../examples/bundesliga/fixtures_to_ics.py): Writes the coming fixtures of a date range (default: the next 14 days) as an .ics file that Google Calendar, Outlook and Apple Calendar import. Each event is one match with its venue; the match `code` is the event UID, so a second import updates instead of duplicating. Python 3.8+, standard library only.
+[examples/bundesliga/fixtures_to_ics.py](../examples/bundesliga/fixtures_to_ics.py): Writes the coming fixtures of a date range (default: the next 3 days) as an .ics file that Google Calendar, Outlook and Apple Calendar import. Each event is one match with its venue; the match `code` is the event UID, so a second import updates instead of duplicating. On the Free plan from 1 January 2027 that is the limit; `--days 14` needs Basic or a paid plan. Python 3.8+, standard library only.
 
 Run:
 
 ```bash
 cd examples/bundesliga
 export SSA_API_KEY=sk_live_your_key_here
-python3 fixtures_to_ics.py --days 14 > bundesliga.ics
+python3 fixtures_to_ics.py --days 3 > bundesliga.ics
 ```
 
-> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Links
 
@@ -261,5 +261,7 @@ python3 fixtures_to_ics.py --days 14 > bundesliga.ics
 - [All covered competitions](https://sportstatsapi.com/coverage/)
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
+- [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

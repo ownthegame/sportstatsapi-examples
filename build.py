@@ -23,6 +23,14 @@ FAQ = "https://sportstatsapi.com/faq/"
 TERMS = "https://sportstatsapi.com/legal/terms/"
 COVERAGE = "https://sportstatsapi.com/coverage/"
 DEVELOPERS = "https://sportstatsapi.com/developers/"
+AI_AGENTS = "https://sportstatsapi.com/ai-agents/"
+LLMS = "https://sportstatsapi.com/llms.txt"
+PRICING_MD = "https://sportstatsapi.com/pricing.md"
+CAPABILITIES = "https://sportstatsapi.com/capabilities.json"
+API_LLMS = "https://api.sportstatsapi.com/llms.txt"
+OPENAPI = "https://api.sportstatsapi.com/swagger/doc.json"
+# Sample answers below are synthetic (owner, SSA-002-FINAL): fictional names and codes, the real answer's shape.
+SYNTHETIC = "**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. "
 
 GUIDE = "pay-per-call"   # x402 guide page (slug)
 PROMPTS = "prompts"      # copy-paste prompts for AI assistants (slug)
@@ -32,9 +40,16 @@ FREE_TIP = (
     "https://sportstatsapi.com. It has a daily request limit for the whole "
     "account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season "
     "with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. "
-    "Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without "
+    f"[Basic]({PRICING}) is one sport for commercial use without "
     f"the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan]({PRICING}). "
     "Cache what you fetch: a table changes a few times a day, not every minute."
+)
+
+# Free v4 (from 1 January 2027): match dates within 3 days of today. The example dates below are fixed.
+DATES_NOTE = (
+    "The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within "
+    "3 days of today (UTC), and a list without dates covers that window; a date outside it answers "
+    "`403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too."
 )
 
 
@@ -105,7 +120,7 @@ def calls(lg: dict) -> list:
     js_head = 'const BASE = "https://api.sportstatsapi.com/api/v1";\nconst headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };\n'
     return [
         ("Fixtures for a date range",
-         f"Upcoming {lg['name']} matches between two dates (inclusive, UTC). Without dates the list covers today only.",
+         f"Upcoming {lg['name']} matches between two dates (inclusive, UTC). Without dates the list covers today only. {DATES_NOTE}",
          f'curl -s "{API}/{s}/matches?league_id={c}&date_from={fa}&date_to={fb}" \\\n  {auth}',
          f'r = requests.get(f"{{BASE}}/{s}/matches", headers=HEADERS, timeout=30,\n'
          f'                 params={{"league_id": "{c}", "date_from": "{fa}", "date_to": "{fb}"}})\n'
@@ -116,7 +131,7 @@ def calls(lg: dict) -> list:
          f'const {{ data }} = await res.json();\n'
          f'for (const m of data) console.log(m.start_at, m.home_team.name, "vs", m.away_team.name);'),
         ("Results",
-         f"Finished matches, newest first. Keep the rows whose `status_code` starts with \"final\". {lg['results_note']}",
+         f"Finished matches, newest first. Keep the rows whose `status_code` starts with \"final\". {lg['results_note']} {DATES_NOTE}",
          f'curl -s "{API}/{s}/matches?league_id={c}&date_from={ra}&date_to={rb}&order=desc" \\\n  {auth}',
          f'r = requests.get(f"{{BASE}}/{s}/matches", headers=HEADERS, timeout=30,\n'
          f'                 params={{"league_id": "{c}", "date_from": "{ra}", "date_to": "{rb}", "order": "desc"}})\n'
@@ -130,7 +145,8 @@ def calls(lg: dict) -> list:
         ("Live scores",
          f"`/{s}/matches/live` returns every live {lg['sport_label']} match of all leagues in one list, so filter on `league_code`. "
          "On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores "
-         "need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.",
+         "need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most, and only while "
+         "matches are on. A poll a minute is 60 requests an hour: check your plan's daily limit.",
          f'curl -s "{API}/{s}/matches/live" \\\n  {auth}',
          f'r = requests.get(f"{{BASE}}/{s}/matches/live", headers=HEADERS, timeout=30)\n'
          f'live = [m for m in r.json()["data"] if m["league_code"] == "{c}"]\n'
@@ -166,7 +182,8 @@ def league_blocks(lg: dict, md: bool) -> list:
     script_link = (f"../{script_path}" if md else f"{REPO}/blob/main/{script_path}") if script else ""
     facts = lg.get("bullets") or [
         f"League code: `{c}` (sport path `/{s}`)",
-        f"Free plan: the current season. Paid plans: every season we store ({history_line(lg['coverage'])}, as reported by the public coverage endpoint on {lg['coverage']['checked']}).",
+        f"Free plan: the current season until 31 December 2026; from 1 January 2027 matches from 3 days back to 3 days ahead "
+        f"and the current table. Paid plans: every season we store ({history_line(lg['coverage'])}, as reported by the public coverage endpoint on {lg['coverage']['checked']}).",
     ]
     prompts = f"../{PROMPTS}/README.md" if md else f"../{PROMPTS}/"
     b = [
@@ -187,8 +204,8 @@ def league_blocks(lg: dict, md: bool) -> list:
         b += [("h2", title), ("p", text),
               ("code", "bash", "curl", curl), ("code", "python", "Python", py), ("code", "javascript", "JavaScript", js)]
     b += [
-        ("h2", "Real response, trimmed"),
-        ("p", lg.get("sample_match_text") or f"One finished {lg['name']} match from `/{s}/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`."),
+        ("h2", "Example response (synthetic)"),
+        ("p", SYNTHETIC + (lg.get("sample_match_text") or f"One finished {lg['name']} match from `/{s}/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.")),
         ("code", "json", "JSON", json.dumps(lg["sample_match"], indent=2, ensure_ascii=False)),
         ("p", lg.get("sample_standings_text") or "And the first row of the standings (structure kept, other rows cut):"),
         ("code", "json", "JSON", json.dumps(lg["sample_standings"], indent=2, ensure_ascii=False)),
@@ -225,7 +242,15 @@ def links_list(lg: dict | None = None, md: bool = False) -> list:
         f"[All covered competitions]({COVERAGE})",
         f"[Pay per call with x402]({page(GUIDE)}): no account, no key, USDC on Base",
         f"[Prompts for your AI assistant]({page(PROMPTS)}): build with SportStatsAPI in ChatGPT, Claude or Cursor",
+        f"[AI agents and MCP]({AI_AGENTS}): the MCP server for AI assistants and pay per call",
+        f"For AI models: [llms.txt]({LLMS}), [pricing.md]({PRICING_MD}), [capabilities.json]({CAPABILITIES}), the [API guide]({API_LLMS}) and the [OpenAPI file]({OPENAPI})",
     ]
+    if not lg:  # repo-level files, on the index only
+        blob = "" if md else f"{REPO}/blob/main/"
+        items += [
+            f"[AGENTS.md]({blob}AGENTS.md): instructions for AI coding assistants working with this repository",
+            f"[DATA-NOTICE.md]({blob}DATA-NOTICE.md): what the MIT licence covers and what it does not (data, logos)",
+        ]
     return items
 
 
@@ -239,7 +264,8 @@ def index_blocks(leagues: list, md: bool) -> list:
     return [
         ("p", f"Copy-paste code for the [SportStatsAPI]({SSA}) sports data API: fixtures, results, live scores and standings "
               "for popular leagues in curl, Python and JavaScript, plus one small runnable script per league. "
-              "All examples work with a free key."),
+              "The examples work with a free key; from 1 January 2027 the Free plan reads matches from 3 days back to 3 days "
+              "ahead and has no live scores, and the examples say where you need Basic or a paid plan."),
         ("h2", "Leagues"),
         ("ul", rows),
         ("h2", "No account? Pay per call"),
@@ -254,7 +280,7 @@ def index_blocks(leagues: list, md: bool) -> list:
             "Put it in an environment variable: `export SSA_API_KEY=sk_live_...`",
             "Send it as a bearer token. Every call is a GET under `https://api.sportstatsapi.com/api/v1`.",
         ]),
-        ("code", "bash", "curl: today's live hockey scores", f'curl -s "{API}/hockey/matches/live" \\\n  -H "Authorization: Bearer $SSA_API_KEY"'),
+        ("code", "bash", "curl: today's hockey games", f'curl -s "{API}/hockey/matches" \\\n  -H "Authorization: Bearer $SSA_API_KEY"'),
         ("p", "Find any league's code without a key: `/coverage/{sport}/{league}` takes our code or the competition key."),
         ("code", "bash", "curl (no key)", f"curl -s {API}/coverage/soccer/england--premier-league"),
         ("p", "Then run a script, for example the Premier League table to CSV:"),
@@ -265,7 +291,8 @@ def index_blocks(leagues: list, md: bool) -> list:
               "Add an entry, run `python3 build.py`, and the page, its README and the sitemap are written."),
         ("h2", "Links"),
         ("ul", links_list(md=md)),
-        ("p", "Code in this repository is MIT licensed. The API data is not: it is used under the SportStatsAPI [terms](" + TERMS + ")."),
+        ("p", "Code in this repository is MIT licensed. The API data is not: it is used under the SportStatsAPI [terms](" + TERMS + "). "
+              f"Details: [DATA-NOTICE.md]({'' if md else REPO + '/blob/main/'}DATA-NOTICE.md)."),
     ]
 
 

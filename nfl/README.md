@@ -3,7 +3,7 @@
 NFL schedule, final scores by quarter, live scores and the standings by conference and division as JSON. Match answers carry no week number, so a week of games is simply a date range: Thursday to the following Tuesday in UTC catches the Thursday, Sunday and Monday night games.
 
 - League code: `l53v` (sport path `/american-football`)
-- Free plan: the current season. Paid plans: every season we store (results from 2016-09-09, box scores from 2016-09-11, play-by-play from 2016-09-09, as reported by the public coverage endpoint on 2026-11-23).
+- Free plan: the current season until 31 December 2026; from 1 January 2027 matches from 3 days back to 3 days ahead and the current table. Paid plans: every season we store (results from 2016-09-09, box scores from 2016-09-11, play-by-play from 2016-09-09, as reported by the public coverage endpoint on 2026-11-23).
 - League page: [NFL data API on SportStatsAPI](https://sportstatsapi.com/coverage/american-football/usa/nfl/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -31,7 +31,7 @@ The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs
 
 ## Fixtures for a date range
 
-Upcoming NFL matches between two dates (inclusive, UTC). Without dates the list covers today only.
+Upcoming NFL matches between two dates (inclusive, UTC). Without dates the list covers today only. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -63,7 +63,7 @@ for (const m of data) console.log(m.start_at, m.home_team.name, "vs", m.away_tea
 
 ## Results
 
-Finished matches, newest first. Keep the rows whose `status_code` starts with "final". A finished game has `status` "Finished" and `status_code` "final"; a game that went to overtime gets an OT entry in `periods`.
+Finished matches, newest first. Keep the rows whose `status_code` starts with "final". A finished game has `status` "Finished" and `status_code` "final"; a game that went to overtime gets an OT entry in `periods`. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers `403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too.
 
 curl:
 
@@ -97,7 +97,7 @@ for (const m of data.filter((m) => m.status_code.startsWith("final"))) {
 
 ## Live scores
 
-`/american-football/matches/live` returns every live American football match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.
+`/american-football/matches/live` returns every live American football match of all leagues in one list, so filter on `league_code`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most, and only while matches are on. A poll a minute is 60 requests an hour: check your plan's daily limit.
 
 curl:
 
@@ -161,27 +161,27 @@ for (const conf of data.standings.category.league) {
 }
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One finished NFL match from `/american-football/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished NFL match from `/american-football/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "mn17c",
+  "code": "minaz",
   "league_code": "l53v",
   "status": "Finished",
   "status_code": "final",
   "start_at": "2026-11-20T01:15:00Z",
   "home_team": {
-    "code": "t1025",
-    "name": "Houston Texans",
+    "code": "torfs",
+    "name": "Northbridge",
     "score": 26
   },
   "away_team": {
-    "code": "t102d",
-    "name": "Indianapolis Colts",
+    "code": "t3cmf",
+    "name": "Eastvale",
     "score": 3
   },
   "periods": [
@@ -228,8 +228,8 @@ JSON:
           "team": [
             {
               "position": "1",
-              "name": "Buffalo Bills",
-              "display_name": "Buffalo Bills",
+              "name": "Riverton",
+              "display_name": "Riverton",
               "won": "8",
               "lost": "1",
               "ties": "0",
@@ -242,7 +242,7 @@ JSON:
               "points_against": "199",
               "difference": "+88",
               "streak": "W5",
-              "code": "t101x"
+              "code": "txmbi"
             }
           ]
         }
@@ -264,7 +264,7 @@ curl -s https://api.sportstatsapi.com/api/v1/coverage/american-football/l53v
 
 ## Runnable example: One NFL week of scores to JSON
 
-[examples/nfl/week_scores_json.py](../examples/nfl/week_scores_json.py): Fetches every finished game between two dates (default: the last 7 days, UTC) and writes a compact JSON file: teams, final score, quarter scores and kickoff time. Small enough to ship with a static site or a bot. Python 3.8+, standard library only.
+[examples/nfl/week_scores_json.py](../examples/nfl/week_scores_json.py): Fetches every finished game between two dates (default: the last 3 days, UTC) and writes a compact JSON file: teams, final score, quarter scores and kickoff time. Small enough to ship with a static site or a bot. From 1 January 2027 the Free plan reads only dates within 3 days of today: older dates need Basic (current season) or a paid plan. Python 3.8+, standard library only.
 
 Run:
 
@@ -274,7 +274,7 @@ export SSA_API_KEY=sk_live_your_key_here
 python3 week_scores_json.py --from 2026-11-19 --to 2026-11-24 --out week.json
 ```
 
-> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Links
 
@@ -288,5 +288,7 @@ python3 week_scores_json.py --from 2026-11-19 --to 2026-11-24 --out week.json
 - [All covered competitions](https://sportstatsapi.com/coverage/)
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
+- [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

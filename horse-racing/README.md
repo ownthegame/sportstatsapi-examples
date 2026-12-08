@@ -3,7 +3,7 @@
 Race cards, runners, jockeys, trainers, the going and results for British and Irish racing as JSON. Races are listed per UTC race date and region: `region=uk` (Great Britain) and `region=ie` (Ireland); other regions include usa, australia, hk and dubai. Each race has a `code` you pass to the card and result endpoints.
 
 - Filters: `region=uk` or `region=ie`, `date=YYYY-MM-DD` (UTC race date), `future=true` (sport path `/horse-racing`)
-- Free plan: today's and coming race cards, runners, meetings and live races, and today's finished races with their results. Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds.
+- Free plan: today's and coming race cards, runners and meetings, and today's finished races with their results; live races until 31 December 2026 (from 1 January 2027 they need Basic or a paid plan). Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds.
 - League page: [Horse racing (UK and Ireland) data API on SportStatsAPI](https://sportstatsapi.com/horse-racing-api/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -31,7 +31,7 @@ The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs
 
 ## Today's races in Britain and Ireland
 
-Every race of a day for one region, in start order, with the meeting (racecourse), going, race type, distance and the number of runners. Run it twice, with `region=uk` and `region=ie`, for both countries.
+Every race of a day for one region, in start order, with the meeting (racecourse), going, race type, distance and the number of runners. Run it twice, with `region=uk` and `region=ie`, for both countries. The date is an example: use today's (UTC) or a coming date. On the Free plan a past date answers `403 PLAN_REQUIRED`.
 
 curl:
 
@@ -65,7 +65,7 @@ for (const region of ["uk", "ie"]) {
 
 ## Meetings and going
 
-One row per racecourse meeting of the day with the official going.
+One row per racecourse meeting of the day with the official going. The date is an example: use today's (UTC) or a coming date. On the Free plan a past date answers `403 PLAN_REQUIRED`.
 
 curl:
 
@@ -93,7 +93,7 @@ for (const m of data) console.log(m.meeting_name, m.going);
 
 ## One race card
 
-The card of one race by its `code`: each runner with number, age, sex, weight, jockey and trainer, plus the each-way terms. Once the race is settled, `/horse-racing/races/{code}/results` adds the finishing order (on the Free plan for today's races).
+The card of one race by its `code`: each runner with number, age, sex, weight, jockey and trainer, plus the each-way terms. Once the race is settled, `/horse-racing/races/{code}/results` adds the finishing order (on the Free plan for today's races). The code is an example from a past day: take one from today's list (a past race needs a paid plan).
 
 curl:
 
@@ -122,7 +122,7 @@ for (const run of race.runners) console.log(run.number, run.horse_name, run.jock
 
 ## Live races
 
-Races that are running or about to be settled, every region in one list: filter on `meeting.region`.
+Races that are running or about to be settled, every region in one list: filter on `meeting.region`. On the Free plan until 31 December 2026; from 1 January 2027 live races need Basic or a paid plan.
 
 curl:
 
@@ -149,25 +149,25 @@ const { data } = await (await fetch(`${BASE}/horse-racing/races/live`, { headers
 for (const race of data.filter((r) => ["uk", "ie"].includes(r.meeting.region))) console.log(race.meeting.name, race.race_name, race.status);
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One Irish race card from `/horse-racing/races/{code}` (fetched on the Free plan in the morning before the race, runners cut to two). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One Irish race card from `/horse-racing/races/{code}` (fetched on the Free plan in the morning before the race, runners cut to two). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "m2jeyh",
+  "code": "m9clfj",
   "meeting": {
-    "code": "lb0h",
+    "code": "lnpc",
     "name": "Cork",
     "region": "ie",
     "going": "Yielding to Soft",
     "date": "2026-12-06"
   },
-  "race_name": "Race 1 Irish Stallion Farms EBF Fillies Academy Hurdle",
+  "race_name": "Race 1 Example Fillies Hurdle",
   "race_type": {
-    "code": "jumps",
+    "code": "jrf2s",
     "obstacle": "hurdle",
     "label": "Hurdle"
   },
@@ -183,37 +183,37 @@ JSON:
   "runners_count": 6,
   "runners": [
     {
-      "code": "h6p02",
-      "horse_name": "Glenageary",
+      "code": "hpnow",
+      "horse_name": "Sample Star",
       "number": "1",
       "status": "runner",
       "age": "3",
       "gender": "filly",
       "weight": "67",
       "jockey": {
-        "code": "j7fq",
-        "name": "Danny Mullins"
+        "code": "jdgn",
+        "name": "J. Example"
       },
       "trainer": {
-        "code": "r17p",
-        "name": "W P Mullins"
+        "code": "rbjk",
+        "name": "K. Sample"
       }
     },
     {
-      "code": "hd9y5",
-      "horse_name": "Lupe Lamora",
+      "code": "h91om",
+      "horse_name": "Example Dancer",
       "number": "2",
       "status": "runner",
       "age": "3",
       "gender": "filly",
       "weight": "67",
       "jockey": {
-        "code": "jpnp",
-        "name": "Josh Williamson"
+        "code": "jv4a",
+        "name": "L. Placeholder"
       },
       "trainer": {
-        "code": "rpqx",
-        "name": "Ian Patrick Donoghue"
+        "code": "ruxf",
+        "name": "M. Demo"
       }
     }
   ]
@@ -226,7 +226,7 @@ JSON:
 
 ```json
 {
-  "meeting_code": "l9nx",
+  "meeting_code": "lmnz",
   "meeting_name": "Huntingdon",
   "region": "uk",
   "going": "Good (Good to Soft in places)",
@@ -240,7 +240,7 @@ JSON:
 
 ## Runnable example: Today's British and Irish race cards
 
-[examples/horse-racing/todays_cards.py](../examples/horse-racing/todays_cards.py): Lists today's races in Britain and Ireland by meeting, with the going and start times (two requests). With `--race CODE` it prints that race's card with every runner, jockey and trainer. Python 3.8+, standard library only.
+[examples/horse-racing/todays_cards.py](../examples/horse-racing/todays_cards.py): Lists today's races in Britain and Ireland by meeting, with the going and start times (two requests). With `--race CODE` it prints that race's card with every runner, jockey and trainer. Take the code from today's list: the example code is from a past day, and past races need a paid plan. Python 3.8+, standard library only.
 
 Run:
 
@@ -251,7 +251,7 @@ python3 todays_cards.py
 python3 todays_cards.py --race m2jeyh
 ```
 
-> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Links
 
@@ -264,5 +264,7 @@ python3 todays_cards.py --race m2jeyh
 - [All covered competitions](https://sportstatsapi.com/coverage/)
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
+- [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

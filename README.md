@@ -1,6 +1,6 @@
 # SportStatsAPI examples – sports data API code for Python, JavaScript and curl
 
-Copy-paste code for the [SportStatsAPI](https://sportstatsapi.com/) sports data API: fixtures, results, live scores and standings for popular leagues in curl, Python and JavaScript, plus one small runnable script per league. All examples work with a free key.
+Copy-paste code for the [SportStatsAPI](https://sportstatsapi.com/) sports data API: fixtures, results, live scores and standings for popular leagues in curl, Python and JavaScript, plus one small runnable script per league. The examples work with a free key; from 1 January 2027 the Free plan reads matches from 3 days back to 3 days ahead and has no live scores, and the examples say where you need Basic or a paid plan.
 
 ## Leagues
 
@@ -34,10 +34,10 @@ AI agents and scripts can also call the API without an account or key and pay ea
 - Put it in an environment variable: `export SSA_API_KEY=sk_live_...`
 - Send it as a bearer token. Every call is a GET under `https://api.sportstatsapi.com/api/v1`.
 
-curl: today's live hockey scores:
+curl: today's hockey games:
 
 ```bash
-curl -s "https://api.sportstatsapi.com/api/v1/hockey/matches/live" \
+curl -s "https://api.sportstatsapi.com/api/v1/hockey/matches" \
   -H "Authorization: Bearer $SSA_API_KEY"
 ```
 
@@ -59,7 +59,7 @@ cd sportstatsapi-examples/examples/premier-league
 python3 table_to_csv.py > table.csv
 ```
 
-> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Add a league
 
@@ -75,7 +75,11 @@ Every page is generated from one entry in `leagues.json` (league code, sport, da
 - [All covered competitions](https://sportstatsapi.com/coverage/)
 - [Pay per call with x402](pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
+- [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- [AGENTS.md](AGENTS.md): instructions for AI coding assistants working with this repository
+- [DATA-NOTICE.md](DATA-NOTICE.md): what the MIT licence covers and what it does not (data, logos)
 
-Code in this repository is MIT licensed. The API data is not: it is used under the SportStatsAPI [terms](https://sportstatsapi.com/legal/terms/).
+Code in this repository is MIT licensed. The API data is not: it is used under the SportStatsAPI [terms](https://sportstatsapi.com/legal/terms/). Details: [DATA-NOTICE.md](DATA-NOTICE.md).
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

@@ -20,7 +20,7 @@
 <main>
 <h1>UEFA Champions League API – free JSON examples (Python, JavaScript, curl)</h1>
 <p>UEFA Champions League fixtures, results, live scores and the league-phase table as JSON. One league code covers the whole competition: the league phase and the knock-out rounds. <code>round</code> names the phase and matchday ("League Phase - Week 5").</p>
-<ul><li>League code: <code>l3</code> (sport path <code>/soccer</code>)</li><li>Free plan: the current season. Paid plans: every season we store (results from 2016-06-28, box scores from 2026-04-07, as reported by the public coverage endpoint on 2026-12-06).</li><li>League page: <a href="https://sportstatsapi.com/coverage/soccer/europe/champions-league/">UEFA Champions League data API on SportStatsAPI</a></li><li>Building with an AI assistant? <a href="../prompts/">Copy a ready prompt</a> for ChatGPT, Claude or Cursor.</li></ul>
+<ul><li>League code: <code>l3</code> (sport path <code>/soccer</code>)</li><li>Free plan: the current season until 31 December 2026; from 1 January 2027 matches from 3 days back to 3 days ahead and the current table. Paid plans: every season we store (results from 2016-06-28, box scores from 2026-04-07, as reported by the public coverage endpoint on 2026-12-06).</li><li>League page: <a href="https://sportstatsapi.com/coverage/soccer/europe/champions-league/">UEFA Champions League data API on SportStatsAPI</a></li><li>Building with an AI assistant? <a href="../prompts/">Copy a ready prompt</a> for ChatGPT, Claude or Cursor.</li></ul>
 <h2 id="setup">Setup</h2>
 <p><a href="https://account.sportstatsapi.com/signup">Sign up free</a> (confirm the e-mail link), copy your key once, and keep it out of your code: put it in an environment variable. Call the API from a server or script, never from browser code, where anyone can read the key.</p>
 <figure class="code"><figcaption>Shell</figcaption><pre><code class="language-bash">export SSA_API_KEY=sk_live_your_key_here</code></pre></figure>
@@ -31,7 +31,7 @@ BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;
 HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;SSA_API_KEY&#x27;]}&quot;}</code></pre></figure>
 <p>The JavaScript snippets use the built-in <code>fetch</code> of Node 18+; save them as <code>.mjs</code> files so top-level <code>await</code> works.</p>
 <h2 id="fixtures-for-a-date-range">Fixtures for a date range</h2>
-<p>Upcoming UEFA Champions League matches between two dates (inclusive, UTC). Without dates the list covers today only.</p>
+<p>Upcoming UEFA Champions League matches between two dates (inclusive, UTC). Without dates the list covers today only. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers <code>403 PLAN_REQUIRED</code>. Basic reads the current season, the paid plans past seasons too.</p>
 <figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/soccer/matches?league_id=l3&amp;date_from=2026-12-08&amp;date_to=2026-12-10&quot; \
   -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
 <figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/soccer/matches&quot;, headers=HEADERS, timeout=30,
@@ -46,7 +46,7 @@ const res = await fetch(`${BASE}/soccer/matches?${q}`, { headers });
 const { data } = await res.json();
 for (const m of data) console.log(m.start_at, m.home_team.name, &quot;vs&quot;, m.away_team.name);</code></pre></figure>
 <h2 id="results">Results</h2>
-<p>Finished matches, newest first. Keep the rows whose <code>status_code</code> starts with "final". A finished league match has <code>status</code> "FT" and <code>status_code</code> "final". <code>periods</code> holds the first-half score and the full-time score (<code>cumulative: true</code> means it is the score after 90 minutes, not the goals of the second half). In a knock-out tie each leg is its own match; a match decided on penalties has <code>status_code</code> "final_penalties".</p>
+<p>Finished matches, newest first. Keep the rows whose <code>status_code</code> starts with "final". A finished league match has <code>status</code> "FT" and <code>status_code</code> "final". <code>periods</code> holds the first-half score and the full-time score (<code>cumulative: true</code> means it is the score after 90 minutes, not the goals of the second half). In a knock-out tie each leg is its own match; a match decided on penalties has <code>status_code</code> "final_penalties". The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC), and a list without dates covers that window; a date outside it answers <code>403 PLAN_REQUIRED</code>. Basic reads the current season, the paid plans past seasons too.</p>
 <figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/soccer/matches?league_id=l3&amp;date_from=2026-11-24&amp;date_to=2026-11-26&amp;order=desc&quot; \
   -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
 <figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/soccer/matches&quot;, headers=HEADERS, timeout=30,
@@ -63,7 +63,7 @@ for (const m of data.filter((m) =&gt; m.status_code.startsWith(&quot;final&quot;
   console.log(m.start_date, m.home_team.name, m.home_team.score, &quot;-&quot;, m.away_team.score, m.away_team.name);
 }</code></pre></figure>
 <h2 id="live-scores">Live scores</h2>
-<p><code>/soccer/matches/live</code> returns every live football (soccer) match of all leagues in one list, so filter on <code>league_code</code>. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.</p>
+<p><code>/soccer/matches/live</code> returns every live football (soccer) match of all leagues in one list, so filter on <code>league_code</code>. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most, and only while matches are on. A poll a minute is 60 requests an hour: check your plan's daily limit.</p>
 <figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/soccer/matches/live&quot; \
   -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
 <figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/soccer/matches/live&quot;, headers=HEADERS, timeout=30)
@@ -91,23 +91,23 @@ const { data } = await (await fetch(`${BASE}/soccer/leagues/l3/standings`, { hea
 for (const row of data.standings.tournament.team) {
   console.log(row[&quot;@position&quot;], row[&quot;@name&quot;], row.total[&quot;@p&quot;], &quot;pts&quot;, row.description?.[&quot;@value&quot;] ?? &quot;&quot;);
 }</code></pre></figure>
-<h2 id="real-response-trimmed">Real response, trimmed</h2>
-<p>One finished UEFA Champions League match from <code>/soccer/matches</code> (fetched on the Free plan, most fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
+<h2 id="example-response-synthetic">Example response (synthetic)</h2>
+<p>**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished UEFA Champions League match from <code>/soccer/matches</code> (fetched on the Free plan, most fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
-  &quot;code&quot;: &quot;ma07c&quot;,
+  &quot;code&quot;: &quot;mz7vc&quot;,
   &quot;league_code&quot;: &quot;l3&quot;,
   &quot;status&quot;: &quot;FT&quot;,
   &quot;status_code&quot;: &quot;final&quot;,
   &quot;start_at&quot;: &quot;2026-11-24T20:00:00Z&quot;,
   &quot;round&quot;: &quot;League Phase - Week 5&quot;,
   &quot;home_team&quot;: {
-    &quot;code&quot;: &quot;t25d&quot;,
-    &quot;name&quot;: &quot;Real Madrid&quot;,
+    &quot;code&quot;: &quot;tlo9&quot;,
+    &quot;name&quot;: &quot;Northbridge&quot;,
     &quot;score&quot;: 5
   },
   &quot;away_team&quot;: {
-    &quot;code&quot;: &quot;t16k&quot;,
-    &quot;name&quot;: &quot;PSV&quot;,
+    &quot;code&quot;: &quot;t93x&quot;,
+    &quot;name&quot;: &quot;Eastvale&quot;,
     &quot;score&quot;: 1
   },
   &quot;periods&quot;: [
@@ -131,7 +131,7 @@ for (const row of data.standings.tournament.team) {
 <p>And the first row of the standings (structure kept, other rows cut):</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
   &quot;@position&quot;: &quot;1&quot;,
-  &quot;@name&quot;: &quot;Real Madrid&quot;,
+  &quot;@name&quot;: &quot;Northbridge&quot;,
   &quot;@recent_form&quot;: &quot;WWWWW&quot;,
   &quot;overall&quot;: {
     &quot;@gp&quot;: &quot;5&quot;,
@@ -157,9 +157,9 @@ for (const row of data.standings.tournament.team) {
 <figure class="code"><figcaption>Run</figcaption><pre><code class="language-bash">cd examples/champions-league
 export SSA_API_KEY=sk_live_your_key_here
 python3 league_phase_table.py &gt; ucl-table.csv</code></pre></figure>
-<aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
+<aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. <a href="https://sportstatsapi.com/pricing/">Basic</a> is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
 <h2 id="links">Links</h2>
-<ul><li><a href="https://sportstatsapi.com/coverage/soccer/europe/champions-league/">UEFA Champions League on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-football-api/">Free football (soccer) API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li></ul>
+<ul><li><a href="https://sportstatsapi.com/coverage/soccer/europe/champions-league/">UEFA Champions League on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-football-api/">Free football (soccer) API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, <a href="https://sportstatsapi.com/capabilities.json">capabilities.json</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
 </main>
 <footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
 </body>

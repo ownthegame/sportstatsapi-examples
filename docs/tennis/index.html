@@ -20,7 +20,7 @@
 <main>
 <h1>Tennis (ATP and WTA) API – free JSON examples (Python, JavaScript, curl)</h1>
 <p>ATP and WTA matches, results with the score of every set, live scores and the singles world rankings as JSON. Tennis has no league table: every tournament is a category (<code>category_code</code>, for example the ATP Finals singles), and you filter matches by <code>tour</code> (atp, wta, challenger men, itf women, ...), <code>discipline</code> (singles, doubles) and <code>stage</code> (main, qualification).</p>
-<ul><li>Filters: <code>tour=atp</code> or <code>tour=wta</code>, <code>discipline=singles</code>, <code>category_id=&lt;category_code&gt;</code> for one tournament (sport path <code>/tennis</code>)</li><li>Free plan: the last 12 months of matches (tennis has no season), and the rankings. Players are <code>competitor1</code> and <code>competitor2</code>, each with a <code>code</code>.</li><li>League page: <a href="https://sportstatsapi.com/tennis-api/">Tennis (ATP and WTA) data API on SportStatsAPI</a></li><li>Building with an AI assistant? <a href="../prompts/">Copy a ready prompt</a> for ChatGPT, Claude or Cursor.</li></ul>
+<ul><li>Filters: <code>tour=atp</code> or <code>tour=wta</code>, <code>discipline=singles</code>, <code>category_id=&lt;category_code&gt;</code> for one tournament (sport path <code>/tennis</code>)</li><li>Free plan: the last 12 months of matches until 31 December 2026 (tennis has no season); from 1 January 2027 matches from 3 days back to 3 days ahead. The rankings are on every plan. Players are <code>competitor1</code> and <code>competitor2</code>, each with a <code>code</code>.</li><li>League page: <a href="https://sportstatsapi.com/tennis-api/">Tennis (ATP and WTA) data API on SportStatsAPI</a></li><li>Building with an AI assistant? <a href="../prompts/">Copy a ready prompt</a> for ChatGPT, Claude or Cursor.</li></ul>
 <h2 id="setup">Setup</h2>
 <p><a href="https://account.sportstatsapi.com/signup">Sign up free</a> (confirm the e-mail link), copy your key once, and keep it out of your code: put it in an environment variable. Call the API from a server or script, never from browser code, where anyone can read the key.</p>
 <figure class="code"><figcaption>Shell</figcaption><pre><code class="language-bash">export SSA_API_KEY=sk_live_your_key_here</code></pre></figure>
@@ -31,7 +31,7 @@ BASE = &quot;https://api.sportstatsapi.com/api/v1&quot;
 HEADERS = {&quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;SSA_API_KEY&#x27;]}&quot;}</code></pre></figure>
 <p>The JavaScript snippets use the built-in <code>fetch</code> of Node 18+; save them as <code>.mjs</code> files so top-level <code>await</code> works.</p>
 <h2 id="matches-of-a-date-range">Matches of a date range</h2>
-<p>ATP singles matches between two dates (inclusive, UTC). Swap <code>tour=atp</code> for <code>tour=wta</code>, or pass <code>category_id</code> for one tournament.</p>
+<p>ATP singles matches between two dates (inclusive, UTC). Swap <code>tour=atp</code> for <code>tour=wta</code>, or pass <code>category_id</code> for one tournament. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC); a date outside it answers <code>403 PLAN_REQUIRED</code>.</p>
 <figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/tennis/matches?tour=atp&amp;discipline=singles&amp;date_from=2026-11-15&amp;date_to=2026-11-22&quot; \
   -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
 <figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/tennis/matches&quot;, headers=HEADERS, timeout=30,
@@ -45,7 +45,7 @@ const q = new URLSearchParams({ tour: &quot;atp&quot;, discipline: &quot;singles
 const { data } = await (await fetch(`${BASE}/tennis/matches?${q}`, { headers })).json();
 for (const m of data) console.log(m.start_at, m.competitor1.name, &quot;vs&quot;, m.competitor2.name);</code></pre></figure>
 <h2 id="results-with-set-scores">Results with set scores</h2>
-<p><code>status=finished</code> keeps every final status (finished, retired, walkover). <code>set_scores</code> has one entry per set; a tie-break set reads like "7-6(4)" in <code>score</code>, with the points in <code>tiebreak1</code> and <code>tiebreak2</code>. <code>winner: true</code> marks the player who won.</p>
+<p><code>status=finished</code> keeps every final status (finished, retired, walkover). <code>set_scores</code> has one entry per set; a tie-break set reads like "7-6(4)" in <code>score</code>, with the points in <code>tiebreak1</code> and <code>tiebreak2</code>. <code>winner: true</code> marks the player who won. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC); a date outside it answers <code>403 PLAN_REQUIRED</code>.</p>
 <figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/tennis/matches?tour=wta&amp;discipline=singles&amp;status=finished&amp;date_from=2026-11-01&amp;date_to=2026-11-08&amp;order=desc&quot; \
   -H &quot;Authorization: Bearer $SSA_API_KEY&quot;</code></pre></figure>
 <figure class="code"><figcaption>Python</figcaption><pre><code class="language-python">r = requests.get(f&quot;{BASE}/tennis/matches&quot;, headers=HEADERS, timeout=30,
@@ -91,11 +91,11 @@ for p in r.json()[&quot;data&quot;]:
 const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
 const { data } = await (await fetch(`${BASE}/tennis/rankings?tour=wta&amp;limit=100`, { headers })).json();
 for (const p of data) console.log(p.rank, p.name, p.points);</code></pre></figure>
-<h2 id="real-response-trimmed">Real response, trimmed</h2>
-<p>One finished ATP Finals match from <code>/tennis/matches</code> (fetched on the Free plan, some fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
+<h2 id="example-response-synthetic">Example response (synthetic)</h2>
+<p>**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished ATP Finals match from <code>/tennis/matches</code> (fetched on the Free plan, some fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
-  &quot;code&quot;: &quot;mrohk&quot;,
-  &quot;category_code&quot;: &quot;lk57&quot;,
+  &quot;code&quot;: &quot;miiqx&quot;,
+  &quot;category_code&quot;: &quot;lxwe&quot;,
   &quot;category_name&quot;: &quot;Atp - Singles: Finals - Turin (World), Hard (Indoor)&quot;,
   &quot;tour&quot;: &quot;atp&quot;,
   &quot;discipline&quot;: &quot;singles&quot;,
@@ -104,28 +104,28 @@ for (const p of data) console.log(p.rank, p.name, p.points);</code></pre></figur
   &quot;status_code&quot;: &quot;final&quot;,
   &quot;start_at&quot;: &quot;2026-11-16T20:00:00Z&quot;,
   &quot;competitor1&quot;: {
-    &quot;code&quot;: &quot;p3936&quot;,
-    &quot;name&quot;: &quot;D. Medvedev&quot;,
+    &quot;code&quot;: &quot;pnnou&quot;,
+    &quot;name&quot;: &quot;A. Example&quot;,
     &quot;sets_won&quot;: 2,
     &quot;winner&quot;: true
   },
   &quot;competitor2&quot;: {
-    &quot;code&quot;: &quot;p3bh7&quot;,
-    &quot;name&quot;: &quot;F. Cobolli&quot;,
+    &quot;code&quot;: &quot;p6wfs&quot;,
+    &quot;name&quot;: &quot;B. Sample&quot;,
     &quot;sets_won&quot;: 0,
     &quot;winner&quot;: false
   },
   &quot;set_scores&quot;: {
     &quot;s1&quot;: {
-      &quot;competitor1&quot;: &quot;7.7&quot;,
-      &quot;competitor2&quot;: &quot;6.4&quot;,
+      &quot;competitor1&quot;: &quot;A. Example&quot;,
+      &quot;competitor2&quot;: &quot;B. Sample&quot;,
       &quot;score&quot;: &quot;7-6(4)&quot;,
       &quot;tiebreak1&quot;: 7,
       &quot;tiebreak2&quot;: 4
     },
     &quot;s2&quot;: {
-      &quot;competitor1&quot;: &quot;6&quot;,
-      &quot;competitor2&quot;: &quot;3&quot;,
+      &quot;competitor1&quot;: &quot;A. Example&quot;,
+      &quot;competitor2&quot;: &quot;B. Sample&quot;,
       &quot;score&quot;: &quot;6-3&quot;
     }
   }
@@ -133,8 +133,8 @@ for (const p of data) console.log(p.rank, p.name, p.points);</code></pre></figur
 <p>And the first row of <code>/tennis/rankings?tour=atp</code>:</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
   &quot;rank&quot;: 1,
-  &quot;player_code&quot;: &quot;p3box&quot;,
-  &quot;name&quot;: &quot;A. Zverev&quot;,
+  &quot;player_code&quot;: &quot;pbd2m&quot;,
+  &quot;name&quot;: &quot;G. Model&quot;,
   &quot;nationality&quot;: &quot;Germany&quot;,
   &quot;points&quot;: 10350,
   &quot;movement&quot;: &quot;same&quot;
@@ -146,9 +146,9 @@ for (const p of data) console.log(p.rank, p.name, p.points);</code></pre></figur
 <figure class="code"><figcaption>Run</figcaption><pre><code class="language-bash">cd examples/tennis
 export SSA_API_KEY=sk_live_your_key_here
 python3 rankings_csv.py --tour wta --top 200 &gt; wta-rankings.csv</code></pre></figure>
-<aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. Basic ($19 a month until 31 December 2026, $29 from 1 January 2027) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
+<aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. <a href="https://sportstatsapi.com/pricing/">Basic</a> is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
 <h2 id="links">Links</h2>
-<ul><li><a href="https://sportstatsapi.com/tennis-api/">Tennis (ATP and WTA) on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-tennis-api/">Free tennis API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li></ul>
+<ul><li><a href="https://sportstatsapi.com/tennis-api/">Tennis (ATP and WTA) on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-tennis-api/">Free tennis API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, <a href="https://sportstatsapi.com/capabilities.json">capabilities.json</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
 </main>
 <footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
 </body>
