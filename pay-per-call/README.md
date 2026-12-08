@@ -2,7 +2,7 @@
 
 SportStatsAPI's HTTP API can be paid per request instead of with a plan. Send a request without an API key and the API answers `402 Payment Required` with its price. Your x402 client pays that price in USDC on Base and sends the request again; the data comes back. There is no account, no key and no subscription. This is built for AI agents and scripts that need a few calls; for regular use a plan is cheaper.
 
-> **In short.** Wallet with USDC on Base, an x402 client library, a normal GET request. Lists cost 0.002 USDC, one item 0.005, a briefing 0.02 (from a prepaid balance); a single payment per call is at least 0.01 USDC. Errors are never charged.
+> **In short.** Wallet with USDC on Base, an x402 client library, a normal GET request. Each call has a small price in USDC, listed in [openapi.agents.json](https://api.sportstatsapi.com/api/openapi.agents.json) and [/.well-known/x402](https://api.sportstatsapi.com/.well-known/x402). Errors are never charged.
 
 ## When to use it, and when not
 
@@ -182,16 +182,7 @@ Both examples use the single payment (`exact`, 0.01 USDC a call): it needs nothi
 
 ## Prices
 
-Per call, in USDC, from a prepaid balance. A single payment per call costs at least 0.01.
-
-- Free: `/sports` and `/{sport}/leagues`
-- 0.002: lists (matches, live matches, standings, top scorers, team search, injuries, horse racing lists)
-- 0.005: one item (a match and its stats, line-ups, injuries, play-by-play; a team or squad; a player; a race; a horse's, jockey's or trainer's form)
-- 0.01: big tables (xG table, league team and player stats, market values, past standings, season tables)
-- 0.02: a match or team briefing, facts, a team head-to-head
-- Odds: 0.01 one match, 0.02 a day's list, 0.03 one match's history
-
-Every payable endpoint with its price: [openapi.agents.json](https://api.sportstatsapi.com/api/openapi.agents.json). Offers and sample URLs: [/.well-known/x402](https://api.sportstatsapi.com/.well-known/x402). The API in one page for AI models: [llms.txt](https://api.sportstatsapi.com/llms.txt). An endpoint that is not in openapi.agents.json needs an API key.
+Every payable endpoint with its current price: [openapi.agents.json](https://api.sportstatsapi.com/api/openapi.agents.json). Offers and sample URLs: [/.well-known/x402](https://api.sportstatsapi.com/.well-known/x402). The API in one page for AI models: [llms.txt](https://api.sportstatsapi.com/llms.txt). An endpoint that is not in openapi.agents.json needs an API key.
 
 ## What you get back
 

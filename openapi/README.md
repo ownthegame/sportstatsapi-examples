@@ -6,7 +6,8 @@ released is never committed here.
 
 Until then, and always for the newest version, use the live file:
 
-- https://api.sportstatsapi.com/swagger/doc.json (also https://sportstatsapi.com/docs/openapi.json)
+- https://api.sportstatsapi.com/swagger/doc.json: the authoritative REST spec. Copies (this folder,
+  https://sportstatsapi.com/docs/openapi.json) are synced from it at release and can lag behind.
 
 The pay-per-call (x402) endpoints are a separate, smaller file: https://api.sportstatsapi.com/api/openapi.agents.json
 

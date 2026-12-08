@@ -20,7 +20,7 @@ another API's documentation. Never invent endpoints, parameters, response fields
 | Plans, prices, request limits (Markdown) | https://sportstatsapi.com/pricing.md |
 | SportStatsAPI in one page for AI models | https://sportstatsapi.com/llms.txt |
 | Every endpoint, plan rules and x402 prices for AI models | https://api.sportstatsapi.com/llms.txt |
-| REST API reference (OpenAPI 3.1, every public endpoint) | https://api.sportstatsapi.com/swagger/doc.json (the same file: https://sportstatsapi.com/docs/openapi.json) |
+| REST API reference (OpenAPI 3.1, every public endpoint): the authoritative REST spec | https://api.sportstatsapi.com/swagger/doc.json (copies such as https://sportstatsapi.com/docs/openapi.json are synced from it at release and can lag behind) |
 | Endpoints that can be paid per call (x402) and their prices | https://api.sportstatsapi.com/api/openapi.agents.json and https://api.sportstatsapi.com/.well-known/x402 |
 | Every covered competition, its data level and history (no key) | `GET https://api.sportstatsapi.com/api/v1/coverage` (optional `?sport=`) and `/api/v1/coverage/{sport}/{league}` |
 | Sport paths that have upcoming matches | `GET https://api.sportstatsapi.com/api/v1/sports` |
@@ -84,7 +84,8 @@ Every answer is `{"success": true, "data": ..., "meta": ...}`; lists carry `meta
   Add `.env` to `.gitignore`.
 - A web page that shows data calls your own server, which calls SportStatsAPI and caches the answer.
 - The public widget key is a different key: it is meant to be seen in web pages, works only in SportStatsAPI widgets
-  on the websites the account lists, and is refused by the REST API (`401 WIDGETS_ONLY`).
+  on the websites the account lists, and is refused by the REST API (`401 UNAUTHORIZED`). Secret keys of the
+  widget-only plans (team and site widget plans) are refused with `401 WIDGETS_ONLY`.
 - For x402, use a wallet made only for this, with a few USDC, and set a spend cap (`X-Spend-Cap`).
 
 ## Caching and request budgets
@@ -105,15 +106,17 @@ plan's daily limit (pricing.md).
 ## Errors
 
 Every error is `{"success": false, "error": {"code": "...", "message": "..."}}`. Show the message: it says what
-is missing and how to get it.
+is missing and how to get it. One exception: the x402 `402` answer has `code` at the top level
+(`"code": "PAYMENT_REQUIRED"`), `error` is an x402 string, and the offers are in `accepts` (and, base64-encoded,
+in the `PAYMENT-REQUIRED` header).
 
 | Status | Codes (examples) | What to do |
 | --- | --- | --- |
 | 400 | `INVALID_PARAM`, `INVALID_ID`, `INVALID_DATE` | Fix the request; check the OpenAPI file. |
-| 401 | `UNAUTHORIZED`, `WIDGETS_ONLY` | Key missing, wrong, revoked, or a widget key. Do not retry. |
-| 402 | `PAYMENT_REQUIRED` | No key sent: the endpoint is offered for x402 payment. Send a key, or pay with an x402 client. |
+| 401 | `UNAUTHORIZED`, `WIDGETS_ONLY` | Key missing, wrong or revoked, a public widget key (`UNAUTHORIZED`), or a widget-only plan key (`WIDGETS_ONLY`). Do not retry. |
+| 402 | `PAYMENT_REQUIRED` (top-level `code`, x402 format) | No key sent: the endpoint is offered for x402 payment. Send a key, or pay with an x402 client. |
 | 403 | `PLAN_REQUIRED`, `FEATURE_NOT_IN_PLAN` | Not in the key's plan (dates, live, data type, sport, Insights, odds). Do not retry; tell the user what the message says. |
-| 404 | `NOT_FOUND`, `UNKNOWN_COMPETITION` | Wrong id, or not covered. |
+| 404 | `NOT_FOUND` | Wrong id, or not covered (also `/coverage/{sport}/{league}` for an unknown competition). |
 | 429 | `RATE_LIMIT_EXCEEDED`, `QUOTA_EXCEEDED`, `NETWORK_QUOTA_EXCEEDED`, `SPEND_CAP_REACHED` | Too many requests a minute, the daily quota, the free network limit, or your own x402 cap. Wait for `Retry-After` (seconds); do not loop. |
 | 503 | `UNAVAILABLE`, `QUOTA_UNAVAILABLE` | Temporary. Retry after `Retry-After` with backoff. |
 

@@ -55,8 +55,8 @@ def x402_blocks(md: bool) -> list:
               "and the API answers `402 Payment Required` with its price. Your x402 client pays that price in USDC on Base "
               "and sends the request again; the data comes back. There is no account, no key and no subscription. "
               "This is built for AI agents and scripts that need a few calls; for regular use a plan is cheaper."),
-        ("note", "In short.", "Wallet with USDC on Base, an x402 client library, a normal GET request. Lists cost 0.002 USDC, "
-                              "one item 0.005, a briefing 0.02 (from a prepaid balance); a single payment per call is at least 0.01 USDC. "
+        ("note", "In short.", "Wallet with USDC on Base, an x402 client library, a normal GET request. Each call has a small "
+                              f"price in USDC, listed in [openapi.agents.json]({AGENTS_OPENAPI}) and [/.well-known/x402]({WELL_KNOWN}). "
                               "Errors are never charged."),
         ("h2", "When to use it, and when not"),
         ("ul", [
@@ -98,16 +98,7 @@ def x402_blocks(md: bool) -> list:
               "use the prepaid balance (`batch-settlement`): the P2Flux MCP pays that way, and `@x402/evm` has a batch-settlement client "
               "(`@x402/evm/batch-settlement/client`)."),
         ("h2", "Prices"),
-        ("p", "Per call, in USDC, from a prepaid balance. A single payment per call costs at least 0.01."),
-        ("ul", [
-            "Free: `/sports` and `/{sport}/leagues`",
-            "0.002: lists (matches, live matches, standings, top scorers, team search, injuries, horse racing lists)",
-            "0.005: one item (a match and its stats, line-ups, injuries, play-by-play; a team or squad; a player; a race; a horse's, jockey's or trainer's form)",
-            "0.01: big tables (xG table, league team and player stats, market values, past standings, season tables)",
-            "0.02: a match or team briefing, facts, a team head-to-head",
-            "Odds: 0.01 one match, 0.02 a day's list, 0.03 one match's history",
-        ]),
-        ("p", f"Every payable endpoint with its price: [openapi.agents.json]({AGENTS_OPENAPI}). Offers and sample URLs: "
+        ("p", f"Every payable endpoint with its current price: [openapi.agents.json]({AGENTS_OPENAPI}). Offers and sample URLs: "
               f"[/.well-known/x402]({WELL_KNOWN}). The API in one page for AI models: [llms.txt]({LLMS}). An endpoint that is not "
               "in openapi.agents.json needs an API key."),
         ("h2", "What you get back"),
