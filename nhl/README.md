@@ -161,27 +161,27 @@ for (const conf of data.standings.category.league) {
 }
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One finished NHL match from `/hockey/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished NHL match from `/hockey/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "mo2l1",
+  "code": "mo9ys",
   "league_code": "l49f",
   "status": "After Penalties",
   "status_code": "final_penalties",
   "start_at": "2026-11-20T00:00:00Z",
   "home_team": {
-    "code": "tt3y",
-    "name": "Toronto Maple Leafs",
+    "code": "two3",
+    "name": "Northbridge",
     "score": 3
   },
   "away_team": {
-    "code": "tt4m",
-    "name": "Los Angeles Kings",
+    "code": "tb3r",
+    "name": "Eastvale",
     "score": 4
   },
   "periods": [
@@ -234,8 +234,8 @@ JSON:
           "team": [
             {
               "position": "1",
-              "name": "Ottawa Senators",
-              "display_name": "Ottawa Senators",
+              "name": "Riverton",
+              "display_name": "Riverton",
               "games_played": "24",
               "won": "15",
               "lost": "6",
@@ -251,7 +251,7 @@ JSON:
               "difference": "+9",
               "last_ten": "7-1-2, 0 PTS",
               "streak": "W1",
-              "code": "tt4x"
+              "code": "tozj"
             }
           ]
         }
@@ -298,6 +298,6 @@ python3 results_ot_so_csv.py --from 2026-11-20 --to 2026-11-22 > nhl-results.csv
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 - [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
-- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

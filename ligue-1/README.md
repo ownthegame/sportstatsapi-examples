@@ -157,28 +157,28 @@ for (const row of data.standings.tournament.team) {
 }
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One finished Ligue 1 match from `/soccer/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished Ligue 1 match from `/soccer/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "m8xi2",
+  "code": "mxsd8",
   "league_code": "l3d",
   "status": "FT",
   "status_code": "final",
   "start_at": "2026-11-28T19:45:00Z",
   "round": "Week 12",
   "home_team": {
-    "code": "tp",
-    "name": "PSG",
+    "code": "ty",
+    "name": "Northbridge",
     "score": 2
   },
   "away_team": {
-    "code": "t5",
-    "name": "Lorient",
+    "code": "tn",
+    "name": "Eastvale",
     "score": 0
   },
   "periods": [
@@ -208,7 +208,7 @@ JSON:
 ```json
 {
   "@position": "1",
-  "@name": "PSG",
+  "@name": "Northbridge",
   "@recent_form": "WWWWW",
   "overall": {
     "@gp": "13",
@@ -262,6 +262,6 @@ python3 table_to_json.py --out ligue-1-table.json
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 - [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
-- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

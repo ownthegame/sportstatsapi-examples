@@ -161,27 +161,27 @@ for (const conf of data.standings.category.league) {
 }
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One finished NBA match from `/basketball/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished NBA match from `/basketball/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "moak0",
+  "code": "mbsfg",
   "league_code": "l1jy",
   "status": "Finished",
   "status_code": "final",
   "start_at": "2026-11-22T00:30:00Z",
   "home_team": {
-    "code": "tm5t",
-    "name": "New York Knicks",
+    "code": "t2wp",
+    "name": "Northbridge",
     "score": 97
   },
   "away_team": {
-    "code": "tmpi",
-    "name": "Portland Trail Blazers",
+    "code": "tgn5",
+    "name": "Eastvale",
     "score": 96
   },
   "periods": [
@@ -228,8 +228,8 @@ JSON:
           "team": [
             {
               "position": "1",
-              "name": "Philadelphia 76ers",
-              "display_name": "Philadelphia 76ers",
+              "name": "Riverton",
+              "display_name": "Riverton",
               "won": "12",
               "lost": "3",
               "gb": "-",
@@ -241,7 +241,7 @@ JSON:
               "difference": "+2.8",
               "streak": "W3",
               "last_10": "8-2",
-              "code": "tm5p"
+              "code": "t93p"
             }
           ]
         }
@@ -288,6 +288,6 @@ python3 results_to_sqlite.py --from 2026-11-20 --to 2026-11-23 --db nba.sqlite
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 - [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
-- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

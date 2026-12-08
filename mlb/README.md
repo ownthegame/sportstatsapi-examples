@@ -161,27 +161,27 @@ for (const lg of data.standings.category.league) {
 }
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One finished MLB match from `/baseball/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished MLB match from `/baseball/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "mfngj",
+  "code": "mwdia",
   "league_code": "l2k4",
   "status": "Finished",
   "status_code": "final_overtime",
   "start_at": "2026-10-28T00:00:00Z",
   "home_team": {
-    "code": "tskw",
-    "name": "Tampa Bay Rays",
+    "code": "tulr",
+    "name": "Northbridge",
     "score": 4
   },
   "away_team": {
-    "code": "tslb",
-    "name": "Milwaukee Brewers",
+    "code": "t8z5",
+    "name": "Eastvale",
     "score": 3
   },
   "periods": [
@@ -264,7 +264,7 @@ JSON:
           "team": [
             {
               "@position": "1",
-              "@name": "Tampa Bay Rays",
+              "@name": "Northbridge",
               "@won": "98",
               "@lost": "64",
               "@games_back": "-",
@@ -320,6 +320,6 @@ python3 line_scores_csv.py --from 2026-10-20 --to 2026-10-29 > world-series.csv
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 - [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
-- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

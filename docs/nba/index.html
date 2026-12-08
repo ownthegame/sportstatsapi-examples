@@ -94,22 +94,22 @@ for (const conf of data.standings.category.league) {
     for (const row of div.team) console.log(div.name, row.name, `${row.won}-${row.lost}`);
   }
 }</code></pre></figure>
-<h2 id="real-response-trimmed">Real response, trimmed</h2>
-<p>One finished NBA match from <code>/basketball/matches</code> (fetched on the Free plan, most fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
+<h2 id="example-response-synthetic">Example response (synthetic)</h2>
+<p>**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished NBA match from <code>/basketball/matches</code> (fetched on the Free plan, most fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
-  &quot;code&quot;: &quot;moak0&quot;,
+  &quot;code&quot;: &quot;mbsfg&quot;,
   &quot;league_code&quot;: &quot;l1jy&quot;,
   &quot;status&quot;: &quot;Finished&quot;,
   &quot;status_code&quot;: &quot;final&quot;,
   &quot;start_at&quot;: &quot;2026-11-22T00:30:00Z&quot;,
   &quot;home_team&quot;: {
-    &quot;code&quot;: &quot;tm5t&quot;,
-    &quot;name&quot;: &quot;New York Knicks&quot;,
+    &quot;code&quot;: &quot;t2wp&quot;,
+    &quot;name&quot;: &quot;Northbridge&quot;,
     &quot;score&quot;: 97
   },
   &quot;away_team&quot;: {
-    &quot;code&quot;: &quot;tmpi&quot;,
-    &quot;name&quot;: &quot;Portland Trail Blazers&quot;,
+    &quot;code&quot;: &quot;tgn5&quot;,
+    &quot;name&quot;: &quot;Eastvale&quot;,
     &quot;score&quot;: 96
   },
   &quot;periods&quot;: [
@@ -150,8 +150,8 @@ for (const conf of data.standings.category.league) {
           &quot;team&quot;: [
             {
               &quot;position&quot;: &quot;1&quot;,
-              &quot;name&quot;: &quot;Philadelphia 76ers&quot;,
-              &quot;display_name&quot;: &quot;Philadelphia 76ers&quot;,
+              &quot;name&quot;: &quot;Riverton&quot;,
+              &quot;display_name&quot;: &quot;Riverton&quot;,
               &quot;won&quot;: &quot;12&quot;,
               &quot;lost&quot;: &quot;3&quot;,
               &quot;gb&quot;: &quot;-&quot;,
@@ -163,7 +163,7 @@ for (const conf of data.standings.category.league) {
               &quot;difference&quot;: &quot;+2.8&quot;,
               &quot;streak&quot;: &quot;W3&quot;,
               &quot;last_10&quot;: &quot;8-2&quot;,
-              &quot;code&quot;: &quot;tm5p&quot;
+              &quot;code&quot;: &quot;t93p&quot;
             }
           ]
         }
@@ -181,7 +181,7 @@ export SSA_API_KEY=sk_live_your_key_here
 python3 results_to_sqlite.py --from 2026-11-20 --to 2026-11-23 --db nba.sqlite</code></pre></figure>
 <aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. <a href="https://sportstatsapi.com/pricing/">Basic</a> is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
 <h2 id="links">Links</h2>
-<ul><li><a href="https://sportstatsapi.com/coverage/basketball/usa/nba/">NBA on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-basketball-api/">Free basketball API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
+<ul><li><a href="https://sportstatsapi.com/coverage/basketball/usa/nba/">NBA on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-basketball-api/">Free basketball API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, <a href="https://sportstatsapi.com/capabilities.json">capabilities.json</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
 </main>
 <footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
 </body>

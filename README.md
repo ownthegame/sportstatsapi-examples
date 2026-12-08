@@ -76,7 +76,7 @@ Every page is generated from one entry in `leagues.json` (league code, sport, da
 - [Pay per call with x402](pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 - [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
-- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 - [AGENTS.md](AGENTS.md): instructions for AI coding assistants working with this repository
 - [DATA-NOTICE.md](DATA-NOTICE.md): what the MIT licence covers and what it does not (data, logos)
 

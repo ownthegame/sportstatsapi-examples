@@ -157,27 +157,27 @@ for (const row of data.standings.category.league.team) {
 }
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One finished EuroLeague match from `/basketball/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished EuroLeague match from `/basketball/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "mofku",
+  "code": "mwxur",
   "league_code": "l1km",
   "status": "Finished",
   "status_code": "final",
   "start_at": "2026-12-03T19:45:00Z",
   "home_team": {
-    "code": "tly3",
-    "name": "Real Madrid",
+    "code": "txg9",
+    "name": "Northbridge",
     "score": 89
   },
   "away_team": {
-    "code": "tlwl",
-    "name": "Barcelona",
+    "code": "t4sv",
+    "name": "Eastvale",
     "score": 77
   },
   "periods": [
@@ -223,10 +223,10 @@ JSON:
           "value": "Promotion - Euroleague (Play Offs: Quarter-finals)"
         },
         "gp": "15",
-        "code": "tnp3",
+        "code": "taqz",
         "l": "3",
-        "name": "Olympiacos",
-        "display_name": "Olympiacos",
+        "name": "Riverton",
+        "display_name": "Riverton",
         "points_against": "1191",
         "points_for": "1323",
         "pos": "1",
@@ -276,6 +276,6 @@ python3 results_markdown.py --from 2026-11-27 --to 2026-12-05 > round.md
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 - [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
-- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

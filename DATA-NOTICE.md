@@ -17,10 +17,10 @@ the like) is not covered by the MIT licence. You may use it only under the Sport
 plan is for non-commercial use and needs a visible credit line "Data: SportStatsAPI" linking to
 https://sportstatsapi.com.
 
-The JSON samples in this repository (the `sample_*` blocks in `leagues.json`, shown on the league pages as "Real
-response, trimmed", and the 402 answer in `guides.py`) are short, trimmed API answers kept to show the response
-format. They are for illustration only: they are not a dataset, may be out of date, and are not licensed for reuse
-under MIT. Fetch current data from the API with your own key.
+The JSON samples in this repository (the `sample_*` blocks in `leagues.json`, shown on the league pages as "Example
+response (synthetic)") are synthetic: team, player, horse and person names and the codes are fictional, while field
+names and structure match the real API answers. The 402 answer in `guides.py` is a trimmed real answer of the payment
+format. None of it is a dataset or licensed for reuse under MIT. Fetch current data from the API with your own key.
 
 The scripts write their output (CSV, JSON, SQLite, .ics) to your machine. That output is API data, covered by the
 terms above, not by MIT. Do not commit it to public repositories.

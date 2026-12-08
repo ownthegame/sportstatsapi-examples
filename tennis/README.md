@@ -158,16 +158,16 @@ const { data } = await (await fetch(`${BASE}/tennis/rankings?tour=wta&limit=100`
 for (const p of data) console.log(p.rank, p.name, p.points);
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One finished ATP Finals match from `/tennis/matches` (fetched on the Free plan, some fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished ATP Finals match from `/tennis/matches` (fetched on the Free plan, some fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "mrohk",
-  "category_code": "lk57",
+  "code": "miiqx",
+  "category_code": "lxwe",
   "category_name": "Atp - Singles: Finals - Turin (World), Hard (Indoor)",
   "tour": "atp",
   "discipline": "singles",
@@ -176,28 +176,28 @@ JSON:
   "status_code": "final",
   "start_at": "2026-11-16T20:00:00Z",
   "competitor1": {
-    "code": "p3936",
-    "name": "D. Medvedev",
+    "code": "pnnou",
+    "name": "A. Example",
     "sets_won": 2,
     "winner": true
   },
   "competitor2": {
-    "code": "p3bh7",
-    "name": "F. Cobolli",
+    "code": "p6wfs",
+    "name": "B. Sample",
     "sets_won": 0,
     "winner": false
   },
   "set_scores": {
     "s1": {
-      "competitor1": "7.7",
-      "competitor2": "6.4",
+      "competitor1": "A. Example",
+      "competitor2": "B. Sample",
       "score": "7-6(4)",
       "tiebreak1": 7,
       "tiebreak2": 4
     },
     "s2": {
-      "competitor1": "6",
-      "competitor2": "3",
+      "competitor1": "A. Example",
+      "competitor2": "B. Sample",
       "score": "6-3"
     }
   }
@@ -211,8 +211,8 @@ JSON:
 ```json
 {
   "rank": 1,
-  "player_code": "p3box",
-  "name": "A. Zverev",
+  "player_code": "pbd2m",
+  "name": "G. Model",
   "nationality": "Germany",
   "points": 10350,
   "movement": "same"
@@ -250,6 +250,6 @@ python3 rankings_csv.py --tour wta --top 200 > wta-rankings.csv
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 - [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
-- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)

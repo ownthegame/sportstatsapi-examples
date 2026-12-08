@@ -18,6 +18,7 @@ another API's documentation. Never invent endpoints, parameters, response fields
 | What | Where |
 | --- | --- |
 | Plans, prices, request limits (Markdown) | https://sportstatsapi.com/pricing.md |
+| Product capabilities (JSON: plans, limits, sports by access method, odds sports, scheduled changes with dates; `schema_version`) | https://sportstatsapi.com/capabilities.json |
 | SportStatsAPI in one page for AI models | https://sportstatsapi.com/llms.txt |
 | Every endpoint, plan rules and x402 prices for AI models | https://api.sportstatsapi.com/llms.txt |
 | REST API reference (OpenAPI 3.1, every public endpoint): the authoritative REST spec | https://api.sportstatsapi.com/swagger/doc.json (copies such as https://sportstatsapi.com/docs/openapi.json are synced from it at release and can lag behind) |
@@ -152,6 +153,6 @@ https://sportstatsapi.com. Data use follows https://sportstatsapi.com/legal/term
 - `examples/` holds the runnable scripts (standard library only, except `examples/x402/`). They read the key from
   `SSA_API_KEY` and print the API's error message on 401, 403 and 429.
 - Never commit API output (`.gitignore` covers the script outputs), keys, `.env` files or wallet keys.
-- The `sample_*` blocks in `leagues.json` are trimmed API answers kept for illustration (see `DATA-NOTICE.md`).
+- The `sample_*` blocks in `leagues.json` are synthetic (fictional names and codes, real field structure; see `DATA-NOTICE.md`).
   Do not add new real datasets.
 - Examples must work on the Free plan or say which plan they need.

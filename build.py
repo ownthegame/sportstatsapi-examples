@@ -26,8 +26,11 @@ DEVELOPERS = "https://sportstatsapi.com/developers/"
 AI_AGENTS = "https://sportstatsapi.com/ai-agents/"
 LLMS = "https://sportstatsapi.com/llms.txt"
 PRICING_MD = "https://sportstatsapi.com/pricing.md"
+CAPABILITIES = "https://sportstatsapi.com/capabilities.json"
 API_LLMS = "https://api.sportstatsapi.com/llms.txt"
 OPENAPI = "https://api.sportstatsapi.com/swagger/doc.json"
+# Sample answers below are synthetic (owner, SSA-002-FINAL): fictional names and codes, the real answer's shape.
+SYNTHETIC = "**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. "
 
 GUIDE = "pay-per-call"   # x402 guide page (slug)
 PROMPTS = "prompts"      # copy-paste prompts for AI assistants (slug)
@@ -201,8 +204,8 @@ def league_blocks(lg: dict, md: bool) -> list:
         b += [("h2", title), ("p", text),
               ("code", "bash", "curl", curl), ("code", "python", "Python", py), ("code", "javascript", "JavaScript", js)]
     b += [
-        ("h2", "Real response, trimmed"),
-        ("p", lg.get("sample_match_text") or f"One finished {lg['name']} match from `/{s}/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`."),
+        ("h2", "Example response (synthetic)"),
+        ("p", SYNTHETIC + (lg.get("sample_match_text") or f"One finished {lg['name']} match from `/{s}/matches` (fetched on the Free plan, most fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.")),
         ("code", "json", "JSON", json.dumps(lg["sample_match"], indent=2, ensure_ascii=False)),
         ("p", lg.get("sample_standings_text") or "And the first row of the standings (structure kept, other rows cut):"),
         ("code", "json", "JSON", json.dumps(lg["sample_standings"], indent=2, ensure_ascii=False)),
@@ -240,7 +243,7 @@ def links_list(lg: dict | None = None, md: bool = False) -> list:
         f"[Pay per call with x402]({page(GUIDE)}): no account, no key, USDC on Base",
         f"[Prompts for your AI assistant]({page(PROMPTS)}): build with SportStatsAPI in ChatGPT, Claude or Cursor",
         f"[AI agents and MCP]({AI_AGENTS}): the MCP server for AI assistants and pay per call",
-        f"For AI models: [llms.txt]({LLMS}), [pricing.md]({PRICING_MD}), the [API guide]({API_LLMS}) and the [OpenAPI file]({OPENAPI})",
+        f"For AI models: [llms.txt]({LLMS}), [pricing.md]({PRICING_MD}), [capabilities.json]({CAPABILITIES}), the [API guide]({API_LLMS}) and the [OpenAPI file]({OPENAPI})",
     ]
     if not lg:  # repo-level files, on the index only
         blob = "" if md else f"{REPO}/blob/main/"

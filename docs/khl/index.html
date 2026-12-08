@@ -91,22 +91,22 @@ const { data } = await (await fetch(`${BASE}/hockey/leagues/l49c/standings`, { h
 for (const group of data.standings.category.league) {
   for (const row of group.team) console.log(group.name, row.pos, row.name, row.pts, &quot;pts&quot;);
 }</code></pre></figure>
-<h2 id="real-response-trimmed">Real response, trimmed</h2>
-<p>One finished KHL match from <code>/hockey/matches</code> (fetched on the Free plan, most fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
+<h2 id="example-response-synthetic">Example response (synthetic)</h2>
+<p>**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished KHL match from <code>/hockey/matches</code> (fetched on the Free plan, most fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
-  &quot;code&quot;: &quot;mo07p&quot;,
+  &quot;code&quot;: &quot;mdz1v&quot;,
   &quot;league_code&quot;: &quot;l49c&quot;,
   &quot;status&quot;: &quot;After Penalties&quot;,
   &quot;status_code&quot;: &quot;final_penalties&quot;,
   &quot;start_at&quot;: &quot;2026-11-20T16:00:00Z&quot;,
   &quot;home_team&quot;: {
-    &quot;code&quot;: &quot;tt9z&quot;,
-    &quot;name&quot;: &quot;Cherepovets&quot;,
+    &quot;code&quot;: &quot;t36m&quot;,
+    &quot;name&quot;: &quot;Northbridge&quot;,
     &quot;score&quot;: 3
   },
   &quot;away_team&quot;: {
-    &quot;code&quot;: &quot;tt3c&quot;,
-    &quot;name&quot;: &quot;Khabarovsk&quot;,
+    &quot;code&quot;: &quot;t2xn&quot;,
+    &quot;name&quot;: &quot;Eastvale&quot;,
     &quot;score&quot;: 2
   },
   &quot;periods&quot;: [
@@ -153,11 +153,11 @@ for (const group of data.standings.category.league) {
             &quot;value&quot;: &quot;Promotion - KHL (Play Offs: 1/8-finals)&quot;
           },
           &quot;gp&quot;: &quot;29&quot;,
-          &quot;code&quot;: &quot;tt2v&quot;,
+          &quot;code&quot;: &quot;tj7h&quot;,
           &quot;l&quot;: &quot;6&quot;,
           &quot;lo&quot;: &quot;2&quot;,
-          &quot;name&quot;: &quot;CSKA Moscow&quot;,
-          &quot;display_name&quot;: &quot;CSKA Moscow&quot;,
+          &quot;name&quot;: &quot;Riverton&quot;,
+          &quot;display_name&quot;: &quot;Riverton&quot;,
           &quot;points_against&quot;: &quot;53&quot;,
           &quot;points_for&quot;: &quot;94&quot;,
           &quot;pos&quot;: &quot;1&quot;,
@@ -180,7 +180,7 @@ export SSA_API_KEY=sk_live_your_key_here
 python3 results_ot_so_csv.py --from 2026-11-20 --to 2026-11-22 &gt; khl-results.csv</code></pre></figure>
 <aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. <a href="https://sportstatsapi.com/pricing/">Basic</a> is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
 <h2 id="links">Links</h2>
-<ul><li><a href="https://sportstatsapi.com/coverage/hockey/russia/khl/">KHL on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-ice-hockey-api/">Free ice hockey API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
+<ul><li><a href="https://sportstatsapi.com/coverage/hockey/russia/khl/">KHL on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-ice-hockey-api/">Free ice hockey API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, <a href="https://sportstatsapi.com/capabilities.json">capabilities.json</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
 </main>
 <footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
 </body>

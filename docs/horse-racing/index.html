@@ -82,20 +82,20 @@ for race in r.json()[&quot;data&quot;]:
 const headers = { Authorization: `Bearer ${process.env.SSA_API_KEY}` };
 const { data } = await (await fetch(`${BASE}/horse-racing/races/live`, { headers })).json();
 for (const race of data.filter((r) =&gt; [&quot;uk&quot;, &quot;ie&quot;].includes(r.meeting.region))) console.log(race.meeting.name, race.race_name, race.status);</code></pre></figure>
-<h2 id="real-response-trimmed">Real response, trimmed</h2>
-<p>One Irish race card from <code>/horse-racing/races/{code}</code> (fetched on the Free plan in the morning before the race, runners cut to two). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
+<h2 id="example-response-synthetic">Example response (synthetic)</h2>
+<p>**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One Irish race card from <code>/horse-racing/races/{code}</code> (fetched on the Free plan in the morning before the race, runners cut to two). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
-  &quot;code&quot;: &quot;m2jeyh&quot;,
+  &quot;code&quot;: &quot;m9clfj&quot;,
   &quot;meeting&quot;: {
-    &quot;code&quot;: &quot;lb0h&quot;,
+    &quot;code&quot;: &quot;lnpc&quot;,
     &quot;name&quot;: &quot;Cork&quot;,
     &quot;region&quot;: &quot;ie&quot;,
     &quot;going&quot;: &quot;Yielding to Soft&quot;,
     &quot;date&quot;: &quot;2026-12-06&quot;
   },
-  &quot;race_name&quot;: &quot;Race 1 Irish Stallion Farms EBF Fillies Academy Hurdle&quot;,
+  &quot;race_name&quot;: &quot;Race 1 Example Fillies Hurdle&quot;,
   &quot;race_type&quot;: {
-    &quot;code&quot;: &quot;jumps&quot;,
+    &quot;code&quot;: &quot;jrf2s&quot;,
     &quot;obstacle&quot;: &quot;hurdle&quot;,
     &quot;label&quot;: &quot;Hurdle&quot;
   },
@@ -111,44 +111,44 @@ for (const race of data.filter((r) =&gt; [&quot;uk&quot;, &quot;ie&quot;].includ
   &quot;runners_count&quot;: 6,
   &quot;runners&quot;: [
     {
-      &quot;code&quot;: &quot;h6p02&quot;,
-      &quot;horse_name&quot;: &quot;Glenageary&quot;,
+      &quot;code&quot;: &quot;hpnow&quot;,
+      &quot;horse_name&quot;: &quot;Sample Star&quot;,
       &quot;number&quot;: &quot;1&quot;,
       &quot;status&quot;: &quot;runner&quot;,
       &quot;age&quot;: &quot;3&quot;,
       &quot;gender&quot;: &quot;filly&quot;,
       &quot;weight&quot;: &quot;67&quot;,
       &quot;jockey&quot;: {
-        &quot;code&quot;: &quot;j7fq&quot;,
-        &quot;name&quot;: &quot;Danny Mullins&quot;
+        &quot;code&quot;: &quot;jdgn&quot;,
+        &quot;name&quot;: &quot;J. Example&quot;
       },
       &quot;trainer&quot;: {
-        &quot;code&quot;: &quot;r17p&quot;,
-        &quot;name&quot;: &quot;W P Mullins&quot;
+        &quot;code&quot;: &quot;rbjk&quot;,
+        &quot;name&quot;: &quot;K. Sample&quot;
       }
     },
     {
-      &quot;code&quot;: &quot;hd9y5&quot;,
-      &quot;horse_name&quot;: &quot;Lupe Lamora&quot;,
+      &quot;code&quot;: &quot;h91om&quot;,
+      &quot;horse_name&quot;: &quot;Example Dancer&quot;,
       &quot;number&quot;: &quot;2&quot;,
       &quot;status&quot;: &quot;runner&quot;,
       &quot;age&quot;: &quot;3&quot;,
       &quot;gender&quot;: &quot;filly&quot;,
       &quot;weight&quot;: &quot;67&quot;,
       &quot;jockey&quot;: {
-        &quot;code&quot;: &quot;jpnp&quot;,
-        &quot;name&quot;: &quot;Josh Williamson&quot;
+        &quot;code&quot;: &quot;jv4a&quot;,
+        &quot;name&quot;: &quot;L. Placeholder&quot;
       },
       &quot;trainer&quot;: {
-        &quot;code&quot;: &quot;rpqx&quot;,
-        &quot;name&quot;: &quot;Ian Patrick Donoghue&quot;
+        &quot;code&quot;: &quot;ruxf&quot;,
+        &quot;name&quot;: &quot;M. Demo&quot;
       }
     }
   ]
 }</code></pre></figure>
 <p>And one row of <code>/horse-racing/meetings</code>:</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
-  &quot;meeting_code&quot;: &quot;l9nx&quot;,
+  &quot;meeting_code&quot;: &quot;lmnz&quot;,
   &quot;meeting_name&quot;: &quot;Huntingdon&quot;,
   &quot;region&quot;: &quot;uk&quot;,
   &quot;going&quot;: &quot;Good (Good to Soft in places)&quot;,
@@ -164,7 +164,7 @@ python3 todays_cards.py
 python3 todays_cards.py --race m2jeyh</code></pre></figure>
 <aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. <a href="https://sportstatsapi.com/pricing/">Basic</a> is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
 <h2 id="links">Links</h2>
-<ul><li><a href="https://sportstatsapi.com/horse-racing-api/">Horse racing (UK and Ireland) on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
+<ul><li><a href="https://sportstatsapi.com/horse-racing-api/">Horse racing (UK and Ireland) on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, <a href="https://sportstatsapi.com/capabilities.json">capabilities.json</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
 </main>
 <footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
 </body>

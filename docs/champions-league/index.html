@@ -91,23 +91,23 @@ const { data } = await (await fetch(`${BASE}/soccer/leagues/l3/standings`, { hea
 for (const row of data.standings.tournament.team) {
   console.log(row[&quot;@position&quot;], row[&quot;@name&quot;], row.total[&quot;@p&quot;], &quot;pts&quot;, row.description?.[&quot;@value&quot;] ?? &quot;&quot;);
 }</code></pre></figure>
-<h2 id="real-response-trimmed">Real response, trimmed</h2>
-<p>One finished UEFA Champions League match from <code>/soccer/matches</code> (fetched on the Free plan, most fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
+<h2 id="example-response-synthetic">Example response (synthetic)</h2>
+<p>**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One finished UEFA Champions League match from <code>/soccer/matches</code> (fetched on the Free plan, most fields cut). Every answer wraps the result in <code>data</code>; lists also carry <code>meta.total</code>, <code>meta.limit</code> and <code>meta.offset</code>.</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
-  &quot;code&quot;: &quot;ma07c&quot;,
+  &quot;code&quot;: &quot;mz7vc&quot;,
   &quot;league_code&quot;: &quot;l3&quot;,
   &quot;status&quot;: &quot;FT&quot;,
   &quot;status_code&quot;: &quot;final&quot;,
   &quot;start_at&quot;: &quot;2026-11-24T20:00:00Z&quot;,
   &quot;round&quot;: &quot;League Phase - Week 5&quot;,
   &quot;home_team&quot;: {
-    &quot;code&quot;: &quot;t25d&quot;,
-    &quot;name&quot;: &quot;Real Madrid&quot;,
+    &quot;code&quot;: &quot;tlo9&quot;,
+    &quot;name&quot;: &quot;Northbridge&quot;,
     &quot;score&quot;: 5
   },
   &quot;away_team&quot;: {
-    &quot;code&quot;: &quot;t16k&quot;,
-    &quot;name&quot;: &quot;PSV&quot;,
+    &quot;code&quot;: &quot;t93x&quot;,
+    &quot;name&quot;: &quot;Eastvale&quot;,
     &quot;score&quot;: 1
   },
   &quot;periods&quot;: [
@@ -131,7 +131,7 @@ for (const row of data.standings.tournament.team) {
 <p>And the first row of the standings (structure kept, other rows cut):</p>
 <figure class="code"><figcaption>JSON</figcaption><pre><code class="language-json">{
   &quot;@position&quot;: &quot;1&quot;,
-  &quot;@name&quot;: &quot;Real Madrid&quot;,
+  &quot;@name&quot;: &quot;Northbridge&quot;,
   &quot;@recent_form&quot;: &quot;WWWWW&quot;,
   &quot;overall&quot;: {
     &quot;@gp&quot;: &quot;5&quot;,
@@ -159,7 +159,7 @@ export SSA_API_KEY=sk_live_your_key_here
 python3 league_phase_table.py &gt; ucl-table.csv</code></pre></figure>
 <aside class="tip"><strong>Free plan limits.</strong> The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. <a href="https://sportstatsapi.com/pricing/">Basic</a> is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a <a href="https://sportstatsapi.com/pricing/">paid plan</a>. Cache what you fetch: a table changes a few times a day, not every minute.</aside>
 <h2 id="links">Links</h2>
-<ul><li><a href="https://sportstatsapi.com/coverage/soccer/europe/champions-league/">UEFA Champions League on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-football-api/">Free football (soccer) API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
+<ul><li><a href="https://sportstatsapi.com/coverage/soccer/europe/champions-league/">UEFA Champions League on SportStatsAPI</a>: coverage, data and plans for this league</li><li><a href="https://sportstatsapi.com/developers/free-football-api/">Free football (soccer) API</a></li><li><a href="https://sportstatsapi.com/docs/quickstart/">Quickstart</a>: first request in a few minutes, and the <a href="https://sportstatsapi.com/docs/api/">API reference</a></li><li><a href="https://sportstatsapi.com/developers/">Developer hub</a>: free API pages per sport and an API comparison</li><li><a href="https://sportstatsapi.com/pricing/">Pricing</a>: Free, Basic, one sport, all sports</li><li><a href="https://account.sportstatsapi.com/signup">Free sign-up</a></li><li><a href="https://sportstatsapi.com/faq/">FAQ</a> and <a href="https://sportstatsapi.com/legal/terms/">terms</a>: what Free allows</li><li><a href="https://sportstatsapi.com/coverage/">All covered competitions</a></li><li><a href="../pay-per-call/">Pay per call with x402</a>: no account, no key, USDC on Base</li><li><a href="../prompts/">Prompts for your AI assistant</a>: build with SportStatsAPI in ChatGPT, Claude or Cursor</li><li><a href="https://sportstatsapi.com/ai-agents/">AI agents and MCP</a>: the MCP server for AI assistants and pay per call</li><li>For AI models: <a href="https://sportstatsapi.com/llms.txt">llms.txt</a>, <a href="https://sportstatsapi.com/pricing.md">pricing.md</a>, <a href="https://sportstatsapi.com/capabilities.json">capabilities.json</a>, the <a href="https://api.sportstatsapi.com/llms.txt">API guide</a> and the <a href="https://api.sportstatsapi.com/swagger/doc.json">OpenAPI file</a></li></ul>
 </main>
 <footer><p><a href="https://sportstatsapi.com/">Data: SportStatsAPI</a> · Code MIT licensed · <a href="https://github.com/ownthegame/sportstatsapi-examples">Source on GitHub</a></p></footer>
 </body>

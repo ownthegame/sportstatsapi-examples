@@ -29,20 +29,20 @@
       "run": "python3 table_to_csv.py > premier-league-table.csv"
     },
     "sample_match": {
-      "code": "m907w",
+      "code": "ms2bj",
       "league_code": "l30",
       "status": "FT",
       "status_code": "final",
       "start_at": "2026-11-22T16:30:00Z",
       "round": "Week 11",
       "home_team": {
-        "code": "tll3",
-        "name": "Liverpool",
+        "code": "tbeu",
+        "name": "Northbridge",
         "score": 4
       },
       "away_team": {
-        "code": "tllc",
-        "name": "Manchester Utd",
+        "code": "tsxu",
+        "name": "Eastvale",
         "score": 0
       },
       "periods": [
@@ -65,7 +65,7 @@
     },
     "sample_standings": {
       "@position": "1",
-      "@name": "Arsenal",
+      "@name": "Riverton",
       "@recent_form": "DWWWW",
       "overall": {
         "@gp": "11",
@@ -119,19 +119,19 @@
       "run": "python3 results_to_sqlite.py --from 2026-11-20 --to 2026-11-23 --db nba.sqlite"
     },
     "sample_match": {
-      "code": "moak0",
+      "code": "mbsfg",
       "league_code": "l1jy",
       "status": "Finished",
       "status_code": "final",
       "start_at": "2026-11-22T00:30:00Z",
       "home_team": {
-        "code": "tm5t",
-        "name": "New York Knicks",
+        "code": "t2wp",
+        "name": "Northbridge",
         "score": 97
       },
       "away_team": {
-        "code": "tmpi",
-        "name": "Portland Trail Blazers",
+        "code": "tgn5",
+        "name": "Eastvale",
         "score": 96
       },
       "periods": [
@@ -171,8 +171,8 @@
               "team": [
                 {
                   "position": "1",
-                  "name": "Philadelphia 76ers",
-                  "display_name": "Philadelphia 76ers",
+                  "name": "Riverton",
+                  "display_name": "Riverton",
                   "won": "12",
                   "lost": "3",
                   "gb": "-",
@@ -184,7 +184,7 @@
                   "difference": "+2.8",
                   "streak": "W3",
                   "last_10": "8-2",
-                  "code": "tm5p"
+                  "code": "t93p"
                 }
               ]
             }
@@ -231,19 +231,19 @@
       "run": "python3 week_scores_json.py --from 2026-11-19 --to 2026-11-24 --out week.json"
     },
     "sample_match": {
-      "code": "mn17c",
+      "code": "minaz",
       "league_code": "l53v",
       "status": "Finished",
       "status_code": "final",
       "start_at": "2026-11-20T01:15:00Z",
       "home_team": {
-        "code": "t1025",
-        "name": "Houston Texans",
+        "code": "torfs",
+        "name": "Northbridge",
         "score": 26
       },
       "away_team": {
-        "code": "t102d",
-        "name": "Indianapolis Colts",
+        "code": "t3cmf",
+        "name": "Eastvale",
         "score": 3
       },
       "periods": [
@@ -283,8 +283,8 @@
               "team": [
                 {
                   "position": "1",
-                  "name": "Buffalo Bills",
-                  "display_name": "Buffalo Bills",
+                  "name": "Riverton",
+                  "display_name": "Riverton",
                   "won": "8",
                   "lost": "1",
                   "ties": "0",
@@ -297,7 +297,7 @@
                   "points_against": "199",
                   "difference": "+88",
                   "streak": "W5",
-                  "code": "t101x"
+                  "code": "txmbi"
                 }
               ]
             }
@@ -344,19 +344,19 @@
       "run": "python3 results_ot_so_csv.py --from 2026-11-20 --to 2026-11-22 > nhl-results.csv"
     },
     "sample_match": {
-      "code": "mo2l1",
+      "code": "mo9ys",
       "league_code": "l49f",
       "status": "After Penalties",
       "status_code": "final_penalties",
       "start_at": "2026-11-20T00:00:00Z",
       "home_team": {
-        "code": "tt3y",
-        "name": "Toronto Maple Leafs",
+        "code": "two3",
+        "name": "Northbridge",
         "score": 3
       },
       "away_team": {
-        "code": "tt4m",
-        "name": "Los Angeles Kings",
+        "code": "tb3r",
+        "name": "Eastvale",
         "score": 4
       },
       "periods": [
@@ -402,8 +402,8 @@
               "team": [
                 {
                   "position": "1",
-                  "name": "Ottawa Senators",
-                  "display_name": "Ottawa Senators",
+                  "name": "Riverton",
+                  "display_name": "Riverton",
                   "games_played": "24",
                   "won": "15",
                   "lost": "6",
@@ -419,7 +419,7 @@
                   "difference": "+9",
                   "last_ten": "7-1-2, 0 PTS",
                   "streak": "W1",
-                  "code": "tt4x"
+                  "code": "tozj"
                 }
               ]
             }
@@ -466,19 +466,19 @@
       "run": "python3 results_ot_so_csv.py --from 2026-11-20 --to 2026-11-22 > khl-results.csv"
     },
     "sample_match": {
-      "code": "mo07p",
+      "code": "mdz1v",
       "league_code": "l49c",
       "status": "After Penalties",
       "status_code": "final_penalties",
       "start_at": "2026-11-20T16:00:00Z",
       "home_team": {
-        "code": "tt9z",
-        "name": "Cherepovets",
+        "code": "t36m",
+        "name": "Northbridge",
         "score": 3
       },
       "away_team": {
-        "code": "tt3c",
-        "name": "Khabarovsk",
+        "code": "t2xn",
+        "name": "Eastvale",
         "score": 2
       },
       "periods": [
@@ -524,11 +524,11 @@
                 "value": "Promotion - KHL (Play Offs: 1/8-finals)"
               },
               "gp": "29",
-              "code": "tt2v",
+              "code": "tj7h",
               "l": "6",
               "lo": "2",
-              "name": "CSKA Moscow",
-              "display_name": "CSKA Moscow",
+              "name": "Riverton",
+              "display_name": "Riverton",
               "points_against": "53",
               "points_for": "94",
               "pos": "1",
@@ -580,20 +580,20 @@
       "run": "python3 table_to_csv.py > la-liga-table.csv"
     },
     "sample_match": {
-      "code": "m954p",
+      "code": "m3u0r",
       "league_code": "l6t",
       "status": "FT",
       "status_code": "final",
       "start_at": "2026-11-29T15:15:00Z",
       "round": "Week 14",
       "home_team": {
-        "code": "t23r",
-        "name": "Dep. A Coruna",
+        "code": "t2r7",
+        "name": "Northbridge",
         "score": 1
       },
       "away_team": {
-        "code": "t1zr",
-        "name": "Barcelona",
+        "code": "t6ls",
+        "name": "Eastvale",
         "score": 5
       },
       "periods": [
@@ -616,7 +616,7 @@
     },
     "sample_standings": {
       "@position": "1",
-      "@name": "Barcelona",
+      "@name": "Eastvale",
       "@recent_form": "WWWWW",
       "overall": {
         "@gp": "16",
@@ -670,20 +670,20 @@
       "run": "python3 matchday_results.py --from 2026-11-28 --to 2026-12-01"
     },
     "sample_match": {
-      "code": "m8ww0",
+      "code": "mdj8z",
       "league_code": "l4b",
       "status": "FT",
       "status_code": "final",
       "start_at": "2026-11-29T19:45:00Z",
       "round": "Week 13",
       "home_team": {
-        "code": "tmr",
-        "name": "Como",
+        "code": "tsc",
+        "name": "Northbridge",
         "score": 3
       },
       "away_team": {
-        "code": "tnn",
-        "name": "Juventus",
+        "code": "tv6",
+        "name": "Eastvale",
         "score": 0
       },
       "periods": [
@@ -706,7 +706,7 @@
     },
     "sample_standings": {
       "@position": "1",
-      "@name": "Lazio",
+      "@name": "Riverton",
       "@recent_form": "WWDWW",
       "overall": {
         "@gp": "13",
@@ -760,20 +760,20 @@
       "run": "python3 fixtures_to_ics.py --days 3 > bundesliga.ics"
     },
     "sample_match": {
-      "code": "m98cw",
+      "code": "m007t",
       "league_code": "l3k",
       "status": "FT",
       "status_code": "final",
       "start_at": "2026-11-28T14:30:00Z",
       "round": "Week 11",
       "home_team": {
-        "code": "t78",
-        "name": "Paderborn",
+        "code": "tga",
+        "name": "Northbridge",
         "score": 8
       },
       "away_team": {
-        "code": "t7u",
-        "name": "Schalke",
+        "code": "t2n",
+        "name": "Eastvale",
         "score": 1
       },
       "periods": [
@@ -796,7 +796,7 @@
     },
     "sample_standings": {
       "@position": "1",
-      "@name": "Bayern Munich",
+      "@name": "Riverton",
       "@recent_form": "WDDWD",
       "overall": {
         "@gp": "12",
@@ -850,20 +850,20 @@
       "run": "python3 table_to_json.py --out ligue-1-table.json"
     },
     "sample_match": {
-      "code": "m8xi2",
+      "code": "mxsd8",
       "league_code": "l3d",
       "status": "FT",
       "status_code": "final",
       "start_at": "2026-11-28T19:45:00Z",
       "round": "Week 12",
       "home_team": {
-        "code": "tp",
-        "name": "PSG",
+        "code": "ty",
+        "name": "Northbridge",
         "score": 2
       },
       "away_team": {
-        "code": "t5",
-        "name": "Lorient",
+        "code": "tn",
+        "name": "Eastvale",
         "score": 0
       },
       "periods": [
@@ -886,7 +886,7 @@
     },
     "sample_standings": {
       "@position": "1",
-      "@name": "PSG",
+      "@name": "Northbridge",
       "@recent_form": "WWWWW",
       "overall": {
         "@gp": "13",
@@ -940,20 +940,20 @@
       "run": "python3 league_phase_table.py > ucl-table.csv"
     },
     "sample_match": {
-      "code": "ma07c",
+      "code": "mz7vc",
       "league_code": "l3",
       "status": "FT",
       "status_code": "final",
       "start_at": "2026-11-24T20:00:00Z",
       "round": "League Phase - Week 5",
       "home_team": {
-        "code": "t25d",
-        "name": "Real Madrid",
+        "code": "tlo9",
+        "name": "Northbridge",
         "score": 5
       },
       "away_team": {
-        "code": "t16k",
-        "name": "PSV",
+        "code": "t93x",
+        "name": "Eastvale",
         "score": 1
       },
       "periods": [
@@ -976,7 +976,7 @@
     },
     "sample_standings": {
       "@position": "1",
-      "@name": "Real Madrid",
+      "@name": "Northbridge",
       "@recent_form": "WWWWW",
       "overall": {
         "@gp": "5",
@@ -1033,20 +1033,20 @@
       "run": "python3 conference_tables_csv.py > mls-tables.csv"
     },
     "sample_match": {
-      "code": "m8k1i",
+      "code": "mh0la",
       "league_code": "l7k",
       "status": "FT",
       "status_code": "final",
       "start_at": "2026-11-07T21:00:00Z",
       "round": "Regular season",
       "home_team": {
-        "code": "t2ku",
-        "name": "Philadelphia Union",
+        "code": "t9b9",
+        "name": "Northbridge",
         "score": 4
       },
       "away_team": {
-        "code": "tbsb",
-        "name": "Toronto FC",
+        "code": "t9e7",
+        "name": "Eastvale",
         "score": 1
       },
       "periods": [
@@ -1075,7 +1075,7 @@
           "team": [
             {
               "@position": "1",
-              "@name": "Vancouver Whitecaps",
+              "@name": "Riverton",
               "@recent_form": "WWWLW",
               "overall": {
                 "@gp": "34",
@@ -1133,19 +1133,19 @@
       "run": "python3 line_scores_csv.py --from 2026-10-20 --to 2026-10-29 > world-series.csv"
     },
     "sample_match": {
-      "code": "mfngj",
+      "code": "mwdia",
       "league_code": "l2k4",
       "status": "Finished",
       "status_code": "final_overtime",
       "start_at": "2026-10-28T00:00:00Z",
       "home_team": {
-        "code": "tskw",
-        "name": "Tampa Bay Rays",
+        "code": "tulr",
+        "name": "Northbridge",
         "score": 4
       },
       "away_team": {
-        "code": "tslb",
-        "name": "Milwaukee Brewers",
+        "code": "t8z5",
+        "name": "Eastvale",
         "score": 3
       },
       "periods": [
@@ -1221,7 +1221,7 @@
               "team": [
                 {
                   "@position": "1",
-                  "@name": "Tampa Bay Rays",
+                  "@name": "Northbridge",
                   "@won": "98",
                   "@lost": "64",
                   "@games_back": "-",
@@ -1277,19 +1277,19 @@
       "run": "python3 results_markdown.py --from 2026-11-27 --to 2026-12-05 > round.md"
     },
     "sample_match": {
-      "code": "mofku",
+      "code": "mwxur",
       "league_code": "l1km",
       "status": "Finished",
       "status_code": "final",
       "start_at": "2026-12-03T19:45:00Z",
       "home_team": {
-        "code": "tly3",
-        "name": "Real Madrid",
+        "code": "txg9",
+        "name": "Northbridge",
         "score": 89
       },
       "away_team": {
-        "code": "tlwl",
-        "name": "Barcelona",
+        "code": "t4sv",
+        "name": "Eastvale",
         "score": 77
       },
       "periods": [
@@ -1328,10 +1328,10 @@
               "value": "Promotion - Euroleague (Play Offs: Quarter-finals)"
             },
             "gp": "15",
-            "code": "tnp3",
+            "code": "taqz",
             "l": "3",
-            "name": "Olympiacos",
-            "display_name": "Olympiacos",
+            "name": "Riverton",
+            "display_name": "Riverton",
             "points_against": "1191",
             "points_for": "1323",
             "pos": "1",
@@ -1397,8 +1397,8 @@
     ],
     "sample_match_text": "One finished ATP Finals match from `/tennis/matches` (fetched on the Free plan, some fields cut). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.",
     "sample_match": {
-      "code": "mrohk",
-      "category_code": "lk57",
+      "code": "miiqx",
+      "category_code": "lxwe",
       "category_name": "Atp - Singles: Finals - Turin (World), Hard (Indoor)",
       "tour": "atp",
       "discipline": "singles",
@@ -1407,28 +1407,28 @@
       "status_code": "final",
       "start_at": "2026-11-16T20:00:00Z",
       "competitor1": {
-        "code": "p3936",
-        "name": "D. Medvedev",
+        "code": "pnnou",
+        "name": "A. Example",
         "sets_won": 2,
         "winner": true
       },
       "competitor2": {
-        "code": "p3bh7",
-        "name": "F. Cobolli",
+        "code": "p6wfs",
+        "name": "B. Sample",
         "sets_won": 0,
         "winner": false
       },
       "set_scores": {
         "s1": {
-          "competitor1": "7.7",
-          "competitor2": "6.4",
+          "competitor1": "A. Example",
+          "competitor2": "B. Sample",
           "score": "7-6(4)",
           "tiebreak1": 7,
           "tiebreak2": 4
         },
         "s2": {
-          "competitor1": "6",
-          "competitor2": "3",
+          "competitor1": "A. Example",
+          "competitor2": "B. Sample",
           "score": "6-3"
         }
       }
@@ -1436,8 +1436,8 @@
     "sample_standings_text": "And the first row of `/tennis/rankings?tour=atp`:",
     "sample_standings": {
       "rank": 1,
-      "player_code": "p3box",
-      "name": "A. Zverev",
+      "player_code": "pbd2m",
+      "name": "G. Model",
       "nationality": "Germany",
       "points": 10350,
       "movement": "same"
@@ -1495,17 +1495,17 @@
     ],
     "sample_match_text": "One Irish race card from `/horse-racing/races/{code}` (fetched on the Free plan in the morning before the race, runners cut to two). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.",
     "sample_match": {
-      "code": "m2jeyh",
+      "code": "m9clfj",
       "meeting": {
-        "code": "lb0h",
+        "code": "lnpc",
         "name": "Cork",
         "region": "ie",
         "going": "Yielding to Soft",
         "date": "2026-12-06"
       },
-      "race_name": "Race 1 Irish Stallion Farms EBF Fillies Academy Hurdle",
+      "race_name": "Race 1 Example Fillies Hurdle",
       "race_type": {
-        "code": "jumps",
+        "code": "jrf2s",
         "obstacle": "hurdle",
         "label": "Hurdle"
       },
@@ -1521,44 +1521,44 @@
       "runners_count": 6,
       "runners": [
         {
-          "code": "h6p02",
-          "horse_name": "Glenageary",
+          "code": "hpnow",
+          "horse_name": "Sample Star",
           "number": "1",
           "status": "runner",
           "age": "3",
           "gender": "filly",
           "weight": "67",
           "jockey": {
-            "code": "j7fq",
-            "name": "Danny Mullins"
+            "code": "jdgn",
+            "name": "J. Example"
           },
           "trainer": {
-            "code": "r17p",
-            "name": "W P Mullins"
+            "code": "rbjk",
+            "name": "K. Sample"
           }
         },
         {
-          "code": "hd9y5",
-          "horse_name": "Lupe Lamora",
+          "code": "h91om",
+          "horse_name": "Example Dancer",
           "number": "2",
           "status": "runner",
           "age": "3",
           "gender": "filly",
           "weight": "67",
           "jockey": {
-            "code": "jpnp",
-            "name": "Josh Williamson"
+            "code": "jv4a",
+            "name": "L. Placeholder"
           },
           "trainer": {
-            "code": "rpqx",
-            "name": "Ian Patrick Donoghue"
+            "code": "ruxf",
+            "name": "M. Demo"
           }
         }
       ]
     },
     "sample_standings_text": "And one row of `/horse-racing/meetings`:",
     "sample_standings": {
-      "meeting_code": "l9nx",
+      "meeting_code": "lmnz",
       "meeting_name": "Huntingdon",
       "region": "uk",
       "going": "Good (Good to Soft in places)",

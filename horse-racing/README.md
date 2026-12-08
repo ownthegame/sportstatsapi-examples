@@ -149,25 +149,25 @@ const { data } = await (await fetch(`${BASE}/horse-racing/races/live`, { headers
 for (const race of data.filter((r) => ["uk", "ie"].includes(r.meeting.region))) console.log(race.meeting.name, race.race_name, race.status);
 ```
 
-## Real response, trimmed
+## Example response (synthetic)
 
-One Irish race card from `/horse-racing/races/{code}` (fetched on the Free plan in the morning before the race, runners cut to two). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
+**Synthetic example:** team, player, horse and person names and the codes are fictional; field names and structure match the real answer. One Irish race card from `/horse-racing/races/{code}` (fetched on the Free plan in the morning before the race, runners cut to two). Every answer wraps the result in `data`; lists also carry `meta.total`, `meta.limit` and `meta.offset`.
 
 JSON:
 
 ```json
 {
-  "code": "m2jeyh",
+  "code": "m9clfj",
   "meeting": {
-    "code": "lb0h",
+    "code": "lnpc",
     "name": "Cork",
     "region": "ie",
     "going": "Yielding to Soft",
     "date": "2026-12-06"
   },
-  "race_name": "Race 1 Irish Stallion Farms EBF Fillies Academy Hurdle",
+  "race_name": "Race 1 Example Fillies Hurdle",
   "race_type": {
-    "code": "jumps",
+    "code": "jrf2s",
     "obstacle": "hurdle",
     "label": "Hurdle"
   },
@@ -183,37 +183,37 @@ JSON:
   "runners_count": 6,
   "runners": [
     {
-      "code": "h6p02",
-      "horse_name": "Glenageary",
+      "code": "hpnow",
+      "horse_name": "Sample Star",
       "number": "1",
       "status": "runner",
       "age": "3",
       "gender": "filly",
       "weight": "67",
       "jockey": {
-        "code": "j7fq",
-        "name": "Danny Mullins"
+        "code": "jdgn",
+        "name": "J. Example"
       },
       "trainer": {
-        "code": "r17p",
-        "name": "W P Mullins"
+        "code": "rbjk",
+        "name": "K. Sample"
       }
     },
     {
-      "code": "hd9y5",
-      "horse_name": "Lupe Lamora",
+      "code": "h91om",
+      "horse_name": "Example Dancer",
       "number": "2",
       "status": "runner",
       "age": "3",
       "gender": "filly",
       "weight": "67",
       "jockey": {
-        "code": "jpnp",
-        "name": "Josh Williamson"
+        "code": "jv4a",
+        "name": "L. Placeholder"
       },
       "trainer": {
-        "code": "rpqx",
-        "name": "Ian Patrick Donoghue"
+        "code": "ruxf",
+        "name": "M. Demo"
       }
     }
   ]
@@ -226,7 +226,7 @@ JSON:
 
 ```json
 {
-  "meeting_code": "l9nx",
+  "meeting_code": "lmnz",
   "meeting_name": "Huntingdon",
   "region": "uk",
   "going": "Good (Good to Soft in places)",
@@ -265,6 +265,6 @@ python3 todays_cards.py --race m2jeyh
 - [Pay per call with x402](../pay-per-call/README.md): no account, no key, USDC on Base
 - [Prompts for your AI assistant](../prompts/README.md): build with SportStatsAPI in ChatGPT, Claude or Cursor
 - [AI agents and MCP](https://sportstatsapi.com/ai-agents/): the MCP server for AI assistants and pay per call
-- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
+- For AI models: [llms.txt](https://sportstatsapi.com/llms.txt), [pricing.md](https://sportstatsapi.com/pricing.md), [capabilities.json](https://sportstatsapi.com/capabilities.json), the [API guide](https://api.sportstatsapi.com/llms.txt) and the [OpenAPI file](https://api.sportstatsapi.com/swagger/doc.json)
 
 [Data: SportStatsAPI](https://sportstatsapi.com/)
