@@ -45,6 +45,8 @@ def main() -> None:
     for m in data:
         if m["status_code"].startswith("final"):
             rounds[m.get("round") or "No round"].append(m)
+    if not rounds:  # a midweek without Serie A games printed only the credit line
+        print(f"No finished Serie A matches from {a.date_from} to {a.date_to}; try other dates with --from and --to.")
     for name, games in rounds.items():
         print(f"Serie A, {name}")
         for m in sorted(games, key=lambda m: m["start_at"]):

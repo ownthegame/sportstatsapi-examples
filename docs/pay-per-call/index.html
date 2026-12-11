@@ -24,10 +24,10 @@
 <h2 id="when-to-use-it-and-when-not">When to use it, and when not</h2>
 <ul><li>Use it for an AI agent or a script that makes occasional calls, where signing up for an account is in the way.</li><li>Use an API key for an app or website with regular traffic: the <a href="https://account.sportstatsapi.com/signup">Free plan</a> costs nothing (non-commercial, with the credit line), Basic and the <a href="https://sportstatsapi.com/pricing/">paid plans</a> cover every call for a monthly price. A request with a key is never charged per call.</li><li>For an AI assistant (Claude, ChatGPT, Cursor) the simplest route is the MCP server <code>https://mcp.sportstatsapi.com/mcp</code>: you sign in with a free account or send a key, and nothing is paid per call there. x402 is only for the HTTP API.</li></ul>
 <h2 id="what-you-need">What you need</h2>
-<ul><li>A wallet on Base (an Ethereum layer 2) whose private key your program can use. Make a new wallet for this and keep only a few USDC in it.</li><li>USDC on Base in that wallet (contract <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>). 1 USDC pays 100 single calls, or 500 list calls from a prepaid balance.</li><li>No ETH for gas: you sign a USDC transfer authorization, and the payment service (P2Flux, the x402 facilitator) submits it and pays the gas.</li><li>An x402 client: in Python the <code>x402</code> package (Python 3.10+), in JavaScript <code>@x402/fetch</code> with <code>@x402/evm</code> (Node 18+). In an AI assistant, an MCP wallet such as the <a href="https://agent.p2flux.com/mcp">P2Flux MCP</a> can pay x402 pages for you.</li></ul>
+<ul><li>A wallet on Base (an Ethereum layer 2) whose private key your program can use. Make a new wallet for this and keep only a few USDC in it.</li><li>USDC on Base in that wallet (contract <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>). 1 USDC pays 100 single calls, or 125 one-league list calls from a prepaid balance.</li><li>No ETH for gas: you sign a USDC transfer authorization, and the payment service (P2Flux, the x402 facilitator) submits it and pays the gas.</li><li>An x402 client: in Python the <code>x402</code> package (Python 3.10+), in JavaScript <code>@x402/fetch</code> with <code>@x402/evm</code> (Node 18+). In an AI assistant, an MCP wallet such as the <a href="https://agent.p2flux.com/mcp">P2Flux MCP</a> can pay x402 pages for you.</li></ul>
 <h2 id="step-1-see-the-price-no-wallet-needed">Step 1: see the price (no wallet needed)</h2>
 <p>Any paid endpoint without a key answers 402. The offers are in the JSON body and, base64-encoded, in the <code>PAYMENT-REQUIRED</code> header (the header is what x402 clients read).</p>
-<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s -i &quot;https://api.sportstatsapi.com/api/v1/basketball/matches/live&quot;</code></pre></figure>
+<figure class="code"><figcaption>curl</figcaption><pre><code class="language-bash">curl -s -i &quot;https://api.sportstatsapi.com/api/v1/basketball/matches?league_id=l1jy&quot;</code></pre></figure>
 <figure class="code"><figcaption>The answer: HTTP 402, body</figcaption><pre><code class="language-json">{
   &quot;accepts&quot;: [
     {
@@ -48,7 +48,7 @@
     {
       &quot;scheme&quot;: &quot;batch-settlement&quot;,
       &quot;network&quot;: &quot;eip155:8453&quot;,
-      &quot;amount&quot;: &quot;2000&quot;,
+      &quot;amount&quot;: &quot;8000&quot;,
       &quot;asset&quot;: &quot;0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&quot;,
       &quot;payTo&quot;: &quot;0xAC03dF04f3E022ca138FD91eb6065105326E31AC&quot;,
       &quot;maxTimeoutSeconds&quot;: 300,
@@ -64,13 +64,13 @@
   &quot;code&quot;: &quot;PAYMENT_REQUIRED&quot;,
   &quot;resource&quot;: {
     &quot;mimeType&quot;: &quot;application/json&quot;,
-    &quot;url&quot;: &quot;https://api.sportstatsapi.com/api/v1/basketball/matches/live&quot;
+    &quot;url&quot;: &quot;https://api.sportstatsapi.com/api/v1/basketball/matches?league_id=l1jy&quot;
   },
   &quot;success&quot;: false,
   &quot;x402Version&quot;: 2
 }</code></pre></figure>
-<p>How to read it. <code>network</code> <code>eip155:8453</code> is Base mainnet; <code>asset</code> is USDC, which has 6 decimals, so <code>amount</code> 10000 is 0.01 USDC and 2000 is 0.002 USDC. There are two offers:</p>
-<ul><li><code>exact</code>: a single payment for this one call, settled on chain. It costs at least 0.01 USDC per call, whatever the list price.</li><li><code>batch-settlement</code>: the prepaid balance. You deposit once (<code>minDeposit</code> 1000000 = 1 USDC), and each call is then taken from the balance at the list price (here 0.002 USDC). The unused rest can be withdrawn.</li></ul>
+<p>How to read it. <code>network</code> <code>eip155:8453</code> is Base mainnet; <code>asset</code> is USDC, which has 6 decimals, so <code>amount</code> 10000 is 0.01 USDC and 8000 is 0.008 USDC. There are two offers:</p>
+<ul><li><code>exact</code>: a single payment for this one call, settled on chain. It costs at least 0.01 USDC per call, whatever the list price.</li><li><code>batch-settlement</code>: the prepaid balance. You deposit once (<code>minDeposit</code> 1000000 = 1 USDC), and each call is then taken from the balance at the list price (here 0.008 USDC). The unused rest can be withdrawn.</li><li>A list is priced by its scope: one league or team (<code>league_id</code>, <code>team_id</code>) as here; without them the list covers every league of the sport and costs more (for example 0.024 USDC for a page of all of today's basketball games, 0.08 for a page of every live game). The 402 always names the price.</li></ul>
 <h2 id="step-2-pay-from-python">Step 2: pay from Python</h2>
 <p><a href="https://github.com/ownthegame/sportstatsapi-examples/blob/main/examples/x402/pay_per_call.py">examples/x402/pay_per_call.py</a> prints today's NBA games. Install the client, set the wallet key, run it:</p>
 <figure class="code"><figcaption>Shell</figcaption><pre><code class="language-bash">pip install &quot;x402[requests,evm]&quot;
