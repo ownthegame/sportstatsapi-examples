@@ -20,20 +20,20 @@ DOCS_GUIDE = "https://sportstatsapi.com/docs/pay-per-call/"
 REPO = "https://github.com/ownthegame/sportstatsapi-examples"
 CREDIT = 'Show the credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com next to the data.'
 
-# The real 402 answer of GET /basketball/matches/live without a key (6 Dec 2026).
+# The real 402 answer of GET /basketball/matches?league_id=l1jy (today's NBA games) without a key (11 Dec 2026).
 SAMPLE_402 = {
     "accepts": [
         {"scheme": "exact", "network": "eip155:8453", "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
          "amount": "10000", "payTo": "0xB616D3Ccd6F6d8c60800423Ea8B1b8D50274c26D", "maxTimeoutSeconds": 300,
          "extra": {"name": "USD Coin", "version": "2", "p2flux": {"recipient": "0x04b74CCD0FE75521A8039f74cA6a062dDb73eFf0"}}},
-        {"scheme": "batch-settlement", "network": "eip155:8453", "amount": "2000",
+        {"scheme": "batch-settlement", "network": "eip155:8453", "amount": "8000",
          "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", "payTo": "0xAC03dF04f3E022ca138FD91eb6065105326E31AC",
          "maxTimeoutSeconds": 300,
          "extra": {"name": "USD Coin", "version": "2", "minDeposit": "1000000",
                    "receiverAuthorizer": "0x93b99B014d0A510bBEF389fAcE5C9c094cF09983", "withdrawDelay": 86400}},
     ],
     "code": "PAYMENT_REQUIRED",
-    "resource": {"mimeType": "application/json", "url": f"{API}/basketball/matches/live"},
+    "resource": {"mimeType": "application/json", "url": f"{API}/basketball/matches?league_id=l1jy"},
     "success": False,
     "x402Version": 2,
 }
@@ -69,7 +69,7 @@ def x402_blocks(md: bool) -> list:
         ("h2", "What you need"),
         ("ul", [
             "A wallet on Base (an Ethereum layer 2) whose private key your program can use. Make a new wallet for this and keep only a few USDC in it.",
-            "USDC on Base in that wallet (contract `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`). 1 USDC pays 100 single calls, or 500 list calls from a prepaid balance.",
+            "USDC on Base in that wallet (contract `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`). 1 USDC pays 100 single calls, or 125 one-league list calls from a prepaid balance.",
             "No ETH for gas: you sign a USDC transfer authorization, and the payment service (P2Flux, the x402 facilitator) submits it and pays the gas.",
             "An x402 client: in Python the `x402` package (Python 3.10+), in JavaScript `@x402/fetch` with `@x402/evm` (Node 18+). "
             f"In an AI assistant, an MCP wallet such as the [P2Flux MCP]({P2FLUX_MCP}) can pay x402 pages for you.",
@@ -77,14 +77,16 @@ def x402_blocks(md: bool) -> list:
         ("h2", "Step 1: see the price (no wallet needed)"),
         ("p", "Any paid endpoint without a key answers 402. The offers are in the JSON body and, base64-encoded, in the "
               "`PAYMENT-REQUIRED` header (the header is what x402 clients read)."),
-        ("code", "bash", "curl", f'curl -s -i "{API}/basketball/matches/live"'),
+        ("code", "bash", "curl", f'curl -s -i "{API}/basketball/matches?league_id=l1jy"'),
         ("code", "json", "The answer: HTTP 402, body", json.dumps(SAMPLE_402, indent=2)),
         ("p", "How to read it. `network` `eip155:8453` is Base mainnet; `asset` is USDC, which has 6 decimals, so "
-              "`amount` 10000 is 0.01 USDC and 2000 is 0.002 USDC. There are two offers:"),
+              "`amount` 10000 is 0.01 USDC and 8000 is 0.008 USDC. There are two offers:"),
         ("ul", [
             "`exact`: a single payment for this one call, settled on chain. It costs at least 0.01 USDC per call, whatever the list price.",
             "`batch-settlement`: the prepaid balance. You deposit once (`minDeposit` 1000000 = 1 USDC), and each call is then taken from "
-            "the balance at the list price (here 0.002 USDC). The unused rest can be withdrawn.",
+            "the balance at the list price (here 0.008 USDC). The unused rest can be withdrawn.",
+            "A list is priced by its scope: one league or team (`league_id`, `team_id`) as here; without them the list covers every league of the sport "
+            "and costs more (for example 0.024 USDC for a page of all of today's basketball games, 0.08 for a page of every live game). The 402 always names the price.",
         ]),
         ("h2", "Step 2: pay from Python"),
         ("p", f"[examples/x402/pay_per_call.py]({py_link}) prints today's NBA games. Install the client, set the wallet key, run it:"),
