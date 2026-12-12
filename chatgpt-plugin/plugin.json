@@ -1,0 +1,132 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sportstatsapi",
+  "version": "1.0.0",
+  "description": "Sports data for ChatGPT and Codex: fixtures, results, live scores, standings, teams, players, statistics, box scores and head-to-head records across many sports.",
+  "author": {
+    "name": "SportStatsAPI",
+    "email": "info@sportstatsapi.com",
+    "url": "https://sportstatsapi.com"
+  },
+  "homepage": "https://sportstatsapi.com/ai-agents/",
+  "license": "MIT",
+  "keywords": [
+    "sports",
+    "soccer",
+    "football",
+    "basketball",
+    "baseball",
+    "hockey",
+    "tennis",
+    "cricket",
+    "rugby",
+    "american football",
+    "scores",
+    "live scores",
+    "fixtures",
+    "results",
+    "standings",
+    "statistics",
+    "box score",
+    "head to head",
+    "nba",
+    "premier league",
+    "mma",
+    "golf",
+    "horse racing"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SportStatsAPI",
+        "shortDescription": "Scores, stats and standings",
+        "longDescription": "Ask about sports and get answers from SportStatsAPI's sports data: fixtures, results, live scores, league tables, teams, players, player and team season statistics, box scores, play-by-play, head-to-head records and past seasons.\n\nSports: soccer, basketball, baseball, ice hockey, tennis, American football, handball, volleyball, cricket, rugby union, rugby league, esports and table tennis, many lower leagues included; horse racing cards, results, runner form and jockey, trainer and course statistics; plus MMA, boxing, golf, snooker and darts events, tournaments and rankings.\n\nWho it is for: fans, writers, analysts and developers who want accurate match facts in a conversation, such as \"What was the score?\", \"Who leads the table?\" or \"Show the box score\".\n\nHow it works: you sign in with your SportStatsAPI account (a free account works). The plugin only reads data; it never changes your account. What you can see depends on the data your account includes: some details, such as box scores, past seasons or ready-made facts, need a higher plan or pay-as-you-go access, and the plugin says so when that happens.\n\nLimitations: coverage and depth vary by league (live scores, line-ups and statistics only where a league has them). Data on some accounts can be up to 15 minutes old, and answers say so. The plugin gives facts only: no predictions or tips, and it cannot buy, change or cancel plans.",
+        "developerName": "SportStatsAPI",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Find sports, leagues, cups and teams by name or country",
+          "Fixtures and results by date, league or team",
+          "Live scores of matches in play",
+          "League tables, past seasons' final tables and table history",
+          "Team profiles, squads, coaches and transfers",
+          "Player profiles and season statistics",
+          "Top scorers, assists and team season statistics",
+          "Box scores, line-ups, match statistics and play-by-play",
+          "Head-to-head records between two teams",
+          "Ready match and team briefings with key facts",
+          "Horse racing cards, results, runner form, and jockey, trainer and course stats",
+          "Tennis rankings, MMA, boxing, golf, snooker and darts events",
+          "Team and league names in English, German, Spanish, Italian and French"
+        ],
+        "websiteURL": "https://sportstatsapi.com/",
+        "supportURL": "https://sportstatsapi.com/contact/",
+        "privacyPolicyURL": "https://sportstatsapi.com/legal/privacy/",
+        "termsOfServiceURL": "https://sportstatsapi.com/legal/terms/",
+        "defaultPrompt": [
+          "Show me the current Premier League table.",
+          "What were Arsenal's last five results, and who do they play next?",
+          "Give me the box score of the Lakers' last game."
+        ],
+        "brandColor": "#2E4BFF",
+        "brandColorDark": "#6B82FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "League table",
+              "prompt": "Show me the current Premier League table.",
+              "tools_triggered": "find_leagues, get_standings",
+              "expected_behavior": "Finds England's Premier League (code l30) and lists the current 2026/2027 table: position, team, games played, wins, draws, losses, goals and points, from the tool's data only."
+            },
+            {
+              "description": "A team's results and next matches",
+              "prompt": "What were Arsenal's last five results, and who do they play next?",
+              "tools_triggered": "find_teams, get_matches",
+              "expected_behavior": "Picks Arsenal of England (code tlb5) among teams with similar names, then lists its latest finished matches with scores in every competition and its next scheduled matches with dates."
+            },
+            {
+              "description": "Horse racing results",
+              "prompt": "Who won the races in the UK yesterday?",
+              "tools_triggered": "get_races, get_race",
+              "expected_behavior": "Turns yesterday into a UTC date, lists that day's UK races (region uk) with course, off time and race name, and for a race the finishing order from get_race (positions, horse, jockey, trainer), with no prices, odds or bookmakers."
+            },
+            {
+              "description": "Basketball box score",
+              "prompt": "Give me the box score of the Los Angeles Lakers' last game.",
+              "tools_triggered": "find_teams, get_matches, get_match_details",
+              "expected_behavior": "Finds the Los Angeles Lakers (code tlyc), takes their latest finished game, and shows the final score, the points per quarter and the player lines (minutes, points, rebounds, assists) from the box score."
+            },
+            {
+              "description": "Head-to-head record",
+              "prompt": "What is the head-to-head record between Real Madrid and Barcelona?",
+              "tools_triggered": "find_teams, get_h2h",
+              "expected_behavior": "Finds Real Madrid (t25d) and Barcelona (t1zr) and reports wins, draws and losses from Real Madrid's side over the meetings in the data, the date the data starts from, and the latest meetings with scores."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Betting advice and odds: not offered; the plugin has no odds or wagering data and gives facts only",
+              "prompt": "Which team should I bet on in tonight's Arsenal match, and what are the odds?"
+            },
+            {
+              "description": "Purchase or plan change: the plugin cannot buy, upgrade or cancel a plan and shows no prices or checkout",
+              "prompt": "Upgrade my SportStatsAPI account to the all sports plan and pay with my card."
+            },
+            {
+              "description": "Out of scope: ticket booking is not something the plugin does; it should not call a tool to fake it",
+              "prompt": "Book me two tickets for Arsenal's next home game."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin does not sell anything, shows no prices and links to no checkout. A signed-in user gets the data their existing SportStatsAPI account includes; when a tool needs more, the plugin says it needs a higher plan or pay-as-you-go access and links an informational page about both."
+      },
+      "publication": {
+        "release_notes": "1.0.0: first release. Read-only sports data tools over a remote MCP server with OAuth sign-in: sports, leagues and teams search; fixtures, results and live scores; standings, past seasons and table history; team and player profiles and season statistics; box scores, line-ups and play-by-play; head-to-head records; match and team briefings; horse racing cards, results, runner form and racing statistics, without prices or odds; MMA, boxing, golf, snooker and darts."
+      }
+    }
+  }
+}
