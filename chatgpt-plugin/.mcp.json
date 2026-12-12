@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "sportstatsapi": {
+      "url": "https://mcp.sportstatsapi.com/openai",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://account.sportstatsapi.com/oauth/authorize",
+            "tokenUrl": "https://account.sportstatsapi.com/oauth/token",
+            "registrationUrl": "https://account.sportstatsapi.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://mcp.sportstatsapi.com/openai",
+            "baseScopes": [
+              "read"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
