@@ -1,0 +1,5 @@
+# Only the part this example needs; `supabase init` writes the full file.
+[functions.sports]
+# true (default): callers must send the project's anon JWT. The function's own
+# protections (allow-list, cache, daily budget, CORS) do not depend on it.
+verify_jwt = true

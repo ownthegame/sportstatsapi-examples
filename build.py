@@ -274,6 +274,12 @@ def index_blocks(leagues: list, md: bool) -> list:
         ("h2", "Build it with your AI assistant"),
         ("p", f"[Ready prompts]({PROMPTS + ('/README.md' if md else '/')}) to paste into ChatGPT, Claude or Cursor: a live league table on your site, "
               "a pay-per-call script, the MCP server in Claude, and more."),
+        ("h2", "Tutorials"),
+        ("ul", [
+            f"[Lovable football dashboard]({'lovable-football-dashboard/README.md' if md else REPO + '/tree/main/lovable-football-dashboard'}): "
+            "a sports API in a Lovable app with the key on the server (Supabase Edge Function), a cache with a TTL per kind of data, "
+            "stale fallback and an API usage panel; a starter prompt for Lovable and the tested backend",
+        ]),
         ("h2", "Quick start"),
         ("ul", [
             f"[Create a free account]({SIGNUP}) and confirm the e-mail link. Your key starts with `sk_live_` and is shown once.",

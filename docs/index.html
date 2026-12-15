@@ -26,6 +26,8 @@
 <p>AI agents and scripts can also call the API without an account or key and pay each request in USDC on Base (x402). <a href="pay-per-call/">The step-by-step guide</a> shows the 402 answer, the prices and working Python and JavaScript clients.</p>
 <h2 id="build-it-with-your-ai-assistant">Build it with your AI assistant</h2>
 <p><a href="prompts/">Ready prompts</a> to paste into ChatGPT, Claude or Cursor: a live league table on your site, a pay-per-call script, the MCP server in Claude, and more.</p>
+<h2 id="tutorials">Tutorials</h2>
+<ul><li><a href="https://github.com/ownthegame/sportstatsapi-examples/tree/main/lovable-football-dashboard">Lovable football dashboard</a>: a sports API in a Lovable app with the key on the server (Supabase Edge Function), a cache with a TTL per kind of data, stale fallback and an API usage panel; a starter prompt for Lovable and the tested backend</li></ul>
 <h2 id="quick-start">Quick start</h2>
 <ul><li><a href="https://account.sportstatsapi.com/signup">Create a free account</a> and confirm the e-mail link. Your key starts with <code>sk_live_</code> and is shown once.</li><li>Put it in an environment variable: <code>export SSA_API_KEY=sk_live_...</code></li><li>Send it as a bearer token. Every call is a GET under <code>https://api.sportstatsapi.com/api/v1</code>.</li></ul>
 <figure class="code"><figcaption>curl: today&#x27;s hockey games</figcaption><pre><code class="language-bash">curl -s &quot;https://api.sportstatsapi.com/api/v1/hockey/matches&quot; \
