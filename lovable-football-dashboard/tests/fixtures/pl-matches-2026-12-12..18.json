@@ -1,0 +1,866 @@
+{
+ "data": [
+  {
+   "added_time": {
+    "first_half": 2,
+    "second_half": 3
+   },
+   "away_team": {
+    "code": "tx01",
+    "name": "Northbridge",
+    "display_name": "Northbridge",
+    "score": 2
+   },
+   "events": [
+    {
+     "@type": "goal",
+     "@team": "visitorteam",
+     "@player": "Player 1",
+     "@time": "5",
+     "@minute": "5",
+     "@result": "[0 - 1]"
+    },
+    {
+     "@type": "goal",
+     "@team": "visitorteam",
+     "@player": "Player 2",
+     "@time": "12",
+     "@minute": "12",
+     "@result": "[0 - 2]"
+    }
+   ],
+   "full_time_score": "[0-2]",
+   "half_time_score": "[0-2]",
+   "home_team": {
+    "code": "tx02",
+    "name": "Kingsford",
+    "display_name": "Kingsford",
+    "score": 0
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx01",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 0,
+     "away": 2
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 0,
+     "away": 2,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-12T15:00:00Z",
+   "start_date": "2026-12-12",
+   "start_time": "15:00",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-12T16:56:39Z",
+   "venue": "Northbridge Park"
+  },
+  {
+   "added_time": {
+    "first_half": 2,
+    "second_half": 3
+   },
+   "away_team": {
+    "code": "tx03",
+    "name": "Ashworth",
+    "display_name": "Ashworth",
+    "score": 3
+   },
+   "events": [
+    {
+     "@assist": "Player 3",
+     "@minute": "1",
+     "@player": "Player 4",
+     "@result": "[0 - 1]",
+     "@team": "visitorteam",
+     "@time": "1",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 3",
+     "@minute": "7",
+     "@player": "Player 4",
+     "@result": "[0 - 2]",
+     "@team": "visitorteam",
+     "@time": "7",
+     "@type": "goal"
+    },
+    {
+     "@minute": "9",
+     "@player": "Player 5",
+     "@result": "[0 - 3]",
+     "@team": "visitorteam",
+     "@time": "9",
+     "@type": "goal"
+    }
+   ],
+   "full_time_score": "[0-3]",
+   "half_time_score": "[0-3]",
+   "home_team": {
+    "code": "tx04",
+    "name": "Redcliffe",
+    "display_name": "Redcliffe",
+    "score": 0
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx02",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 0,
+     "away": 3
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 0,
+     "away": 3,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-12T15:00:00Z",
+   "start_date": "2026-12-12",
+   "start_time": "15:00",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-12T16:57:40Z",
+   "venue": "Kingsford Park"
+  },
+  {
+   "added_time": {
+    "first_half": 2,
+    "second_half": 3
+   },
+   "away_team": {
+    "code": "tx05",
+    "name": "Westmoor",
+    "display_name": "Westmoor",
+    "score": 0
+   },
+   "events": [],
+   "full_time_score": "[0-0]",
+   "half_time_score": "[0-0]",
+   "home_team": {
+    "code": "tx06",
+    "name": "Harlow Town",
+    "display_name": "Harlow Town",
+    "score": 0
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx03",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 0,
+     "away": 0
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 0,
+     "away": 0,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-12T15:00:00Z",
+   "start_date": "2026-12-12",
+   "start_time": "15:00",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-12T16:53:54Z",
+   "venue": "Ashworth Park"
+  },
+  {
+   "added_time": {
+    "first_half": 5,
+    "second_half": 11
+   },
+   "away_team": {
+    "code": "tx07",
+    "name": "Elmstead",
+    "display_name": "Elmstead",
+    "score": 3
+   },
+   "events": [
+    {
+     "@assist": "Player 6",
+     "@minute": "20",
+     "@player": "Player 7",
+     "@result": "[0 - 1]",
+     "@team": "visitorteam",
+     "@time": "20",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 8",
+     "@minute": "52",
+     "@player": "Player 9",
+     "@result": "[1 - 1]",
+     "@team": "localteam",
+     "@time": "52",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 10",
+     "@minute": "62",
+     "@player": "Player 11",
+     "@result": "[2 - 1]",
+     "@team": "localteam",
+     "@time": "62",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 12",
+     "@minute": "75",
+     "@player": "Player 13",
+     "@result": "[2 - 2]",
+     "@team": "visitorteam",
+     "@time": "75",
+     "@type": "goal"
+    },
+    {
+     "@minute": "78",
+     "@player": "Player 14",
+     "@result": "[2 - 3]",
+     "@team": "visitorteam",
+     "@time": "78",
+     "@type": "goal"
+    },
+    {
+     "@minute": "84",
+     "@player": "Player 15",
+     "@result": "[3 - 3]",
+     "@team": "localteam",
+     "@time": "84",
+     "@type": "goal"
+    }
+   ],
+   "full_time_score": "[3-3]",
+   "half_time_score": "[0-1]",
+   "home_team": {
+    "code": "tx08",
+    "name": "Corbridge",
+    "display_name": "Corbridge",
+    "score": 3
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx04",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 0,
+     "away": 1
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 3,
+     "away": 3,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-12T17:30:00Z",
+   "start_date": "2026-12-12",
+   "start_time": "17:30",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-12T19:34:53Z",
+   "venue": "Redcliffe Park"
+  },
+  {
+   "added_time": {
+    "first_half": 2,
+    "second_half": 5
+   },
+   "away_team": {
+    "code": "tx09",
+    "name": "Stanmere",
+    "display_name": "Stanmere",
+    "score": 1
+   },
+   "events": [
+    {
+     "@minute": "9",
+     "@player": "Player 16",
+     "@result": "[1 - 0]",
+     "@team": "localteam",
+     "@time": "9",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 17",
+     "@minute": "32",
+     "@player": "Player 18",
+     "@result": "[1 - 1]",
+     "@team": "visitorteam",
+     "@time": "32",
+     "@type": "goal"
+    },
+    {
+     "@minute": "52",
+     "@player": "Player 19",
+     "@result": "[2 - 1]",
+     "@team": "localteam",
+     "@time": "52",
+     "@type": "goal"
+    },
+    {
+     "@minute": "57",
+     "@player": "Player 20",
+     "@result": "[3 - 1]",
+     "@team": "localteam",
+     "@time": "57",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 21",
+     "@minute": "75",
+     "@player": "Player 22",
+     "@result": "[4 - 1]",
+     "@team": "localteam",
+     "@time": "75",
+     "@type": "goal"
+    }
+   ],
+   "full_time_score": "[4-1]",
+   "half_time_score": "[1-1]",
+   "home_team": {
+    "code": "tx10",
+    "name": "Fallowfield",
+    "display_name": "Fallowfield",
+    "score": 4
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx05",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 1,
+     "away": 1
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 4,
+     "away": 1,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-13T14:00:00Z",
+   "start_date": "2026-12-13",
+   "start_time": "14:00",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-13T15:53:31Z",
+   "venue": "Westmoor Park"
+  },
+  {
+   "added_time": {
+    "first_half": 3,
+    "second_half": 4
+   },
+   "away_team": {
+    "code": "tx11",
+    "name": "Bramhall",
+    "display_name": "Bramhall",
+    "score": 1
+   },
+   "events": [
+    {
+     "@assist": "Player 23",
+     "@minute": "18",
+     "@player": "Player 24",
+     "@team": "localteam",
+     "@time": "18",
+     "@type": "var"
+    },
+    {
+     "@assist": "Player 25",
+     "@minute": "21",
+     "@player": "Player 26",
+     "@result": "[1 - 0]",
+     "@team": "localteam",
+     "@time": "21",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 23",
+     "@minute": "31",
+     "@player": "Player 27",
+     "@team": "visitorteam",
+     "@time": "31",
+     "@type": "var"
+    },
+    {
+     "@assist": "Player 25",
+     "@minute": "61",
+     "@player": "Player 28",
+     "@result": "[2 - 0]",
+     "@team": "localteam",
+     "@time": "61",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 29",
+     "@minute": "72",
+     "@player": "Player 30",
+     "@result": "[2 - 1]",
+     "@team": "visitorteam",
+     "@time": "72",
+     "@type": "goal"
+    }
+   ],
+   "full_time_score": "[2-1]",
+   "half_time_score": "[1-0]",
+   "home_team": {
+    "code": "tx12",
+    "name": "Oakhurst",
+    "display_name": "Oakhurst",
+    "score": 2
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx06",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 1,
+     "away": 0
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 2,
+     "away": 1,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-13T14:00:00Z",
+   "start_date": "2026-12-13",
+   "start_time": "14:00",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-14T03:00:05Z",
+   "venue": "Harlow Town Park"
+  },
+  {
+   "added_time": {
+    "first_half": 3,
+    "second_half": 5
+   },
+   "away_team": {
+    "code": "tx13",
+    "name": "Ravensworth",
+    "display_name": "Ravensworth",
+    "score": 2
+   },
+   "events": [
+    {
+     "@assist": "Player 31",
+     "@minute": "4",
+     "@player": "Player 32",
+     "@result": "[1 - 0]",
+     "@team": "localteam",
+     "@time": "4",
+     "@type": "goal"
+    },
+    {
+     "@extra_min": "2",
+     "@minute": "45",
+     "@player": "Player 33",
+     "@result": "[1 - 1]",
+     "@team": "visitorteam",
+     "@time": "45+2",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 34",
+     "@minute": "52",
+     "@player": "Player 35",
+     "@result": "[1 - 2]",
+     "@team": "visitorteam",
+     "@time": "52",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 36",
+     "@minute": "61",
+     "@player": "Player 37",
+     "@result": "[2 - 2]",
+     "@team": "localteam",
+     "@time": "61",
+     "@type": "goal"
+    }
+   ],
+   "full_time_score": "[2-2]",
+   "half_time_score": "[1-1]",
+   "home_team": {
+    "code": "tx14",
+    "name": "Linwood",
+    "display_name": "Linwood",
+    "score": 2
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx07",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 1,
+     "away": 1
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 2,
+     "away": 2,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-13T14:00:00Z",
+   "start_date": "2026-12-13",
+   "start_time": "14:00",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-13T15:56:31Z",
+   "venue": "Elmstead Park"
+  },
+  {
+   "added_time": {
+    "first_half": 6,
+    "second_half": 3
+   },
+   "away_team": {
+    "code": "tx15",
+    "name": "Thornbury",
+    "display_name": "Thornbury",
+    "score": 6
+   },
+   "events": [
+    {
+     "@assist": "Player 38",
+     "@minute": "13",
+     "@player": "Player 39",
+     "@result": "[0 - 1]",
+     "@team": "visitorteam",
+     "@time": "13",
+     "@type": "goal"
+    },
+    {
+     "@minute": "18",
+     "@player": "Player 40",
+     "@result": "[0 - 2]",
+     "@team": "visitorteam",
+     "@time": "18",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 23",
+     "@minute": "32",
+     "@player": "Player 41",
+     "@team": "visitorteam",
+     "@time": "32",
+     "@type": "var"
+    },
+    {
+     "@assist": "Player 42",
+     "@minute": "49",
+     "@player": "Player 39",
+     "@result": "[0 - 3]",
+     "@team": "visitorteam",
+     "@time": "49",
+     "@type": "goal"
+    },
+    {
+     "@minute": "78",
+     "@player": "Player 43",
+     "@result": "[0 - 4]",
+     "@team": "visitorteam",
+     "@time": "78",
+     "@type": "goal"
+    },
+    {
+     "@minute": "80",
+     "@player": "Player 43",
+     "@result": "[0 - 5]",
+     "@team": "visitorteam",
+     "@time": "80",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 44",
+     "@minute": "89",
+     "@player": "Player 39",
+     "@result": "[0 - 6]",
+     "@team": "visitorteam",
+     "@time": "89",
+     "@type": "goal"
+    }
+   ],
+   "full_time_score": "[0-6]",
+   "half_time_score": "[0-2]",
+   "home_team": {
+    "code": "tx16",
+    "name": "Marlow Vale",
+    "display_name": "Marlow Vale",
+    "score": 0
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx08",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 0,
+     "away": 2
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 0,
+     "away": 6,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-13T16:30:00Z",
+   "start_date": "2026-12-13",
+   "start_time": "16:30",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-13T18:25:55Z",
+   "venue": "Corbridge Park"
+  },
+  {
+   "added_time": {
+    "first_half": 1,
+    "second_half": 6
+   },
+   "away_team": {
+    "code": "tx17",
+    "name": "Easthaven",
+    "display_name": "Easthaven",
+    "score": 1
+   },
+   "events": [
+    {
+     "@assist": "Player 45",
+     "@minute": "35",
+     "@player": "Player 46",
+     "@result": "[1 - 0]",
+     "@team": "localteam",
+     "@time": "35",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 45",
+     "@minute": "59",
+     "@player": "Player 46",
+     "@result": "[2 - 0]",
+     "@team": "localteam",
+     "@time": "59",
+     "@type": "goal"
+    },
+    {
+     "@assist": "Player 47",
+     "@minute": "81",
+     "@player": "Player 48",
+     "@result": "[2 - 1]",
+     "@team": "visitorteam",
+     "@time": "81",
+     "@type": "goal"
+    }
+   ],
+   "full_time_score": "[2-1]",
+   "half_time_score": "[1-0]",
+   "home_team": {
+    "code": "tx18",
+    "name": "Hollins",
+    "display_name": "Hollins",
+    "score": 2
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx09",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 1,
+     "away": 0
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 2,
+     "away": 1,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-13T19:00:00Z",
+   "start_date": "2026-12-13",
+   "start_time": "19:00",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-13T20:53:54Z",
+   "venue": "Stanmere Park"
+  },
+  {
+   "added_time": {
+    "first_half": 4,
+    "second_half": 5
+   },
+   "away_team": {
+    "code": "tx19",
+    "name": "Brackley",
+    "display_name": "Brackley",
+    "score": 0
+   },
+   "events": [
+    {
+     "@type": "goal",
+     "@team": "localteam",
+     "@player": "Player 49",
+     "@time": "10",
+     "@minute": "10",
+     "@result": "[1 - 0]"
+    },
+    {
+     "@type": "goal",
+     "@team": "localteam",
+     "@player": "Player 50",
+     "@time": "21",
+     "@minute": "21",
+     "@result": "[2 - 0]"
+    }
+   ],
+   "full_time_score": "[2-0]",
+   "half_time_score": "[2-0]",
+   "home_team": {
+    "code": "tx20",
+    "name": "Cresswell",
+    "display_name": "Cresswell",
+    "score": 2
+   },
+   "league_code": "l30",
+   "division_code": "ds7",
+   "league_name": "England: Premier League",
+   "code": "mx10",
+   "minute": null,
+   "periods": [
+    {
+     "period": "1",
+     "label": "1st half",
+     "home": 2,
+     "away": 0
+    },
+    {
+     "period": "FT",
+     "label": "Full time",
+     "home": 2,
+     "away": 0,
+     "cumulative": true
+    }
+   ],
+   "replaced_by": null,
+   "replaces": null,
+   "round": "Week 15",
+   "season": "2026/2027",
+   "sport": "soccer",
+   "start_at": "2026-12-14T20:00:00Z",
+   "start_date": "2026-12-14",
+   "start_time": "20:00",
+   "status": "FT",
+   "status_code": "final",
+   "updated_at": "2026-12-14T22:06:27Z",
+   "venue": "Fallowfield Park"
+  }
+ ],
+ "meta": {
+  "total": 10,
+  "limit": 50,
+  "offset": 0
+ },
+ "success": true
+}

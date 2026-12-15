@@ -28,6 +28,10 @@ AI agents and scripts can also call the API without an account or key and pay ea
 
 [Ready prompts](prompts/README.md) to paste into ChatGPT, Claude or Cursor: a live league table on your site, a pay-per-call script, the MCP server in Claude, and more.
 
+## Tutorials
+
+- [Lovable football dashboard](lovable-football-dashboard/README.md): a sports API in a Lovable app with the key on the server (Supabase Edge Function), a cache with a TTL per kind of data, stale fallback and an API usage panel; a starter prompt for Lovable and the tested backend
+
 ## Quick start
 
 - [Create a free account](https://account.sportstatsapi.com/signup) and confirm the e-mail link. Your key starts with `sk_live_` and is shown once.

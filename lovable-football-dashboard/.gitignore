@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+supabase/.temp
+live_check_report.local.json
+*.tsbuildinfo
+live_check_report.json

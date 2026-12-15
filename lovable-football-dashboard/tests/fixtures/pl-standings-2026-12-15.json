@@ -1,0 +1,802 @@
+{
+ "data": {
+  "checked_at": "2026-12-15T00:58:02Z",
+  "league_code": "l30",
+  "season": "2026/2027",
+  "sport": "soccer",
+  "standings": {
+   "@country": "England",
+   "@timestamp": "14.12.2026 16:56:14",
+   "tournament": {
+    "@league": "Premier League",
+    "@season": "2026/2027",
+    "@round": "0",
+    "@is_current": "True",
+    "team": [
+     {
+      "@position": "1",
+      "@status": "same",
+      "@name": "Fallowfield",
+      "@recent_form": "WDDDD",
+      "overall": {
+       "@gp": "15",
+       "@w": "10",
+       "@d": "4",
+       "@l": "1",
+       "@gs": "25",
+       "@ga": "12"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "6",
+       "@d": "1",
+       "@l": "0",
+       "@gs": "16",
+       "@ga": "5",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "4",
+       "@d": "3",
+       "@l": "1",
+       "@gs": "9",
+       "@ga": "7",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "13",
+       "@p": "34"
+      },
+      "description": {
+       "@value": "Promotion - Champions League (League phase)"
+      }
+     },
+     {
+      "@position": "2",
+      "@status": "same",
+      "@name": "Corbridge",
+      "@recent_form": "DDWDD",
+      "overall": {
+       "@gp": "15",
+       "@w": "8",
+       "@d": "4",
+       "@l": "3",
+       "@gs": "30",
+       "@ga": "20"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "5",
+       "@d": "2",
+       "@l": "1",
+       "@gs": "17",
+       "@ga": "11",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "3",
+       "@d": "2",
+       "@l": "2",
+       "@gs": "13",
+       "@ga": "9",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "10",
+       "@p": "28"
+      },
+      "description": {
+       "@value": "Promotion - Champions League (League phase)"
+      }
+     },
+     {
+      "@position": "3",
+      "@status": "same",
+      "@name": "Oakhurst",
+      "@recent_form": "WDDLL",
+      "overall": {
+       "@gp": "15",
+       "@w": "8",
+       "@d": "3",
+       "@l": "4",
+       "@gs": "28",
+       "@ga": "11"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "5",
+       "@d": "1",
+       "@l": "1",
+       "@gs": "17",
+       "@ga": "3",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "3",
+       "@d": "2",
+       "@l": "3",
+       "@gs": "11",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "17",
+       "@p": "27"
+      },
+      "description": {
+       "@value": "Promotion - Champions League (League phase)"
+      }
+     },
+     {
+      "@position": "4",
+      "@status": "same",
+      "@name": "Harlow Town",
+      "@recent_form": "DLWDW",
+      "overall": {
+       "@gp": "15",
+       "@w": "7",
+       "@d": "5",
+       "@l": "3",
+       "@gs": "21",
+       "@ga": "15"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "3",
+       "@d": "3",
+       "@l": "2",
+       "@gs": "10",
+       "@ga": "7",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "4",
+       "@d": "2",
+       "@l": "1",
+       "@gs": "11",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "6",
+       "@p": "26"
+      },
+      "description": {
+       "@value": "Promotion - Champions League (League phase)"
+      }
+     },
+     {
+      "@position": "5",
+      "@status": "same",
+      "@name": "Northbridge",
+      "@recent_form": "WDDWW",
+      "overall": {
+       "@gp": "15",
+       "@w": "6",
+       "@d": "7",
+       "@l": "2",
+       "@gs": "28",
+       "@ga": "13"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "4",
+       "@d": "3",
+       "@l": "1",
+       "@gs": "16",
+       "@ga": "5",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "2",
+       "@d": "4",
+       "@l": "1",
+       "@gs": "12",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "15",
+       "@p": "25"
+      },
+      "description": {
+       "@value": "Promotion - Europa League (League phase)"
+      }
+     },
+     {
+      "@position": "6",
+      "@status": "same",
+      "@name": "Cresswell",
+      "@recent_form": "WWDWW",
+      "overall": {
+       "@gp": "15",
+       "@w": "6",
+       "@d": "6",
+       "@l": "3",
+       "@gs": "21",
+       "@ga": "14"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "3",
+       "@d": "5",
+       "@l": "0",
+       "@gs": "12",
+       "@ga": "6",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "3",
+       "@d": "1",
+       "@l": "3",
+       "@gs": "9",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "7",
+       "@p": "24"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "7",
+      "@status": "same",
+      "@name": "Westmoor",
+      "@recent_form": "DWLWW",
+      "overall": {
+       "@gp": "15",
+       "@w": "6",
+       "@d": "6",
+       "@l": "3",
+       "@gs": "19",
+       "@ga": "12"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "4",
+       "@d": "3",
+       "@l": "0",
+       "@gs": "12",
+       "@ga": "4",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "2",
+       "@d": "3",
+       "@l": "3",
+       "@gs": "7",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "7",
+       "@p": "24"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "8",
+      "@status": "same",
+      "@name": "Elmstead",
+      "@recent_form": "DWWLL",
+      "overall": {
+       "@gp": "15",
+       "@w": "7",
+       "@d": "2",
+       "@l": "6",
+       "@gs": "30",
+       "@ga": "27"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "5",
+       "@d": "1",
+       "@l": "2",
+       "@gs": "19",
+       "@ga": "13",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "2",
+       "@d": "1",
+       "@l": "4",
+       "@gs": "11",
+       "@ga": "14",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "3",
+       "@p": "23"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "9",
+      "@status": "same",
+      "@name": "Thornbury",
+      "@recent_form": "WDWDD",
+      "overall": {
+       "@gp": "15",
+       "@w": "5",
+       "@d": "7",
+       "@l": "3",
+       "@gs": "27",
+       "@ga": "23"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "2",
+       "@d": "4",
+       "@l": "2",
+       "@gs": "11",
+       "@ga": "11",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "3",
+       "@d": "3",
+       "@l": "1",
+       "@gs": "16",
+       "@ga": "12",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "4",
+       "@p": "22"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "10",
+      "@status": "same",
+      "@name": "Ashworth",
+      "@recent_form": "WLWWD",
+      "overall": {
+       "@gp": "15",
+       "@w": "6",
+       "@d": "4",
+       "@l": "5",
+       "@gs": "21",
+       "@ga": "20"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "2",
+       "@d": "3",
+       "@l": "3",
+       "@gs": "10",
+       "@ga": "11",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "4",
+       "@d": "1",
+       "@l": "2",
+       "@gs": "11",
+       "@ga": "9",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "1",
+       "@p": "22"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "11",
+      "@status": "same",
+      "@name": "Stanmere",
+      "@recent_form": "LLDWW",
+      "overall": {
+       "@gp": "15",
+       "@w": "6",
+       "@d": "4",
+       "@l": "5",
+       "@gs": "21",
+       "@ga": "21"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "3",
+       "@d": "3",
+       "@l": "2",
+       "@gs": "9",
+       "@ga": "6",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "3",
+       "@d": "1",
+       "@l": "3",
+       "@gs": "12",
+       "@ga": "15",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "0",
+       "@p": "22"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "12",
+      "@status": "same",
+      "@name": "Brackley",
+      "@recent_form": "LDDWW",
+      "overall": {
+       "@gp": "15",
+       "@w": "5",
+       "@d": "5",
+       "@l": "5",
+       "@gs": "16",
+       "@ga": "15"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "3",
+       "@d": "3",
+       "@l": "2",
+       "@gs": "11",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "2",
+       "@d": "2",
+       "@l": "3",
+       "@gs": "5",
+       "@ga": "7",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "1",
+       "@p": "20"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "13",
+      "@status": "same",
+      "@name": "Bramhall",
+      "@recent_form": "LDLDL",
+      "overall": {
+       "@gp": "15",
+       "@w": "4",
+       "@d": "6",
+       "@l": "5",
+       "@gs": "17",
+       "@ga": "21"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "3",
+       "@d": "3",
+       "@l": "1",
+       "@gs": "11",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "1",
+       "@d": "3",
+       "@l": "4",
+       "@gs": "6",
+       "@ga": "13",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "-4",
+       "@p": "18"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "14",
+      "@status": "same",
+      "@name": "Ravensworth",
+      "@recent_form": "DDDWL",
+      "overall": {
+       "@gp": "15",
+       "@w": "3",
+       "@d": "6",
+       "@l": "6",
+       "@gs": "15",
+       "@ga": "20"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "2",
+       "@d": "2",
+       "@l": "3",
+       "@gs": "6",
+       "@ga": "6",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "1",
+       "@d": "4",
+       "@l": "3",
+       "@gs": "9",
+       "@ga": "14",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "-5",
+       "@p": "15"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "15",
+      "@status": "same",
+      "@name": "Marlow Vale",
+      "@recent_form": "LLWLW",
+      "overall": {
+       "@gp": "15",
+       "@w": "5",
+       "@d": "0",
+       "@l": "10",
+       "@gs": "16",
+       "@ga": "33"
+      },
+      "home": {
+       "@gp": "8",
+       "@w": "4",
+       "@d": "0",
+       "@l": "4",
+       "@gs": "12",
+       "@ga": "17",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "7",
+       "@w": "1",
+       "@d": "0",
+       "@l": "6",
+       "@gs": "4",
+       "@ga": "16",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "-17",
+       "@p": "15"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "16",
+      "@status": "same",
+      "@name": "Kingsford",
+      "@recent_form": "LDDLD",
+      "overall": {
+       "@gp": "15",
+       "@w": "2",
+       "@d": "7",
+       "@l": "6",
+       "@gs": "15",
+       "@ga": "20"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "1",
+       "@d": "2",
+       "@l": "4",
+       "@gs": "8",
+       "@ga": "12",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "1",
+       "@d": "5",
+       "@l": "2",
+       "@gs": "7",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "-5",
+       "@p": "13"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "17",
+      "@status": "same",
+      "@name": "Linwood",
+      "@recent_form": "DWLLD",
+      "overall": {
+       "@gp": "15",
+       "@w": "3",
+       "@d": "4",
+       "@l": "8",
+       "@gs": "12",
+       "@ga": "23"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "2",
+       "@d": "2",
+       "@l": "3",
+       "@gs": "4",
+       "@ga": "8",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "1",
+       "@d": "2",
+       "@l": "5",
+       "@gs": "8",
+       "@ga": "15",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "-11",
+       "@p": "13"
+      },
+      "description": {
+       "@value": ""
+      }
+     },
+     {
+      "@position": "18",
+      "@status": "same",
+      "@name": "Redcliffe",
+      "@recent_form": "LLLDL",
+      "overall": {
+       "@gp": "15",
+       "@w": "3",
+       "@d": "3",
+       "@l": "9",
+       "@gs": "18",
+       "@ga": "31"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "2",
+       "@d": "2",
+       "@l": "3",
+       "@gs": "8",
+       "@ga": "12",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "1",
+       "@d": "1",
+       "@l": "6",
+       "@gs": "10",
+       "@ga": "19",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "-13",
+       "@p": "12"
+      },
+      "description": {
+       "@value": "Relegation - Championship"
+      }
+     },
+     {
+      "@position": "19",
+      "@status": "same",
+      "@name": "Easthaven",
+      "@recent_form": "LWLLL",
+      "overall": {
+       "@gp": "15",
+       "@w": "2",
+       "@d": "5",
+       "@l": "8",
+       "@gs": "19",
+       "@ga": "32"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "2",
+       "@d": "2",
+       "@l": "3",
+       "@gs": "13",
+       "@ga": "16",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "0",
+       "@d": "3",
+       "@l": "5",
+       "@gs": "6",
+       "@ga": "16",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "-13",
+       "@p": "11"
+      },
+      "description": {
+       "@value": "Relegation - Championship"
+      }
+     },
+     {
+      "@position": "20",
+      "@status": "same",
+      "@name": "Hollins",
+      "@recent_form": "WDLLL",
+      "overall": {
+       "@gp": "15",
+       "@w": "3",
+       "@d": "2",
+       "@l": "10",
+       "@gs": "20",
+       "@ga": "36"
+      },
+      "home": {
+       "@gp": "7",
+       "@w": "2",
+       "@d": "0",
+       "@l": "5",
+       "@gs": "11",
+       "@ga": "17",
+       "@p": "0"
+      },
+      "away": {
+       "@gp": "8",
+       "@w": "1",
+       "@d": "2",
+       "@l": "5",
+       "@gs": "9",
+       "@ga": "19",
+       "@p": "0"
+      },
+      "total": {
+       "@gd": "-16",
+       "@p": "11"
+      },
+      "description": {
+       "@value": "Relegation - Championship"
+      }
+     }
+    ]
+   }
+  },
+  "updated_at": "2026-12-15T00:58:02Z"
+ },
+ "success": true
+}
