@@ -190,7 +190,7 @@ Every payable endpoint with its current price: [openapi.agents.json](https://api
 Odds are sold per call on the same endpoints (prices in openapi.agents.json):
 
 - A competition round is one call: every match of the round with its match-result odds (home, draw, away) from every bookmaker, matches without odds marked `odds_available: false`: `GET /api/v1/soccer/odds?league_id=l30&round=current`. Sports without rounds: one competition and one day (`league_id` and `date`).
-- One match's odds come in pages of up to 100 prices: `GET /api/v1/soccer/matches/{id}/odds`. Every page you request is one call; `meta.next_cursor` gives the next page for 60 minutes. The pages are one consistent set of outcomes, each exactly once; prices are live when each page is served, not frozen at the first page.
+- One match's odds come in pages of up to 100 prices: `GET /api/v1/soccer/matches/{id}/odds`. Every page you request is one call; `meta.next_cursor` gives the next page for 60 minutes. Pages follow one fixed order and never repeat an outcome, but each page shows the odds as they are when you request it: prices are live, an outcome taken down meanwhile is not on later pages, new outcomes are not added (the last page counts them in `meta.odds.added_since_first_page`), and with `main=true` a line can move onto or off later pages. For the board at one moment, use the history with `at=`.
 - Filters cut the pages you pay for: `?bookmaker=bet365&market=match_winner,goals_over_under,both_teams_to_score&line=2.5` is 7 prices, one call.
 - History: up to 1,000 price changes a call; the board at one moment (`at=`) up to 100 prices a call.
 - An Odds plan (with an API key) gets the whole odds board of a match in one call.
