@@ -103,6 +103,19 @@ def x402_blocks(md: bool) -> list:
         ("p", f"Every payable endpoint with its current price: [openapi.agents.json]({AGENTS_OPENAPI}). Offers and sample URLs: "
               f"[/.well-known/x402]({WELL_KNOWN}). The API in one page for AI models: [llms.txt]({LLMS}). An endpoint that is not "
               "in openapi.agents.json needs an API key."),
+        ("h2", "Odds per call"),
+        ("p", "Odds are sold per call on the same endpoints (prices in openapi.agents.json):"),
+        ("ul", [
+            "A competition round is one call: every match of the round with its match-result odds (home, draw, away) from every bookmaker, "
+            "matches without odds marked `odds_available: false`: `GET /api/v1/soccer/odds?league_id=l30&round=current`. "
+            "Sports without rounds: one competition and one day (`league_id` and `date`).",
+            "One match's odds come in pages of up to 100 prices: `GET /api/v1/soccer/matches/{id}/odds`. Every page you request is one call; "
+            "`meta.next_cursor` gives the next page for 60 minutes. The pages are one consistent set of outcomes, each exactly once; "
+            "prices are live when each page is served, not frozen at the first page.",
+            "Filters cut the pages you pay for: `?bookmaker=bet365&market=match_winner,goals_over_under,both_teams_to_score&line=2.5` is 7 prices, one call.",
+            "History: up to 1,000 price changes a call; the board at one moment (`at=`) up to 100 prices a call.",
+            "An Odds plan (with an API key) gets the whole odds board of a match in one call.",
+        ]),
         ("h2", "What you get back"),
         ("ul", [
             "The same JSON as with a key: `{\"success\": true, \"data\": ..., \"meta\": ...}`. Answers carry our codes (`l30`, `t2s`, `m4fti`), not numeric ids.",
