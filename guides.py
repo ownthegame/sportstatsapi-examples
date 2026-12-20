@@ -108,7 +108,8 @@ def x402_blocks(md: bool) -> list:
         ("ul", [
             "A competition round is one call: every match of the round with its match-result odds (home, draw, away) from every bookmaker, "
             "matches without odds marked `odds_available: false`: `GET /api/v1/soccer/odds?league_id=l30&round=current`. "
-            "Sports without rounds: one competition and one day (`league_id` and `date`).",
+            "Sports without rounds: one competition and one day (`league_id` and `date`), up to 20 matches a call. "
+            "Round and day lists carry the match result only (1X2 or moneyline); other markets come from one match's odds.",
             "One match's odds come in pages of up to 100 prices: `GET /api/v1/soccer/matches/{id}/odds`. Every page you request is one call; "
             "`meta.next_cursor` gives the next page for 60 minutes. Pages follow one fixed order and never repeat an outcome, "
             "but each page shows the odds as they are when you request it: prices are live, an outcome taken down meanwhile is not on later pages, "
