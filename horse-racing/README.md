@@ -3,7 +3,7 @@
 Race cards, runners, jockeys, trainers, the going and results for British and Irish racing as JSON. Races are listed per UTC race date and region: `region=uk` (Great Britain) and `region=ie` (Ireland); other regions include usa, australia, hk and dubai. Each race has a `code` you pass to the card and result endpoints.
 
 - Filters: `region=uk` or `region=ie`, `date=YYYY-MM-DD` (UTC race date), `future=true` (sport path `/horse-racing`)
-- Free plan: today's and coming race cards, runners and meetings, and today's finished races with their results; live races until 31 December 2026 (from 1 January 2027 they need Basic or a paid plan). Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds.
+- Free plan: today's and coming race cards, runners and meetings, and today's finished races with their results; live races need Basic or a paid plan. Past races, form, jockey, trainer and course statistics and race briefings need a paid plan; bookmaker prices need a plan with odds.
 - League page: [Horse racing (UK and Ireland) data API on SportStatsAPI](https://sportstatsapi.com/horse-racing-api/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -122,7 +122,7 @@ for (const run of race.runners) console.log(run.number, run.horse_name, run.jock
 
 ## Live races
 
-Races that are running or about to be settled, every region in one list: filter on `meeting.region`. On the Free plan until 31 December 2026; from 1 January 2027 live races need Basic or a paid plan.
+Races that are running or about to be settled, every region in one list: filter on `meeting.region`. Live races need Basic or a paid plan.
 
 curl:
 
@@ -251,7 +251,7 @@ python3 todays_cards.py
 python3 todays_cards.py --race m2jeyh
 ```
 
-> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. It has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Line-ups, player stats, box scores, play-by-play and the previous season need a [paid plan](https://sportstatsapi.com/pricing/); older seasons are pay as you go. Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Links
 

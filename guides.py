@@ -182,12 +182,12 @@ def prompts_blocks(md: bool) -> list:
          f"claude mcp add --transport http sportstats {MCP} and then /mcp to sign in (a free account works, no card). "
          "In Claude on the web or Desktop add it as a custom connector with that address. Then show me the Bundesliga table "
          "and the fixtures of the next 3 days using the tools find_leagues, get_standings and get_matches "
-         "(from 1 January 2027 the Free plan reads matches from 3 days back to 3 days ahead)."),
+         "(the Free plan reads matches from 3 days back to 3 days ahead)."),
         ("SportStatsAPI in Cursor or VS Code (MCP)",
          "Add the SportStatsAPI MCP server to my editor's mcp.json: server name \"sportstats\", url "
          f"\"{MCP}\", header \"Authorization: Bearer <my SportStatsAPI key>\" read from an environment variable, not pasted into the file. "
          "Then use it to list today's soccer matches with get_matches, and the live ones with get_live_matches "
-         "(live scores: on Free until 31 December 2026, from 1 January 2027 on Basic or a paid plan)."),
+         "(live scores need Basic or a paid plan)."),
         ("Today's UK and Irish race cards on a page",
          "Build a small server-rendered page with today's British and Irish horse races from SportStatsAPI. "
          f"GET {API}/horse-racing/races?region=uk&date=<today, UTC> and the same with region=ie, header "
@@ -200,7 +200,7 @@ def prompts_blocks(md: bool) -> list:
          f"name, player_code, nationality, points, movement. Run it once a day, not more. {CREDIT}"),
         ("Bundesliga fixtures in my calendar",
          "Write a script that turns the next 3 days of Bundesliga fixtures from SportStatsAPI into an .ics calendar file "
-         "(the Free plan from 1 January 2027 reads 3 days ahead at most; make the number of days a setting, more days need Basic or a paid plan). "
+         "(the Free plan reads 3 days ahead at most; make the number of days a setting, more days need Basic or a paid plan). "
          f"GET {API}/soccer/matches?league_id=l3k&date_from=<today>&date_to=<today+3>&status=scheduled, header "
          "\"Authorization: Bearer $SSA_API_KEY\". Each event: home_team.name v away_team.name, start_at (UTC, 2 hours long), venue, "
          "and the match code as UID so a re-import updates events. On HTTP 403 or 429 print the error body (it says what the plan lacks or when to retry). "
@@ -212,7 +212,7 @@ def prompts_blocks(md: bool) -> list:
               f"Get a key with the [free sign-up]({SIGNUP}), or pay per call with x402 ([guide]({_link('pay-per-call', md)}))."),
         ("note", "Before you paste.", "The API key (sk_live_...) is secret: keep it in an environment variable on a server. "
                                       "The Free plan is for non-commercial use with the visible credit line \"Data: SportStatsAPI\"; "
-                                      "from 1 January 2027 it reads matches from 3 days back to 3 days ahead and has no live scores. "
+                                      "it reads matches from 3 days back to 3 days ahead and has no live scores. "
                                       f"Basic and the [paid plans]({PRICING}) allow commercial use."),
     ]
     for title, text in prompts:
