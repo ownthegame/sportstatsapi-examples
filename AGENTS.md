@@ -39,7 +39,7 @@ not say what a plan includes. What a plan includes is in pricing.md and the cove
 ## What SportStatsAPI provides
 
 Sports data as JSON over one REST API (`https://api.sportstatsapi.com/api/v1`, GET only): fixtures, results, live
-scores, standings and, depending on the plan, line-ups, statistics, box scores, play-by-play, past seasons and
+scores, standings and, depending on the plan, line-ups, statistics, box scores, play-by-play, the previous season and
 ready briefings (Insights). Bookmaker odds are a separate product (the Odds plans). The same data is also available
 as website widgets, a WordPress plugin, an MCP server for AI assistants, and pay per call without an account (x402).
 
@@ -53,9 +53,10 @@ Read https://sportstatsapi.com/pricing.md and match it to the app. Questions to 
 
 - Commercial or not? The Free plan is non-commercial and needs a visible credit line "Data: SportStatsAPI"
   linking to https://sportstatsapi.com. Commercial use needs Basic or a paid plan.
-- Which dates? From 1 January 2027 the Free plan reads matches from 3 days back to 3 days ahead and has no live
-  scores. Whole current seasons, past seasons and live scores need Basic or a paid plan (pricing.md says which).
-- Which data? Line-ups, statistics, box scores, play-by-play, injuries and past seasons are in the paid data
+- Which dates? The Free plan reads matches from 3 days back to 3 days ahead and has no live
+  scores. Basic reads the whole current season, One sport and All sports the previous season too; older seasons are pay as
+  you go (pricing.md says which).
+- Which data? Line-ups, statistics, box scores, play-by-play, injuries and the previous season are in the paid data
   plans; briefings and facts are the Insights add-on; odds are the Odds plans.
 - How many sports, and how many requests a day? Estimate the requests (below) and compare with the plan's limits.
 - No account at all (an AI agent, a few calls)? Pay per call with x402.

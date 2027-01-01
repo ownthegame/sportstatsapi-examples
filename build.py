@@ -38,18 +38,18 @@ PROMPTS = "prompts"      # copy-paste prompts for AI assistants (slug)
 FREE_TIP = (
     "The Free plan is for non-commercial use, with a visible credit line \"Data: SportStatsAPI\" linking to "
     "https://sportstatsapi.com. It has a daily request limit for the whole "
-    "account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season "
-    "with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. "
+    "account; over a limit the API answers HTTP 429. It has matches from 3 days back to 3 days ahead "
+    "and no live scores. "
     f"[Basic]({PRICING}) is one sport for commercial use without "
-    f"the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan]({PRICING}). "
+    f"the credit line. Line-ups, player stats, box scores, play-by-play and the previous season need a [paid plan]({PRICING}); older seasons are pay as you go. "
     "Cache what you fetch: a table changes a few times a day, not every minute."
 )
 
 # Free v4 (from 1 January 2027): match dates within 3 days of today. The example dates below are fixed.
 DATES_NOTE = (
-    "The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within "
+    "The dates are examples: put in your own. On the Free plan every date must be within "
     "3 days of today (UTC), and a list without dates covers that window; a date outside it answers "
-    "`403 PLAN_REQUIRED`. Basic reads the current season, the paid plans past seasons too."
+    "`403 PLAN_REQUIRED`. Basic reads the current season, One sport and All sports the previous season too; older seasons are pay as you go."
 )
 
 
@@ -144,7 +144,7 @@ def calls(lg: dict) -> list:
          f'  console.log(m.start_date, m.home_team.name, m.home_team.score, "-", m.away_team.score, m.away_team.name);\n}}'),
         ("Live scores",
          f"`/{s}/matches/live` returns every live {lg['sport_label']} match of all leagues in one list, so filter on `league_code`. "
-         "On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores "
+         "The Free plan has no live scores; they "
          "need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most, and only while "
          "matches are on. A poll a minute is 60 requests an hour: check your plan's daily limit.",
          f'curl -s "{API}/{s}/matches/live" \\\n  {auth}',
@@ -182,8 +182,8 @@ def league_blocks(lg: dict, md: bool) -> list:
     script_link = (f"../{script_path}" if md else f"{REPO}/blob/main/{script_path}") if script else ""
     facts = lg.get("bullets") or [
         f"League code: `{c}` (sport path `/{s}`)",
-        f"Free plan: the current season until 31 December 2026; from 1 January 2027 matches from 3 days back to 3 days ahead "
-        f"and the current table. Paid plans: every season we store ({history_line(lg['coverage'])}, as reported by the public coverage endpoint on {lg['coverage']['checked']}).",
+        f"Free plan: matches from 3 days back to 3 days ahead and the current table. Basic: the current season. "
+        f"One sport and All sports: the current and the previous season. Older seasons: pay as you go. We store {history_line(lg['coverage'])} (as reported by the public coverage endpoint on {lg['coverage']['checked']}).",
     ]
     prompts = f"../{PROMPTS}/README.md" if md else f"../{PROMPTS}/"
     b = [
@@ -264,7 +264,7 @@ def index_blocks(leagues: list, md: bool) -> list:
     return [
         ("p", f"Copy-paste code for the [SportStatsAPI]({SSA}) sports data API: fixtures, results, live scores and standings "
               "for popular leagues in curl, Python and JavaScript, plus one small runnable script per league. "
-              "The examples work with a free key; from 1 January 2027 the Free plan reads matches from 3 days back to 3 days "
+              "The examples work with a free key; the Free plan reads matches from 3 days back to 3 days "
               "ahead and has no live scores, and the examples say where you need Basic or a paid plan."),
         ("h2", "Leagues"),
         ("ul", rows),

@@ -1,6 +1,6 @@
 # SportStatsAPI examples – sports data API code for Python, JavaScript and curl
 
-Copy-paste code for the [SportStatsAPI](https://sportstatsapi.com/) sports data API: fixtures, results, live scores and standings for popular leagues in curl, Python and JavaScript, plus one small runnable script per league. The examples work with a free key; from 1 January 2027 the Free plan reads matches from 3 days back to 3 days ahead and has no live scores, and the examples say where you need Basic or a paid plan.
+Copy-paste code for the [SportStatsAPI](https://sportstatsapi.com/) sports data API: fixtures, results, live scores and standings for popular leagues in curl, Python and JavaScript, plus one small runnable script per league. The examples work with a free key; the Free plan reads matches from 3 days back to 3 days ahead and has no live scores, and the examples say where you need Basic or a paid plan.
 
 ## Leagues
 
@@ -63,7 +63,7 @@ cd sportstatsapi-examples/examples/premier-league
 python3 table_to_csv.py > table.csv
 ```
 
-> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. It has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Line-ups, player stats, box scores, play-by-play and the previous season need a [paid plan](https://sportstatsapi.com/pricing/); older seasons are pay as you go. Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Add a league
 

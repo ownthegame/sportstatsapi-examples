@@ -3,7 +3,7 @@
 ATP and WTA matches, results with the score of every set, live scores and the singles world rankings as JSON. Tennis has no league table: every tournament is a category (`category_code`, for example the ATP Finals singles), and you filter matches by `tour` (atp, wta, challenger men, itf women, ...), `discipline` (singles, doubles) and `stage` (main, qualification).
 
 - Filters: `tour=atp` or `tour=wta`, `discipline=singles`, `category_id=<category_code>` for one tournament (sport path `/tennis`)
-- Free plan: the last 12 months of matches until 31 December 2026 (tennis has no season); from 1 January 2027 matches from 3 days back to 3 days ahead. The rankings are on every plan. Players are `competitor1` and `competitor2`, each with a `code`.
+- Free plan: matches from 3 days back to 3 days ahead. Tennis has no season: Basic reads the last 12 months, One sport and All sports the current and the previous calendar year; older years are pay as you go. The rankings are on every plan. Players are `competitor1` and `competitor2`, each with a `code`.
 - League page: [Tennis (ATP and WTA) data API on SportStatsAPI](https://sportstatsapi.com/tennis-api/)
 - Building with an AI assistant? [Copy a ready prompt](../prompts/README.md) for ChatGPT, Claude or Cursor.
 
@@ -31,7 +31,7 @@ The JavaScript snippets use the built-in `fetch` of Node 18+; save them as `.mjs
 
 ## Matches of a date range
 
-ATP singles matches between two dates (inclusive, UTC). Swap `tour=atp` for `tour=wta`, or pass `category_id` for one tournament. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC); a date outside it answers `403 PLAN_REQUIRED`.
+ATP singles matches between two dates (inclusive, UTC). Swap `tour=atp` for `tour=wta`, or pass `category_id` for one tournament. The dates are examples: put in your own. On the Free plan every date must be within 3 days of today (UTC); a date outside it answers `403 PLAN_REQUIRED`.
 
 curl:
 
@@ -62,7 +62,7 @@ for (const m of data) console.log(m.start_at, m.competitor1.name, "vs", m.compet
 
 ## Results with set scores
 
-`status=finished` keeps every final status (finished, retired, walkover). `set_scores` has one entry per set; a tie-break set reads like "7-6(4)" in `score`, with the points in `tiebreak1` and `tiebreak2`. `winner: true` marks the player who won. The dates are examples: put in your own. On the Free plan from 1 January 2027 every date must be within 3 days of today (UTC); a date outside it answers `403 PLAN_REQUIRED`.
+`status=finished` keeps every final status (finished, retired, walkover). `set_scores` has one entry per set; a tie-break set reads like "7-6(4)" in `score`, with the points in `tiebreak1` and `tiebreak2`. `winner: true` marks the player who won. The dates are examples: put in your own. On the Free plan every date must be within 3 days of today (UTC); a date outside it answers `403 PLAN_REQUIRED`.
 
 curl:
 
@@ -100,7 +100,7 @@ for (const m of data) {
 
 ## Live scores
 
-`/tennis/matches/live` lists every match in play on every tour, so filter on `tour`. On the Free plan live scores are up to 15 minutes behind until 31 December 2026; from 1 January 2027 live scores need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.
+`/tennis/matches/live` lists every match in play on every tour, so filter on `tour`. The Free plan has no live scores; they need Basic or a paid plan. Live data refreshes about once a minute: poll once a minute at most.
 
 curl:
 
@@ -235,7 +235,7 @@ export SSA_API_KEY=sk_live_your_key_here
 python3 rankings_csv.py --tour wta --top 200 > wta-rankings.csv
 ```
 
-> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. Until 31 December 2026 it has each league's current season with live scores; from 1 January 2027 it has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Past seasons, line-ups, player stats, box scores and play-by-play need a [paid plan](https://sportstatsapi.com/pricing/). Cache what you fetch: a table changes a few times a day, not every minute.
+> **Free plan limits.** The Free plan is for non-commercial use, with a visible credit line "Data: SportStatsAPI" linking to https://sportstatsapi.com. It has a daily request limit for the whole account; over a limit the API answers HTTP 429. It has matches from 3 days back to 3 days ahead and no live scores. [Basic](https://sportstatsapi.com/pricing/) is one sport for commercial use without the credit line. Line-ups, player stats, box scores, play-by-play and the previous season need a [paid plan](https://sportstatsapi.com/pricing/); older seasons are pay as you go. Cache what you fetch: a table changes a few times a day, not every minute.
 
 ## Links
 
