@@ -17,6 +17,11 @@ the like) is not covered by the MIT licence. You may use it only under the Sport
 plan is for non-commercial use and needs a visible credit line "Data: SportStatsAPI" linking to
 https://sportstatsapi.com.
 
+All paid SportStatsAPI plans include commercial-use permission for your own applications, websites, subscription
+services and analytics products. No additional commercial-use licence or fee is required from SportStatsAPI.
+Applicable third-party rights and source-specific licensing conditions remain in effect. Passing the data on as a
+data feed or API of your own stays restricted by the terms.
+
 The JSON samples in this repository (the `sample_*` blocks in `leagues.json`, shown on the league pages as "Example
 response (synthetic)") are synthetic: team, player, horse and person names and the codes are fictional, while field
 names and structure match the real API answers. The 402 answer in `guides.py` is a trimmed real answer of the payment
